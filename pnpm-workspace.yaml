@@ -1,0 +1,16 @@
+dangerouslyAllowAllBuilds: true
+verifyDepsBeforeRun: false
+confirmModulesPurge: false
+catalog:
+  vite: npm:@voidzero-dev/vite-plus-core@1.5.1
+  vite-plus: 1.5.1
+overrides:
+  vite@*: "catalog:"
+peerDependencyRules:
+  allowAny:
+    - vite
+  allowedVersions:
+    vite: "*"
+allowBuilds:
+  esbuild: true
+  "@swc/core": true

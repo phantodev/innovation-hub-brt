@@ -1,0 +1,1191 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+@import "./theme/presets.css";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-brand-panel: var(--brand-panel);
+  --color-brt-gold: #c9a45f;
+  --color-brt-blue: #062443;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --shadow-soft: 0 4px 20px -2px rgb(0 0 0 / 0.05);
+  --shadow-float: 0 20px 40px -10px rgb(0 0 0 / 0.1);
+}
+
+@layer base {
+  :root {
+    --muted: #64748b;
+    --brand-panel: #322648;
+  }
+
+  html,
+  body,
+  #app {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    background: rgb(255 255 255 / 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgb(255 255 255 / 0.3);
+  }
+
+  .glass-panel {
+    background: rgb(255 255 255 / 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .brt-surface-card {
+    background-color: var(--surface);
+    border-color: var(--border-subtle);
+    color: var(--foreground);
+  }
+
+  [data-theme="grupobrt-backoffice"] .glass-panel {
+    background: color-mix(in oklab, var(--surface) 92%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .sidebar-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: #d4d4d8 transparent;
+  }
+
+  .sidebar-scroll::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .sidebar-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .sidebar-scroll::-webkit-scrollbar-thumb {
+    background-color: #d4d4d8;
+    border-radius: 999px;
+  }
+
+  .sidebar-scroll::-webkit-scrollbar-button {
+    display: none;
+    height: 0;
+    width: 0;
+  }
+}
+
+@layer components {
+  /* Tabs pill */
+  .nexu-pill-tabs .tabs__indicator {
+    background-color: var(--accent);
+    box-shadow: none;
+  }
+
+  .nexu-pill-tabs .tabs__tab[data-selected="true"] {
+    color: #ffffff;
+  }
+
+  html.light[data-theme="grupobrt-backoffice"] .nexu-pill-tabs .tabs__tab[data-selected="true"] {
+    color: var(--accent-foreground);
+  }
+
+  /* Tabs pill — azul (accent do tema, ex.: BI admin) */
+  .nexu-pill-tabs--accent .tabs__indicator {
+    background-color: var(--accent);
+    box-shadow: none;
+  }
+
+  .nexu-pill-tabs--accent .tabs__tab[data-selected="true"] {
+    color: var(--accent-foreground);
+  }
+
+  /* Tabs pill — azul do menu lateral (brt-blue) + texto branco no ativo */
+  .nexu-pill-tabs--menu.tabs {
+    display: block;
+    width: auto;
+    max-width: 100%;
+  }
+
+  .nexu-pill-tabs--menu .tabs__list-container,
+  .nexu-pill-tabs--menu .tabs__list-container__scroller {
+    width: auto;
+    max-width: 100%;
+  }
+
+  .nexu-pill-tabs--menu .tabs__list {
+    display: inline-flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    width: auto;
+    max-width: 100%;
+    gap: 0.125rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--ih-border, var(--border-subtle));
+    background: var(--ih-soft, var(--field-inset));
+    padding: 0.25rem;
+  }
+
+  .nexu-pill-tabs--menu .tabs__list[data-orientation="horizontal"] {
+    flex-direction: row;
+    width: auto;
+  }
+
+  .nexu-pill-tabs--menu .tabs__tab {
+    display: inline-flex;
+    flex: 0 0 auto;
+    flex-direction: row;
+    align-items: center;
+    width: auto;
+    min-width: 0;
+    white-space: nowrap;
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    padding: 0.375rem 0.75rem;
+    color: var(--ih-muted, var(--muted));
+    z-index: 1;
+  }
+
+  .nexu-pill-tabs--menu .tabs__tab:not([data-selected="true"]) {
+    background-color: #ffffff;
+  }
+
+  .nexu-pill-tabs--menu .tabs__tab[data-hovered="true"]:not([data-selected="true"]) {
+    background-color: #ffffff;
+    color: var(--ih-text, var(--foreground));
+  }
+
+  .nexu-pill-tabs--menu .tabs__indicator {
+    background-color: #062443;
+    border-radius: 0.5rem;
+    box-shadow: none;
+  }
+
+  .nexu-pill-tabs--menu .tabs__tab[data-selected="true"] {
+    color: #ffffff;
+  }
+
+  html.light[data-theme="grupobrt-backoffice"] .nexu-pill-tabs--menu .tabs__tab[data-selected="true"] {
+    color: #ffffff;
+  }
+
+  /* Input — altura h-12 e texto centralizado (sobrescreve py-2 do HeroUI) */
+  .nexu-field-input.input {
+    @apply h-12 min-h-12 py-0 leading-none;
+  }
+
+  /* Select — valor alinhado ao chevron */
+  .nexu-select-trigger.select__trigger {
+    @apply inline-flex h-12 min-h-12 items-center py-0;
+  }
+
+  .nexu-select-trigger .select__value {
+    @apply flex items-center self-center truncate leading-none whitespace-nowrap;
+  }
+
+  .nexu-select-trigger .select__indicator {
+    top: 50%;
+    bottom: auto;
+    margin-block: 0;
+    translate: 0 -50%;
+  }
+
+  /* SearchField em toolbars */
+  .nexu-search-field-group.search-field__group {
+    @apply h-12 min-h-12 items-center;
+  }
+
+  .nexu-search-field-group .search-field__input {
+    @apply py-0 leading-none;
+  }
+
+  /* NumberField */
+  .nexu-number-field-group {
+    @apply items-center;
+  }
+
+  .nexu-number-field-group .number-field__input {
+    @apply py-0 leading-none;
+  }
+
+  /* DatePicker — segmentos centralizados no h-12 */
+  .nexu-date-field-group.input-group {
+    @apply h-12 min-h-12 items-center py-0 shadow-none;
+  }
+
+  .nexu-date-field-group .input-group__input {
+    @apply flex items-center py-0 leading-none;
+  }
+
+  .nexu-date-range-field-group .date-input-group__input-container {
+    @apply flex min-w-0 flex-none items-center gap-1;
+  }
+
+  .nexu-date-range-field-group .date-input-group__input {
+    @apply w-auto flex-none grow-0 items-center py-0 leading-none;
+  }
+
+  /* Pagination — destaca a página atual com a cor primary do tema. */
+  .pagination__link[aria-current="page"],
+  .pagination__link[data-active="true"] {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  /* Pagination — hover igual aos inputs auth (--field-inset-hover). */
+  .brt-backoffice .pagination__link,
+  [data-theme="grupobrt-backoffice"] .pagination__link {
+    --pagination-link-bg-hover: var(--field-inset-hover);
+    --pagination-link-bg-pressed: var(--field-inset-hover);
+  }
+
+  .brt-backoffice .pagination__link:not([data-active="true"]):not([aria-current="page"]):is(
+      :hover,
+      [data-hovered="true"]
+    ),
+  [data-theme="grupobrt-backoffice"]
+    .pagination__link:not([data-active="true"]):not([aria-current="page"]):is(
+      :hover,
+      [data-hovered="true"]
+    ) {
+    background-color: var(--field-inset-hover) !important;
+    color: rgb(255 255 255 / 0.92) !important;
+  }
+
+  .brt-backoffice .pagination__link:is([data-active="true"], [aria-current="page"]):is(
+      :hover,
+      [data-hovered="true"]
+    ),
+  [data-theme="grupobrt-backoffice"]
+    .pagination__link:is([data-active="true"], [aria-current="page"]):is(:hover, [data-hovered="true"]) {
+    background-color: var(--accent) !important;
+    color: var(--accent-foreground) !important;
+  }
+
+  /* Tooltip — HeroUI usa break-all e parte palavras no meio */
+  .tooltip {
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+
+  .tooltip.nexu-tooltip-warning {
+    background-color: color-mix(in oklab, var(--warning) 22%, var(--overlay));
+    color: color-mix(in oklab, var(--warning) 38%, var(--eclipse));
+  }
+
+  .tooltip.nexu-tooltip-warning [data-slot="overlay-arrow"] {
+    fill: color-mix(in oklab, var(--warning) 22%, var(--overlay));
+    stroke: color-mix(in oklab, var(--warning) 35%, transparent);
+  }
+
+  .popover.nexu-popover-warning {
+    background-color: color-mix(in oklab, var(--warning) 22%, var(--overlay));
+    color: color-mix(in oklab, var(--warning) 38%, var(--eclipse));
+  }
+
+  .popover.nexu-popover-warning [data-slot="popover-overlay-arrow"] {
+    fill: color-mix(in oklab, var(--warning) 22%, var(--overlay));
+    stroke: color-mix(in oklab, var(--warning) 35%, transparent);
+  }
+
+}
+
+/*
+ * Filtros de status (HeroUI Tabs) — cada .tabs__tab vem com w-full e empilha em coluna.
+ */
+.nexu-pill-tabs--menu .tabs__list[data-orientation="horizontal"] {
+  display: inline-flex !important;
+  flex-flow: row wrap !important;
+  width: auto !important;
+}
+
+.nexu-pill-tabs--menu .tabs__list[data-orientation="horizontal"] .tabs__tab {
+  width: auto !important;
+  flex: 0 0 auto !important;
+}
+
+.nexu-pill-tabs--menu .tabs__tab:not([data-selected="true"]) {
+  background-color: #ffffff !important;
+}
+
+/*
+ * Toast de sucesso — fundo verde e texto branco.
+ * Fora de @layer para vencer o bg-surface e o text-success do HeroUI.
+ */
+.toast.toast--success {
+  background-color: #15803d;
+  color: #ffffff;
+}
+
+.toast.toast--success .toast__title,
+.toast.toast--success .toast__description,
+.toast.toast--success .toast__indicator,
+.toast.toast--success .toast__close-button {
+  color: #ffffff;
+}
+
+.toast.toast--success .toast__close-button,
+.toast.toast--success .toast__close-button:hover,
+.toast.toast--success .toast__close-button[data-hovered="true"] {
+  background-color: rgb(255 255 255 / 0.16);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+/* Overlay menus — HeroUI default is radius-3xl (~32px). Unlayered so it wins. */
+.select__popover,
+.autocomplete__popover,
+.popover {
+  border-radius: 0.5rem;
+}
+
+/*
+ * Login — HeroUI dark usa --default cinza no variant secondary; forçamos azul BRT.
+ * Unlayered (fora de @layer) para vencer input.css do HeroUI.
+ */
+[data-theme="grupobrt-backoffice"] .input.nexu-field-input--auth {
+  --input-bg: var(--field-inset);
+  --input-bg-hover: var(--field-inset-hover);
+  --input-bg-focus: var(--field-inset);
+  --field-background: var(--field-inset);
+  --field-foreground: #ffffff;
+  --field-border: rgb(255 255 255 / 0.14);
+  --field-border-hover: rgb(255 255 255 / 0.24);
+  --field-border-focus: var(--accent);
+
+  background-color: var(--field-inset) !important;
+  border-color: rgb(255 255 255 / 0.14) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+  box-shadow: none !important;
+}
+
+[data-theme="grupobrt-backoffice"] .input::placeholder,
+[data-theme="grupobrt-backoffice"] .textarea::placeholder,
+[data-theme="grupobrt-backoffice"] .search-field__input::placeholder {
+  color: var(--field-placeholder) !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: var(--field-placeholder);
+}
+
+[data-theme="grupobrt-backoffice"] .input.nexu-field-input--auth::placeholder {
+  color: var(--field-placeholder) !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: var(--field-placeholder);
+}
+
+[data-theme="grupobrt-backoffice"] .input.nexu-field-input--auth:hover:not(:focus):not(:focus-visible),
+[data-theme="grupobrt-backoffice"] .input.nexu-field-input--auth[data-hovered="true"]:not([data-focused="true"]) {
+  background-color: var(--field-inset-hover) !important;
+  border-color: var(--field-border-hover) !important;
+}
+
+/* Tabelas HeroUI — header branco, corpo azul inset (mesma lógica dos inputs). */
+.brt-backoffice .brt-data-table.table-root,
+[data-theme="grupobrt-backoffice"] .brt-data-table.table-root {
+  border-radius: 0.75rem !important;
+  overflow: hidden !important;
+}
+
+.brt-backoffice .brt-data-table.table-root--primary,
+[data-theme="grupobrt-backoffice"] .brt-data-table.table-root--primary {
+  background-color: transparent !important;
+  padding: 0 !important;
+  border-radius: 0.75rem !important;
+}
+
+.brt-backoffice .brt-data-table.table-root--primary .table__content,
+[data-theme="grupobrt-backoffice"] .brt-data-table.table-root--primary .table__content {
+  overflow: visible !important;
+  border-radius: 0 !important;
+}
+
+.brt-backoffice .brt-data-table .table__header,
+[data-theme="grupobrt-backoffice"] .brt-data-table .table__header {
+  background-color: transparent !important;
+  border-color: rgb(255 255 255 / 0.1) !important;
+}
+
+.brt-backoffice .brt-data-table .table__column,
+[data-theme="grupobrt-backoffice"] .brt-data-table .table__column {
+  background-color: var(--surface) !important;
+  color: #ffffff !important;
+  font-weight: 600;
+  border-color: rgb(255 255 255 / 0.08) !important;
+}
+
+.brt-backoffice .brt-data-table .table__column::after,
+[data-theme="grupobrt-backoffice"] .brt-data-table .table__column::after {
+  background-color: rgb(255 255 255 / 0.14) !important;
+}
+
+.brt-backoffice .brt-data-table .table__cell,
+[data-theme="grupobrt-backoffice"] .brt-data-table .table__cell {
+  background-color: var(--field-inset) !important;
+  color: rgb(255 255 255 / 0.92) !important;
+  border-color: rgb(255 255 255 / 0.08) !important;
+}
+
+.brt-backoffice .brt-data-table .table__row:hover .table__cell,
+.brt-backoffice .brt-data-table .table__row[data-hovered="true"] .table__cell,
+[data-theme="grupobrt-backoffice"] .brt-data-table .table__row:hover .table__cell,
+[data-theme="grupobrt-backoffice"] .brt-data-table .table__row[data-hovered="true"] .table__cell {
+  background-color: var(--field-inset-hover) !important;
+}
+
+.brt-backoffice .brt-data-table .table__footer,
+[data-theme="grupobrt-backoffice"] .brt-data-table .table__footer {
+  background-color: var(--surface) !important;
+  color: rgb(255 255 255 / 0.72) !important;
+  border-top: 1px solid rgb(255 255 255 / 0.1) !important;
+}
+
+html.light[data-theme="grupobrt-backoffice"] .brt-data-table .table__header {
+  border-color: var(--border-subtle) !important;
+}
+
+html.light[data-theme="grupobrt-backoffice"] .brt-data-table .table__column {
+  background-color: var(--surface) !important;
+  color: var(--foreground) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+html.light[data-theme="grupobrt-backoffice"] .brt-data-table .table__column::after {
+  background-color: var(--border-subtle) !important;
+}
+
+html.light[data-theme="grupobrt-backoffice"] .brt-data-table .table__cell {
+  background-color: var(--surface) !important;
+  color: var(--foreground) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+html.light[data-theme="grupobrt-backoffice"] .brt-data-table .table__row:hover .table__cell,
+html.light[data-theme="grupobrt-backoffice"] .brt-data-table .table__row[data-hovered="true"] .table__cell {
+  background-color: var(--surface-elevated) !important;
+}
+
+html.light[data-theme="grupobrt-backoffice"] .brt-data-table .table__footer {
+  background-color: var(--surface) !important;
+  color: var(--muted) !important;
+  border-top-color: var(--border-subtle) !important;
+}
+
+/* Remove “pílulas” nos cantos da 1ª/última linha e do header (HeroUI primary/secondary). */
+.brt-backoffice .brt-data-table .table__column,
+.brt-backoffice .brt-data-table.table-root--secondary .table__column:first-child,
+.brt-backoffice .brt-data-table.table-root--secondary .table__column:last-child,
+[data-theme="grupobrt-backoffice"] .brt-data-table .table__column,
+[data-theme="grupobrt-backoffice"] .brt-data-table.table-root--secondary .table__column:first-child,
+[data-theme="grupobrt-backoffice"] .brt-data-table.table-root--secondary .table__column:last-child {
+  border-radius: 0 !important;
+}
+
+.brt-backoffice .brt-data-table .table__body tr td,
+.brt-backoffice .brt-data-table .table__body tr:first-child td:first-child,
+.brt-backoffice .brt-data-table .table__body tr:first-child td:last-child,
+.brt-backoffice .brt-data-table .table__body tr:last-child td:first-child,
+.brt-backoffice .brt-data-table .table__body tr:last-child td:last-child,
+[data-theme="grupobrt-backoffice"] .brt-data-table .table__body tr td,
+[data-theme="grupobrt-backoffice"] .brt-data-table .table__body tr:first-child td:first-child,
+[data-theme="grupobrt-backoffice"] .brt-data-table .table__body tr:first-child td:last-child,
+[data-theme="grupobrt-backoffice"] .brt-data-table .table__body tr:last-child td:first-child,
+[data-theme="grupobrt-backoffice"] .brt-data-table .table__body tr:last-child td:last-child {
+  border-radius: 0 !important;
+}
+
+.brt-backoffice .brt-data-table .table__body:not(tbody),
+[data-theme="grupobrt-backoffice"] .brt-data-table .table__body:not(tbody) {
+  border-radius: 0 !important;
+  overflow: visible !important;
+}
+
+.brt-backoffice .brt-data-table .table__scroll-container,
+[data-theme="grupobrt-backoffice"] .brt-data-table .table__scroll-container {
+  scrollbar-color: rgb(255 255 255 / 0.22) transparent;
+}
+
+/*
+ * Listas paginadas: altura natural (10 linhas), scroll só na página (main).
+ * HeroUI usa overflow-x-auto no scroll-container; sem overflow-y explícito o browser vira auto e aparece barra vertical.
+ */
+.brt-backoffice .brt-data-table--list-expand.table-root,
+[data-theme="grupobrt-backoffice"] .brt-data-table--list-expand.table-root {
+  overflow: visible !important;
+}
+
+.brt-backoffice .brt-data-table--list-expand.table-root--primary .table__content,
+[data-theme="grupobrt-backoffice"] .brt-data-table--list-expand.table-root--primary .table__content {
+  overflow: visible !important;
+}
+
+.brt-backoffice .brt-data-table--list-expand .table__scroll-container,
+[data-theme="grupobrt-backoffice"] .brt-data-table--list-expand .table__scroll-container,
+.brt-backoffice .brt-data-table--list-expand .table__scroll-container--list-no-y,
+[data-theme="grupobrt-backoffice"] .brt-data-table--list-expand .table__scroll-container--list-no-y {
+  max-height: none !important;
+  overflow-x: auto !important;
+  overflow-y: visible !important;
+}
+
+.brt-backoffice .brt-data-table--list-expand .table__scroll-container::-webkit-scrollbar:vertical,
+[data-theme="grupobrt-backoffice"] .brt-data-table--list-expand .table__scroll-container::-webkit-scrollbar:vertical {
+  display: none;
+  width: 0;
+}
+
+[data-theme="grupobrt-backoffice"] .input.nexu-field-input--auth:focus,
+[data-theme="grupobrt-backoffice"] .input.nexu-field-input--auth:focus-visible,
+[data-theme="grupobrt-backoffice"] .input.nexu-field-input--auth[data-focused="true"],
+[data-theme="grupobrt-backoffice"] .input.nexu-field-input--auth[data-focus-visible="true"] {
+  background-color: var(--field-inset) !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 2px rgb(201 164 95 / 0.22) !important;
+}
+
+[data-theme="grupobrt-backoffice"] .nexu-select-trigger--auth.select__trigger {
+  --field-background: var(--field-inset);
+  --field-foreground: #ffffff;
+  --field-border: rgb(255 255 255 / 0.14);
+  --field-border-hover: rgb(255 255 255 / 0.24);
+  --field-border-focus: var(--accent);
+
+  background-color: var(--field-inset) !important;
+  border-color: rgb(255 255 255 / 0.14) !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+[data-theme="grupobrt-backoffice"]
+  .nexu-select-trigger--auth.select__trigger:hover:not(:focus):not(:focus-visible),
+[data-theme="grupobrt-backoffice"]
+  .nexu-select-trigger--auth.select__trigger[data-hovered="true"]:not([data-focused="true"]) {
+  background-color: var(--field-inset-hover) !important;
+  border-color: var(--field-border-hover) !important;
+}
+
+[data-theme="grupobrt-backoffice"] .nexu-select-trigger--auth.select__trigger:focus,
+[data-theme="grupobrt-backoffice"] .nexu-select-trigger--auth.select__trigger:focus-visible,
+[data-theme="grupobrt-backoffice"] .nexu-select-trigger--auth.select__trigger[data-focused="true"],
+[data-theme="grupobrt-backoffice"] .nexu-select-trigger--auth.select__trigger[data-focus-visible="true"] {
+  background-color: var(--field-inset) !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 2px rgb(201 164 95 / 0.22) !important;
+}
+
+[data-theme="grupobrt-backoffice"] .nexu-date-field-group--auth.input-group,
+[data-theme="grupobrt-backoffice"] .nexu-date-field-group--auth.date-input-group {
+  --field-background: var(--field-inset);
+  --field-foreground: #ffffff;
+  --field-border: rgb(255 255 255 / 0.14);
+  --field-border-hover: rgb(255 255 255 / 0.24);
+  --field-border-focus: var(--accent);
+
+  background-color: var(--field-inset) !important;
+  border-color: rgb(255 255 255 / 0.14) !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+[data-theme="grupobrt-backoffice"]
+  .nexu-date-field-group--auth.input-group:hover:not(:focus-within):not([data-focus-within="true"]),
+[data-theme="grupobrt-backoffice"]
+  .nexu-date-field-group--auth.input-group[data-hovered="true"]:not([data-focus-within="true"]) {
+  background-color: var(--field-inset-hover) !important;
+  border-color: var(--field-border-hover) !important;
+}
+
+[data-theme="grupobrt-backoffice"] .nexu-date-field-group--auth.input-group:focus-within,
+[data-theme="grupobrt-backoffice"] .nexu-date-field-group--auth.input-group[data-focus-within="true"] {
+  background-color: var(--field-inset) !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 2px rgb(201 164 95 / 0.22) !important;
+}
+
+[data-theme="grupobrt-backoffice"] .nexu-date-field-group--auth .date-input-group__segment,
+[data-theme="grupobrt-backoffice"] .nexu-date-field-group--auth [data-type] {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+}
+
+[data-theme="grupobrt-backoffice"] .nexu-date-field-group--auth .date-input-group__segment[data-placeholder="true"],
+[data-theme="grupobrt-backoffice"] .nexu-date-field-group--auth [data-placeholder="true"] {
+  color: var(--field-placeholder) !important;
+}
+
+[data-theme="grupobrt-backoffice"] .nexu-date-field-group--auth .input-group__suffix,
+[data-theme="grupobrt-backoffice"] .nexu-date-field-group--auth .date-input-group__suffix {
+  color: rgb(255 255 255 / 0.65) !important;
+}
+
+[data-theme="grupobrt-backoffice"] .select__popover.nexu-select-popover-auth,
+[data-theme="grupobrt-backoffice"] .date-picker__popover.nexu-select-popover-auth,
+[data-theme="grupobrt-backoffice"] .date-range-picker__popover.nexu-select-popover-auth,
+[data-theme="grupobrt-backoffice"] .popover.nexu-select-popover-auth,
+[data-theme="grupobrt-backoffice"] .dropdown__popover.nexu-select-popover-auth {
+  --overlay: var(--field-inset);
+  background-color: var(--field-inset) !important;
+  border: 1px solid rgb(255 255 255 / 0.14) !important;
+  color: #ffffff !important;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.35) !important;
+}
+
+[data-theme="grupobrt-backoffice"] .nexu-select-popover-auth [role="option"],
+[data-theme="grupobrt-backoffice"] .nexu-select-popover-auth .listbox-item {
+  color: rgb(255 255 255 / 0.92) !important;
+}
+
+[data-theme="grupobrt-backoffice"] .nexu-select-popover-auth [role="option"]:is(:hover, [data-hovered="true"]),
+[data-theme="grupobrt-backoffice"] .nexu-select-popover-auth .listbox-item:is(:hover, [data-hovered="true"]) {
+  background-color: var(--field-inset-hover) !important;
+  color: #ffffff !important;
+}
+
+[data-theme="grupobrt-backoffice"] .nexu-select-popover-auth [role="option"][data-selected="true"],
+[data-theme="grupobrt-backoffice"] .nexu-select-popover-auth .listbox-item[data-selected="true"] {
+  background-color: rgb(255 255 255 / 0.08) !important;
+  color: #ffffff !important;
+}
+
+/* Calendário do DatePicker — mesmo azul do popover auth */
+[data-theme="grupobrt-backoffice"] .nexu-select-popover-auth .nexu-calendar-auth.calendar {
+  background-color: transparent !important;
+  color: #ffffff !important;
+}
+
+[data-theme="grupobrt-backoffice"] .nexu-select-popover-auth .nexu-calendar-auth .calendar__heading,
+[data-theme="grupobrt-backoffice"] .nexu-select-popover-auth .nexu-calendar-auth .calendar__header-cell {
+  color: rgb(255 255 255 / 0.92) !important;
+}
+
+[data-theme="grupobrt-backoffice"] .nexu-select-popover-auth .nexu-calendar-auth .calendar__cell {
+  color: rgb(255 255 255 / 0.9) !important;
+}
+
+[data-theme="grupobrt-backoffice"] .nexu-select-popover-auth .nexu-calendar-auth .calendar__cell[data-disabled="true"] {
+  color: rgb(255 255 255 / 0.28) !important;
+}
+
+[data-theme="grupobrt-backoffice"] .nexu-select-popover-auth .nexu-calendar-auth .calendar__nav-button {
+  color: rgb(255 255 255 / 0.75) !important;
+}
+
+[data-theme="grupobrt-backoffice"] .nexu-select-popover-auth .nexu-calendar-auth .calendar__nav-button:hover,
+[data-theme="grupobrt-backoffice"] .nexu-select-popover-auth .nexu-calendar-auth .calendar__nav-button[data-hovered="true"] {
+  background-color: var(--field-inset-hover) !important;
+  color: #ffffff !important;
+}
+
+[data-theme="grupobrt-backoffice"] .nexu-select-popover-auth .text-muted {
+  color: rgb(255 255 255 / 0.55) !important;
+}
+
+[data-theme="grupobrt-backoffice"] .nexu-select-popover-auth [role="menuitem"],
+[data-theme="grupobrt-backoffice"] .nexu-select-popover-auth .menu__item,
+[data-theme="grupobrt-backoffice"] .nexu-select-popover-auth .list-box-item {
+  color: rgb(255 255 255 / 0.92) !important;
+}
+
+[data-theme="grupobrt-backoffice"] .nexu-select-popover-auth [role="menuitem"]:is(:hover, [data-hovered="true"]),
+[data-theme="grupobrt-backoffice"] .nexu-select-popover-auth .menu__item:is(:hover, [data-hovered="true"]),
+[data-theme="grupobrt-backoffice"] .nexu-select-popover-auth .list-box-item:is(:hover, [data-hovered="true"]) {
+  background-color: var(--field-inset-hover) !important;
+  color: #ffffff !important;
+}
+
+/* Switch — trilho inativo = azul do card do form (--surface), não o inset dos inputs */
+[data-theme="grupobrt-backoffice"] .switch.nexu-switch-auth {
+  --switch-control-bg: var(--surface);
+  --switch-control-bg-hover: var(--surface);
+  --switch-control-bg-pressed: var(--surface);
+}
+
+[data-theme="grupobrt-backoffice"] .switch.nexu-switch-auth:not([data-selected="true"]) .switch__control,
+[data-theme="grupobrt-backoffice"] .switch.nexu-switch-auth:not([data-selected="true"]) .nexu-switch-auth__control {
+  background-color: var(--surface) !important;
+  box-shadow: inset 0 0 0 1px var(--border-subtle) !important;
+}
+
+[data-theme="grupobrt-backoffice"] .dropdown__popover.nexu-select-popover-auth .dropdown__menu {
+  background-color: transparent !important;
+}
+
+/* Modais de confirmação — mesmo azul do card de formulário (--surface) */
+[data-theme="grupobrt-backoffice"] .alert-dialog__dialog.nexu-alert-dialog-surface {
+  --overlay: var(--surface);
+  background-color: var(--surface) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--foreground) !important;
+  box-shadow: 0 20px 48px rgb(0 0 0 / 0.45) !important;
+}
+
+[data-theme="grupobrt-backoffice"] .alert-dialog__dialog.nexu-alert-dialog-surface .alert-dialog__heading {
+  color: var(--foreground) !important;
+}
+
+[data-theme="grupobrt-backoffice"] .alert-dialog__dialog.nexu-alert-dialog-surface .alert-dialog__body,
+[data-theme="grupobrt-backoffice"] .alert-dialog__dialog.nexu-alert-dialog-surface .alert-dialog__body p {
+  color: var(--foreground) !important;
+}
+
+[data-theme="grupobrt-backoffice"] .button.nexu-btn-outline-surface.button--outline {
+  --button-bg: transparent;
+  --button-bg-hover: var(--field-inset);
+  --button-bg-pressed: var(--field-inset-hover);
+  --button-fg: #ffffff;
+  background-color: transparent !important;
+  border: 1px solid #ffffff !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+[data-theme="grupobrt-backoffice"] .button.nexu-btn-outline-surface.button--outline:is(:hover, [data-hovered="true"]) {
+  background-color: var(--field-inset) !important;
+  border-color: rgb(255 255 255 / 0.14) !important;
+  color: #ffffff !important;
+}
+
+[data-theme="grupobrt-backoffice"] .button.nexu-btn-outline-surface.button--outline:active,
+[data-theme="grupobrt-backoffice"] .button.nexu-btn-outline-surface.button--outline[data-pressed="true"] {
+  background-color: var(--field-inset-hover) !important;
+}
+
+[data-theme="grupobrt-backoffice"] .textarea.nexu-field-textarea--auth {
+  --textarea-bg: var(--field-inset);
+  --textarea-bg-hover: var(--field-inset-hover);
+  --textarea-bg-focus: var(--field-inset);
+  --field-background: var(--field-inset);
+  --field-foreground: #ffffff;
+  --field-border: rgb(255 255 255 / 0.14);
+  --field-border-hover: rgb(255 255 255 / 0.24);
+  --field-border-focus: var(--accent);
+
+  background-color: var(--field-inset) !important;
+  border-color: rgb(255 255 255 / 0.14) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+  box-shadow: none !important;
+}
+
+[data-theme="grupobrt-backoffice"] .textarea.nexu-field-textarea--auth::placeholder {
+  color: var(--field-placeholder) !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: var(--field-placeholder);
+}
+
+[data-theme="grupobrt-backoffice"] .textarea.nexu-field-textarea--auth:hover:not(:focus):not(:focus-visible),
+[data-theme="grupobrt-backoffice"] .textarea.nexu-field-textarea--auth[data-hovered="true"]:not([data-focused="true"]) {
+  background-color: var(--field-inset-hover) !important;
+  border-color: var(--field-border-hover) !important;
+}
+
+[data-theme="grupobrt-backoffice"] .textarea.nexu-field-textarea--auth:focus,
+[data-theme="grupobrt-backoffice"] .textarea.nexu-field-textarea--auth:focus-visible,
+[data-theme="grupobrt-backoffice"] .textarea.nexu-field-textarea--auth[data-focused="true"],
+[data-theme="grupobrt-backoffice"] .textarea.nexu-field-textarea--auth[data-focus-visible="true"] {
+  background-color: var(--field-inset) !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 2px rgb(201 164 95 / 0.22) !important;
+}
+
+[data-theme="grupobrt-backoffice"] .nexu-rich-paragraph-editor:empty::before {
+  content: attr(data-placeholder);
+  color: var(--field-placeholder);
+  pointer-events: none;
+}
+
+[data-theme="grupobrt-backoffice"] .nexu-rich-paragraph-editor p {
+  margin: 0 0 0.75rem;
+}
+
+[data-theme="grupobrt-backoffice"] .nexu-rich-paragraph-editor p:last-child {
+  margin-bottom: 0;
+}
+
+[data-theme="grupobrt-backoffice"] .nexu-rich-paragraph-editor:focus,
+[data-theme="grupobrt-backoffice"] .nexu-rich-paragraph-editor:focus-visible {
+  background-color: var(--field-inset) !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 2px rgb(201 164 95 / 0.22) !important;
+}
+
+/* TipTap — editor rich text CMS (notícias) */
+[data-theme="grupobrt-backoffice"] .nexu-rich-text-field {
+  --field-background: var(--field-inset);
+  --field-foreground: #ffffff;
+  --field-border: rgb(255 255 255 / 0.14);
+  background-color: var(--field-inset) !important;
+  border-color: rgb(255 255 255 / 0.14) !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+[data-theme="grupobrt-backoffice"] .nexu-rich-text-field:focus-within {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 2px rgb(201 164 95 / 0.22) !important;
+}
+
+[data-theme="grupobrt-backoffice"] .nexu-rich-text-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  border-bottom: 1px solid rgb(255 255 255 / 0.12);
+  background-color: rgb(0 0 0 / 0.12);
+  padding: 0.375rem 0.5rem;
+}
+
+[data-theme="grupobrt-backoffice"] .nexu-rich-text-toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2rem;
+  min-width: 2rem;
+  border-radius: 0.5rem;
+  border: 1px solid transparent;
+  color: rgb(255 255 255 / 0.82);
+  background: transparent;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+}
+
+[data-theme="grupobrt-backoffice"] .nexu-rich-text-toolbar-btn:hover {
+  background-color: var(--field-inset-hover);
+  border-color: rgb(255 255 255 / 0.14);
+}
+
+[data-theme="grupobrt-backoffice"] .nexu-rich-text-toolbar-btn[data-active="true"] {
+  color: #ffffff;
+  background-color: rgb(201 164 95 / 0.22);
+  border-color: rgb(201 164 95 / 0.45);
+}
+
+[data-theme="grupobrt-backoffice"] .nexu-rich-text-editor-host .ProseMirror {
+  min-height: 14rem;
+  padding: 0.75rem 1rem;
+  outline: none;
+  color: #ffffff;
+}
+
+[data-theme="grupobrt-backoffice"] .nexu-rich-text-editor p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: var(--field-placeholder);
+}
+
+[data-theme="grupobrt-backoffice"] .nexu-rich-text-editor p {
+  margin: 0 0 0.75rem;
+}
+
+[data-theme="grupobrt-backoffice"] .nexu-rich-text-editor p:last-child {
+  margin-bottom: 0;
+}
+
+[data-theme="grupobrt-backoffice"] .nexu-rich-text-editor h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+[data-theme="grupobrt-backoffice"] .nexu-rich-text-editor ul,
+[data-theme="grupobrt-backoffice"] .nexu-rich-text-editor ol {
+  margin: 0 0 0.75rem;
+  padding-left: 1.25rem;
+}
+
+/* CMS — fundo das abas (mesmo azul inset dos inputs de login) */
+[data-theme="grupobrt-backoffice"] .nexu-cms-faq-tabs .tabs__list,
+[data-theme="grupobrt-backoffice"] .nexu-cms-the-group-tabs .tabs__list {
+  background-color: var(--field-inset) !important;
+}
+
+[data-theme="grupobrt-backoffice"] .nexu-cms-faq-tabs .tabs__tab:not([data-selected="true"]),
+[data-theme="grupobrt-backoffice"] .nexu-cms-the-group-tabs .tabs__tab:not([data-selected="true"]) {
+  color: rgb(255 255 255 / 0.72);
+}
+
+/* CMS — acordeão dentro do card: sem borda/sombra duplicada no root */
+[data-theme="grupobrt-backoffice"] .nexu-cms-faq-accordion.accordion--surface {
+  border: none;
+  box-shadow: none;
+  background-color: transparent;
+}
+
+[data-theme="grupobrt-backoffice"] .nexu-cms-faq-accordion.accordion--surface .accordion__item + .accordion__item {
+  margin-top: 0.75rem;
+}
+
+/* Faixa da pergunta = azul dos inputs; conteúdo aberto = surface. */
+[data-theme="grupobrt-backoffice"] .nexu-cms-faq-accordion.accordion--surface .accordion__item {
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
+  background-color: transparent;
+}
+
+[data-theme="grupobrt-backoffice"] .nexu-cms-faq-accordion.accordion--surface .accordion__item::after {
+  content: none;
+}
+
+[data-theme="grupobrt-backoffice"] .nexu-cms-faq-accordion.accordion--surface .accordion__panel,
+[data-theme="grupobrt-backoffice"] .nexu-cms-faq-accordion.accordion--surface .accordion__body,
+[data-theme="grupobrt-backoffice"] .nexu-cms-faq-accordion.accordion--surface .accordion__body-inner {
+  background-color: var(--surface);
+}
+
+[data-theme="grupobrt-backoffice"] .nexu-cms-faq-locale-body {
+  padding: 1.5rem 1.75rem 1.75rem !important;
+}
+
+/* CMS — trigger alinhado aos inputs auth (rounded-xl + azul inset + hover mais claro) */
+[data-theme="grupobrt-backoffice"] .nexu-cms-faq-accordion.accordion--surface .accordion__trigger {
+  --default: var(--field-inset);
+  --default-hover: var(--field-inset-hover);
+
+  display: flex;
+  width: 100%;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-radius: 0 !important;
+  border: none !important;
+  background-color: var(--field-inset) !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  padding-inline: 1rem;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+[data-theme="grupobrt-backoffice"]
+  .nexu-cms-faq-accordion.accordion--surface
+  .accordion__trigger:is(:hover, [data-hovered="true"]):not([aria-expanded="true"]):not(:focus):not(
+    :focus-visible
+  ):not([data-focus-visible="true"]) {
+  background-color: var(--field-inset-hover) !important;
+}
+
+[data-theme="grupobrt-backoffice"]
+  .nexu-cms-faq-accordion.accordion--surface
+  .accordion__trigger:is(:focus, :focus-visible, [data-focus-visible="true"]) {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 2px rgb(201 164 95 / 0.22) !important;
+  outline: none;
+}
+
+/*
+ * Invalid fields stay danger-only while focused.
+ * Unlayered so it beats HeroUI .input:focus ring-focus and focus-visible:border-accent.
+ */
+.input[aria-invalid="true"],
+.input[data-invalid="true"],
+textarea[aria-invalid="true"],
+.nexu-select-trigger[aria-invalid="true"],
+.nexu-select-trigger[data-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.input[aria-invalid="true"]:is(:focus, :focus-visible, [data-focused="true"], [data-focus-visible="true"]),
+.input[data-invalid="true"]:is(:focus, :focus-visible, [data-focused="true"], [data-focus-visible="true"]),
+textarea[aria-invalid="true"]:is(:focus, :focus-visible),
+.nexu-select-trigger[aria-invalid="true"]:is(:focus, :focus-visible, [data-focused="true"], [data-focus-visible="true"]),
+.nexu-select-trigger[data-invalid="true"]:is(:focus, :focus-visible, [data-focused="true"], [data-focus-visible="true"]) {
+  border-color: var(--danger);
+  --tw-ring-color: color-mix(in oklab, var(--danger) 20%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--danger) 20%, transparent);
+}
+
+button[aria-label^="Ver detalhes"],
+button[aria-label^="Salvar status"] {
+  outline: none;
+  box-shadow: none;
+  width: 2.25rem;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border-radius: 0.5rem !important;
+}
+
+button[aria-label^="Ver detalhes"]:is(:focus, :focus-visible),
+button[aria-label^="Salvar status"]:is(:focus, :focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
+pre.bg-gray-950 {
+  background-color: #0f172a !important;
+  color: #f1f5f9 !important;
+}
+
+/* Backoffice BRT — harmoniza componentes legados (fundo claro) com o tema escuro */
+.brt-backoffice .bg-white {
+  background-color: var(--surface) !important;
+  color: var(--foreground);
+}
+
+.brt-backoffice .border-gray-200,
+.brt-backoffice [class*="border-gray-200"] {
+  border-color: var(--border-subtle) !important;
+}
+
+.brt-backoffice .text-gray-900,
+.brt-backoffice .text-gray-700,
+.brt-backoffice .text-gray-600 {
+  color: var(--foreground) !important;
+}
+
+.brt-backoffice .text-muted,
+.brt-backoffice .text-gray-500 {
+  color: var(--muted) !important;
+}
+
+.brt-backoffice .bg-gray-50,
+.brt-backoffice .bg-gray-100 {
+  background-color: var(--surface-elevated) !important;
+}
+
+.brt-backoffice .hover\:bg-gray-50:hover {
+  background-color: rgb(255 255 255 / 0.06) !important;
+}
+
+.brt-backoffice .sidebar-scroll {
+  scrollbar-color: rgb(255 255 255 / 0.25) transparent;
+}
+
+/* Drawer (portal no html) — fechar no azul surface, X branco */
+[data-theme="grupobrt-backoffice"] .brt-lamina-preview-drawer__close.drawer__close-trigger,
+[data-theme="grupobrt-backoffice"] .brt-lamina-preview-drawer__close {
+  background-color: var(--surface) !important;
+  color: #ffffff !important;
+  border-color: transparent;
+}
+
+[data-theme="grupobrt-backoffice"] .brt-lamina-preview-drawer__close:is(:hover, [data-hovered="true"]) {
+  background-color: var(--field-inset-hover) !important;
+  color: #ffffff !important;
+}
+
+[data-theme="grupobrt-backoffice"] .brt-lamina-preview-drawer__close svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+/* Ficha do requisito. O drawer portaliza fora do .ih-scope; sem estes tokens o fundo fica transparente e a tabela aparece por baixo. */
+[data-theme="grupobrt-backoffice"] .ih-requirement-drawer-root {
+  background-color: rgb(6 36 67 / 0.46);
+}
+
+[data-theme="grupobrt-backoffice"] .drawer__dialog.ih-requirement-drawer {
+  --overlay: var(--surface);
+  --ih-bg: var(--surface);
+  --ih-panel: var(--surface);
+  --ih-text: var(--foreground);
+  --ih-muted: var(--muted);
+  --ih-subtle: var(--muted);
+  --ih-border: var(--border-subtle);
+  --ih-brand: var(--color-brt-blue);
+  --ih-green: #16805d;
+  --ih-amber: #99630a;
+  --ih-blue: #3364b6;
+  width: min(48rem, 100vw);
+  max-width: 100vw;
+  padding: 0;
+  background-color: var(--surface) !important;
+  color: var(--foreground);
+  box-shadow:
+    inset 3px 0 0 var(--accent),
+    -20px 0 48px rgb(6 36 67 / 0.2);
+}
+
+html.light[data-theme="grupobrt-backoffice"] .drawer__dialog.ih-requirement-drawer {
+  --ih-soft: #eef1f6;
+  --ih-brand-soft: #e6ecf2;
+  --ih-amber-soft: #fff4dc;
+  --ih-green-soft: #e8f6ef;
+  --ih-blue-soft: #e9f0ff;
+}
+
+html.dark[data-theme="grupobrt-backoffice"] .drawer__dialog.ih-requirement-drawer {
+  --ih-soft: rgb(255 255 255 / 0.08);
+  --ih-brand-soft: rgb(6 36 67 / 0.28);
+  --ih-amber-soft: rgb(153 99 10 / 0.18);
+  --ih-green-soft: rgb(22 128 93 / 0.18);
+  --ih-blue-soft: rgb(51 100 182 / 0.2);
+}
+
+[data-theme="grupobrt-backoffice"] .ih-requirement-drawer .drawer__header,
+[data-theme="grupobrt-backoffice"] .ih-requirement-drawer .drawer__body {
+  margin: 0;
+  background-color: var(--surface);
+}
+
+[data-theme="grupobrt-backoffice"] .ih-requirement-drawer .drawer__close-trigger {
+  position: static;
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.5rem;
+  color: var(--foreground);
+  background-color: var(--field-inset);
+  border: 1px solid var(--border-subtle);
+}
+
+[data-theme="grupobrt-backoffice"] .ih-requirement-drawer .drawer__close-trigger:is(:hover, [data-hovered="true"]) {
+  background-color: var(--field-inset-hover);
+  color: var(--foreground);
+}
+
+[data-theme="grupobrt-backoffice"] .ih-requirement-drawer .ih-field-surface.input,
+[data-theme="grupobrt-backoffice"] .ih-requirement-drawer .ih-field-surface.textarea,
+[data-theme="grupobrt-backoffice"] .ih-requirement-drawer .select .ih-field-surface {
+  --input-bg: var(--ih-panel);
+  --textarea-bg: var(--ih-panel);
+  background-color: var(--ih-panel) !important;
+  color: var(--ih-text, var(--foreground)) !important;
+  border-color: var(--ih-border, var(--border-subtle)) !important;
+}
+
+[data-theme="grupobrt-backoffice"] .ih-requirement-drawer .drawer__close-trigger svg {
+  color: var(--foreground);
+  stroke: var(--foreground);
+}
+
+/* Chips HeroUI — garante o tom escuro customizado (className) */
+.brt-backoffice [data-slot="chip"] {
+  background-image: none;
+}
+
+/* Filtros do painel IH — mesmo azul claro do corpo do card (--ih-panel) */
+.ih-scope .ih-panel-toolbar .select__trigger {
+  background-color: var(--ih-panel) !important;
+}
+
+.ih-scope .ih-panel-toolbar .select__trigger:is(:hover, [data-hovered="true"]) {
+  background-color: var(--ih-panel) !important;
+}
+
+.ih-scope .ih-panel-toolbar .ih-panel-search,
+.ih-scope .ih-panel-toolbar .ih-panel-search:is(:hover, :focus, :focus-visible) {
+  background-color: var(--ih-panel) !important;
+}

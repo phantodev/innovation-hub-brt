@@ -1,0 +1,10 @@
+{
+  "breadcrumbs": {
+    "home": "Início"
+  },
+  "dashboard": {
+    "breadcrumb": "Dashboard",
+    "title": "Dashboard",
+    "subtitle": "Área inicial do backoffice."
+  }
+}

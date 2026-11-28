@@ -1,0 +1,52 @@
+@layer theme {
+  html.dark[data-theme="grupobrt-backoffice"] {
+    --accent: #c9a45f;
+    --accent-foreground: #061827;
+    --background: #062443;
+    --foreground: #ffffff;
+    --link: #e8c98a;
+    --focus: #c9a45f;
+    --brand-panel: #062443;
+    --muted: rgb(255 255 255 / 0.68);
+    --surface: #102b43;
+    --surface-elevated: rgb(255 255 255 / 0.06);
+    --border-subtle: rgb(255 255 255 / 0.12);
+    /* Campos: azul mais escuro que o fundo (#062443) */
+    --field-inset: #011a33;
+    --field-inset-hover: #022447;
+    --field-placeholder: rgb(255 255 255 / 0.5);
+  }
+
+  html.light[data-theme="grupobrt-backoffice"] {
+    --accent: #c9a45f;
+    --accent-foreground: #061827;
+    --background: #eef2f7;
+    --foreground: #0c2742;
+    --link: #3d52b8;
+    --focus: #c9a45f;
+    --brand-panel: #ffffff;
+    --muted: #5b6b7c;
+    --surface: #ffffff;
+    --surface-elevated: #f6f8fb;
+    --border-subtle: rgb(6 36 67 / 0.12);
+    --field-inset: #f1f5f9;
+    --field-inset-hover: #e8edf3;
+    --field-placeholder: rgb(6 36 67 / 0.45);
+  }
+
+  html.dark[data-theme="grupobrt-backoffice"] .ih-scope {
+    --ih-soft: rgb(255 255 255 / 0.08);
+    --ih-brand-soft: rgb(6 36 67 / 0.28);
+    --ih-blue-soft: rgb(51 100 182 / 0.2);
+    --ih-amber-soft: rgb(153 99 10 / 0.18);
+    --ih-green-soft: rgb(22 128 93 / 0.18);
+  }
+
+  html.light[data-theme="grupobrt-backoffice"] .ih-scope {
+    --ih-soft: #eef1f6;
+    --ih-brand-soft: #e6ecf2;
+    --ih-blue-soft: #e9f0ff;
+    --ih-amber-soft: #fff4dc;
+    --ih-green-soft: #e8f6ef;
+  }
+}

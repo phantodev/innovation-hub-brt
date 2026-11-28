@@ -1,0 +1,26 @@
+{
+  "appName": "Backoffice BRT",
+  "confirmDelete": {
+    "cancel": "Cancelar",
+    "confirm": "Eliminar"
+  },
+  "errors": {
+    "boundary": {
+      "title": "Algo salió mal",
+      "message": "Ocurrió un error inesperado. Puede reintentar o volver al inicio.",
+      "retry": "Reintentar",
+      "home": "Ir al inicio"
+    }
+  },
+  "loadError": {
+    "title": "No fue posible cargar",
+    "network": "Compruebe su conexión a internet e inténtelo de nuevo. Si el problema continúa, póngase en contacto con el soporte.",
+    "retry": "Reintentar"
+  },
+  "notFound": {
+    "code": "404",
+    "title": "NOT FOUND",
+    "description": "Esta página no existe o la dirección es incorrecta.",
+    "home": "Volver al inicio"
+  }
+}

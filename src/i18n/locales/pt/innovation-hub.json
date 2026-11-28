@@ -1,0 +1,456 @@
+{
+  "dashboard": {
+    "eyebrow": "Visão geral",
+    "greeting": "Olá, colaborador!",
+    "subtitle": "Bem-vindo ao seu espaço para transformar ideias em impacto.",
+    "emptyIdeas": "Nenhuma ideia encontrada."
+  },
+  "hero": {
+    "kicker": "Inovação ao alcance de todos",
+    "title": "Transforme problemas em soluções.",
+    "body": "Compartilhe os desafios do seu dia a dia. Nossa inteligência artificial vai ajudar a transformar sua ideia em um projeto.",
+    "cta": "Cadastrar nova ideia"
+  },
+  "stats": {
+    "sectionTitle": "Suas ideias em números",
+    "sectionSubtitle": "Acompanhe o progresso das suas iniciativas.",
+    "myIdeas": "Minhas ideias",
+    "inDiscovery": "Em entrevista",
+    "inReview": "Em análise",
+    "inDevelopment": "Em desenvolvimento",
+    "deployed": "Entregues",
+    "hints": {
+      "totalRegistered": "Total cadastrado",
+      "discovery": "Discovery",
+      "review": "Revisão",
+      "inProduction": "Em produção"
+    }
+  },
+  "recent": {
+    "title": "Minhas ideias recentes",
+    "subtitle": "Veja as últimas atualizações.",
+    "viewAll": "Ver todas"
+  },
+  "journey": {
+    "title": "Da ideia à solução",
+    "subtitle": "Entenda como funciona a jornada de inovação.",
+    "step1Title": "Compartilhe sua ideia",
+    "step1Body": "Conte qual problema precisa resolver.",
+    "step2Title": "Converse com a IA",
+    "step2Body": "Detalhe o processo e os requisitos.",
+    "step3Title": "Análise e aprovação",
+    "step3Body": "A equipe avalia a proposta.",
+    "step4Title": "Desenvolvimento",
+    "step4Body": "Acompanhe a entrega da solução.",
+    "help": "Não precisa ter conhecimento técnico para contribuir."
+  },
+  "footer": {
+    "portal": "Innovation Hub · Portal corporativo",
+    "demo": "Dados fictícios para demonstração visual"
+  },
+  "table": {
+    "idea": "Ideia",
+    "status": "Status",
+    "updated": "Atualização",
+    "actions": "Ações",
+    "viewDetail": "Ver detalhes de {{title}}",
+    "deleteIdea": "Excluir {{title}}",
+    "deleteConfirm": "Excluir a ideia \"{{title}}\"? Esta ação não pode ser desfeita no protótipo."
+  },
+  "status": {
+    "draft": "Rascunho",
+    "submitted": "Enviada",
+    "inDiscovery": "Em entrevista",
+    "waitingInformation": "Aguardando informações",
+    "readyForSpecification": "Pronta para SPECS",
+    "waitingApproval": "Em análise",
+    "generatingSpecification": "Gerando SPECS",
+    "changesRequested": "Ajustes solicitados",
+    "approved": "Aprovada",
+    "rejected": "Rejeitada",
+    "cancelled": "Cancelada",
+    "deployed": "Entregue"
+  },
+  "ideas": {
+    "title": "Minhas ideias",
+    "subtitle": "Gerencie suas propostas e acompanhe cada etapa da jornada.",
+    "newCta": "Nova ideia",
+    "searchPlaceholder": "Buscar por título ou código…",
+    "filterAll": "Todas",
+    "filterAriaLabel": "Filtrar por status",
+    "empty": "Nenhuma ideia encontrada",
+    "emptyHint": "Cadastre uma nova ideia para começar."
+  },
+  "newIdea": {
+    "title": "Nova ideia",
+    "subtitle": "Conte o desafio com suas próprias palavras."
+  },
+  "interviews": {
+    "title": "Entrevistas",
+    "subtitle": "Explore a experiência de levantamento de requisitos com inteligência artificial."
+  },
+  "notifications": {
+    "title": "Notificações",
+    "subtitle": "Alertas sobre suas ideias e entrevistas.",
+    "markAll": "Marcar todas como lidas",
+    "markRead": "Marcar como lida",
+    "empty": "Sem notificações no momento.",
+    "viewIdea": "Ver ideia"
+  },
+  "ideaDetail": {
+    "title": "Detalhes da ideia",
+    "subtitle": "Acompanhe status, entrevista e requisitos.",
+    "updated": "Atualizada em {{date}}",
+    "edit": "Editar rascunho",
+    "editButton": "Editar",
+    "interviewCta": "Ir para entrevista",
+    "tabsAriaLabel": "Seções do detalhe da ideia",
+    "tabs": {
+      "overview": "Visão geral",
+      "requirements": "Requisitos",
+      "modules": "Módulos",
+      "files": "Arquivos",
+      "history": "Histórico"
+    },
+    "overviewHint": "Contexto do problema, impacto e proposta registrados no envio da ideia.",
+    "overviewEdit": {
+      "title": "Editar visão geral",
+      "subtitle": "Atualize o problema, o impacto, a solução proposta e quem se beneficia.",
+      "save": "Salvar alterações"
+    },
+    "filesHint": "Documentos e anexos vinculados a esta ideia.",
+    "requirementsHint": "Resumo dos requisitos levantados na entrevista.",
+    "noRequirements": "Ainda não há requisitos registrados.",
+    "viewAllRequirements": "Ver documentação completa",
+    "filesPlaceholder": "Anexos estarão disponíveis em versão futura.",
+    "noHistory": "Nenhum evento registrado.",
+    "modulesHint": "Escopo funcional da solução organizado por módulos.",
+    "history": {
+      "title": "Histórico de alterações",
+      "subtitle": "Trilha de auditoria da documentação, requisitos e entrevista.",
+      "tableAriaLabel": "Histórico de alterações da ideia",
+      "unknownActor": "Sistema",
+      "columns": {
+        "changedAt": "Data de alteração",
+        "actor": "Responsável",
+        "changeArea": "O que alterou",
+        "detail": "Detalhe",
+        "reference": "Referência",
+        "action": "Evento"
+      },
+      "changeArea": {
+        "DESCRIPTION": "Descrição",
+        "BUSINESS_RULES": "Regras de negócio",
+        "PROTOTYPE": "Protótipo",
+        "REQUIREMENTS": "Requisitos",
+        "ACCEPTANCE_CRITERIA": "Critérios de aceite",
+        "SPECIFICATION": "Especificação",
+        "INTERVIEW": "Entrevista",
+        "STATUS": "Status",
+        "APPROVAL": "Aprovação",
+        "ATTACHMENT": "Anexos",
+        "READINESS": "Prontidão"
+      },
+      "actions": {
+        "CREATED": "Ideia criada",
+        "IDEA_UPDATED": "Descrição atualizada",
+        "STATUS_CHANGED": "Status da ideia alterado",
+        "SENT": "Mensagem registrada na entrevista",
+        "REQUIREMENT_UPDATED": "Requisito atualizado",
+        "ACCEPTANCE_UPDATED": "Critérios de aceite atualizados",
+        "BUSINESS_RULE_LINKED": "Regra de negócio vinculada",
+        "SPECIFICATION_GENERATED": "Especificação gerada",
+        "PROTOTYPE_PUBLISHED": "Protótipo publicado",
+        "READINESS_UPDATED": "Prontidão revisada",
+        "APPROVED": "Aprovação registrada",
+        "REJECTED": "Rejeição registrada"
+      }
+    }
+  },
+  "ideaEdit": {
+    "title": "Editar ideia",
+    "subtitle": "Atualize as informações do rascunho."
+  },
+  "alertDialog": {
+    "deleteAction": "Excluir"
+  },
+  "ideaModules": {
+    "title": "Módulos da solução",
+    "subtitle": "Nome, descrição e status de cada módulo no escopo desta ideia.",
+    "newButton": "Novo",
+    "create": {
+      "title": "Novo módulo",
+      "subtitle": "Cadastre um módulo no escopo desta ideia.",
+      "slugLabel": "Identificador do módulo",
+      "slugHint": "Deve ser o mesmo slug usado nos requisitos (importação, conciliação, etc.).",
+      "save": "Criar módulo",
+      "validation": "Preencha nome e descrição.",
+      "duplicateSlug": "Já existe um módulo com esse identificador nesta ideia.",
+      "noSlugAvailable": "Todos os identificadores de módulo já foram cadastrados nesta ideia."
+    },
+    "tableAriaLabel": "Módulos da ideia",
+    "empty": "Nenhum módulo cadastrado para esta ideia.",
+    "viewDescription": "Ver descrição de {{name}}",
+    "editDescription": "Editar descrição de {{name}}",
+    "delete": "Excluir módulo {{name}}",
+    "deleteDialogTitle": "Excluir módulo?",
+    "deleteConfirm": "O módulo \"{{name}}\" será removido desta ideia. Os requisitos vinculados ao slug permanecem no catálogo.",
+    "columns": {
+      "name": "Nome",
+      "description": "Descrição",
+      "status": "Status"
+    },
+    "viewDrawer": {
+      "title": "Descrição do módulo"
+    },
+    "editDrawer": {
+      "title": "Editar descrição",
+      "subtitle": "Atualize a descrição do módulo {{name}}.",
+      "save": "Salvar alterações"
+    },
+    "status": {
+      "IN_DISCOVERY": "Em discovery",
+      "IN_SCOPE": "No escopo",
+      "VALIDATED": "Validado",
+      "ON_HOLD": "Em pausa"
+    }
+  },
+  "requirements": {
+    "title": "Requisitos",
+    "newButton": "Novo",
+    "create": {
+      "title": "Novo requisito",
+      "subtitle": "Registre um requisito vinculado a um módulo desta ideia.",
+      "summaryLabel": "Resumo",
+      "categoryLabel": "Categoria",
+      "save": "Criar requisito",
+      "validation": "Preencha título e resumo.",
+      "failed": "Não foi possível criar o requisito."
+    },
+    "subtitle": "Documentação viva levantada na entrevista.",
+    "sections": "Seções",
+    "moduleFilter": "Módulo",
+    "searchPlaceholder": "Buscar por código, título ou resumo…",
+    "tableAriaLabel": "Catálogo de requisitos",
+    "emptyFiltered": "Nenhum requisito encontrado com os filtros atuais.",
+    "viewDetail": "Ver detalhes de {{code}}",
+    "delete": "Excluir {{code}}",
+    "deleteDialogTitle": "Excluir requisito?",
+    "deleteConfirm": "O requisito {{code}} — \"{{title}}\" será removido. Esta ação não pode ser desfeita no protótipo.",
+    "drawerTitle": "Detalhe do requisito",
+    "drawerBody": "Especificação",
+    "drawer": {
+      "module": "Módulo",
+      "version": "Versão do documento",
+      "versionValue": "v{{version}}",
+      "updated": "Última atualização",
+      "owner": "Responsável",
+      "ownerFallback": "Equipe de especificação",
+      "description": "Descrição detalhada",
+      "acceptance": "Critérios de aceite",
+      "acceptanceOwner": {
+        "BUSINESS_OWNER": "Business Owner",
+        "ROBOT": "Robot",
+        "ARCHITECT": "Architect",
+        "PRODUCT_MANAGER": "Product Manager"
+      },
+      "dependencies": "Dependências",
+      "dependencyBefore": "Este requisito só fica pronto depois deste item.",
+      "dependencyBecause": "Este requisito só fica pronto {{reason}}.",
+      "dependencyMeta": "{{module}} · atualizado em {{date}}",
+      "dependencyMissing": "Requisito não encontrado no catálogo",
+      "linkedRules": "Regras de negócio vinculadas",
+      "notes": "Observações",
+      "sourceFromInterview": "Registrado na entrevista · {{date}}"
+    },
+    "priority": {
+      "HIGH": "Prioridade alta",
+      "MEDIUM": "Prioridade média",
+      "LOW": "Prioridade baixa"
+    },
+    "category": {
+      "FUNCTIONAL": "Funcional",
+      "NON_FUNCTIONAL": "Não funcional",
+      "BUSINESS_RULE": "Regra de negócio",
+      "INTEGRATION": "Integração"
+    },
+    "sourcesTitle": "Fontes na entrevista",
+    "updatedAt": "Atualizado em {{date}}",
+    "paginationSummary": "{{from}} a {{to}} de {{total}} requisitos",
+    "paginationPrev": "Anterior",
+    "paginationNext": "Próximo",
+    "columns": {
+      "code": "Código",
+      "title": "Título",
+      "module": "Módulo",
+      "status": "Status"
+    },
+    "modules": {
+      "all": "Todos os módulos",
+      "importacao": "Importação",
+      "conciliacao": "Conciliação",
+      "painel": "Painel e relatórios",
+      "integracao": "Integrações",
+      "seguranca": "Segurança e auditoria"
+    },
+    "status": {
+      "IDENTIFIED": "Identificado",
+      "PENDING_CONFIRMATION": "Pendente confirmação",
+      "CONFIRMED": "Confirmado",
+      "CONFLICTING": "Conflitante",
+      "MISSING": "Ausente",
+      "SUPERSEDED": "Substituído"
+    }
+  },
+  "pending": {
+    "title": "Central de pendências",
+    "subtitle": "Responda perguntas abertas da IA demonstrativa.",
+    "empty": "Nenhuma pendência aberta",
+    "emptyHint": "Quando a IA precisar de mais informações, elas aparecerão aqui.",
+    "answerPlaceholder": "Digite sua resposta…",
+    "submit": "Enviar resposta",
+    "viewIdea": "Ver ideia"
+  },
+  "projectDetail": {
+    "title": "Detalhes do projeto",
+    "subtitle": "Timeline e progresso da entrega.",
+    "summary": "Resumo",
+    "status": "Status",
+    "updated": "Atualizado",
+    "progress": "Progresso",
+    "timeline": "Linha do tempo",
+    "viewIdea": "Ideia: {{title}}",
+    "lastUpdate": "Última atualização em {{date}}",
+    "stages": {
+      "REQUIREMENTS": "Requisitos",
+      "SPECIFICATION": "Especificação",
+      "APPROVAL": "Aprovação",
+      "PLANNING": "Planejamento",
+      "PROTOTYPING": "Protótipo",
+      "BACKEND": "Backend",
+      "FRONTEND": "Frontend",
+      "TESTING": "Testes",
+      "HOMOLOGATION": "Homologação",
+      "RELEASE": "Release"
+    }
+  },
+  "projects": {
+    "title": "Meus projetos",
+    "subtitle": "Acompanhe entregas em andamento.",
+    "empty": "Nenhum projeto vinculado.",
+    "progress": "{{value}}% concluído"
+  },
+  "interview": {
+    "pageTitle": "Entrevista de discovery",
+    "demoDisclaimer": "Demonstração: respostas da IA seguem roteiro fixo do protótipo.",
+    "chatTitle": "Agente de discovery",
+    "agentTyping": "Agente digitando…",
+    "placeholder": "Descreva o processo ou responda à pergunta…",
+    "composerHint": "Enter envia · Shift+Enter quebra linha",
+    "resize": "Redimensionar painéis",
+    "liveDocTitle": "Documentação viva",
+    "docTab": {
+      "maturity": "Maturidade",
+      "requirements": "Requisitos"
+    },
+    "maturityLabel": "Prontidão para especificação",
+    "functional": "Funcional",
+    "nonFunctional": "Não funcional",
+    "openQuestions": "Perguntas abertas"
+  },
+  "form": {
+    "stepProblem": "Problema",
+    "stepSolution": "Solução",
+    "stepExtras": "Detalhes",
+    "title": "Título da ideia",
+    "department": "Departamento",
+    "problem": "Qual é o problema?",
+    "impact": "Qual o impacto?",
+    "solution": "Solução proposta",
+    "beneficiaries": "Quem se beneficia?",
+    "frequency": "Frequência",
+    "timeSpent": "Tempo gasto hoje",
+    "notes": "Observações",
+    "saveDraft": "Salvar rascunho",
+    "submit": "Enviar ideia",
+    "next": "Próximo",
+    "back": "Voltar",
+    "cancel": "Cancelar",
+    "notFound": "Registro não encontrado.",
+    "backToList": "Voltar à lista"
+  },
+  "adminDashboard": {
+    "title": "Dashboard administrativo",
+    "subtitle": "Visão das demandas e aprovações.",
+    "stats": {
+      "demands": "Demandas",
+      "demandsHint": "Total no catálogo demo",
+      "queue": "Fila de aprovação",
+      "queueHint": "Aguardando decisão",
+      "discovery": "Em discovery",
+      "users": "Usuários ativos",
+      "usersHint": "Cadastro demonstrativo"
+    },
+    "approvalBanner": "Fila de aprovações",
+    "approvalBannerBody": "{{count}} demanda(s) aguardando decisão.",
+    "recentDemands": "Demandas recentes"
+  },
+  "adminIdeas": {
+    "title": "Central de demandas",
+    "subtitle": "Kanban e análise das ideias.",
+    "viewTable": "Tabela",
+    "viewKanban": "Kanban",
+    "kanbanReadOnly": "Arraste cards apenas para demonstração — o status não é alterado."
+  },
+  "adminIdeaDetail": {
+    "title": "Análise da demanda",
+    "subtitle": "Maturidade, requisitos e histórico.",
+    "tabs": {
+      "overview": "Visão geral",
+      "requirements": "Requisitos",
+      "actions": "Decisão"
+    },
+    "viewSpecs": "Abrir SPECS",
+    "actionsHint": "Aprovar ou rejeitar quando a demanda estiver em análise.",
+    "notesPlaceholder": "Observações da decisão (opcional)",
+    "approve": "Aprovar",
+    "reject": "Rejeitar",
+    "notEligible": "Disponível apenas para demandas em análise."
+  },
+  "adminSpecs": {
+    "title": "SPECS",
+    "subtitle": "Visualização e versões da especificação.",
+    "tree": "Árvore de documentos",
+    "empty": "Nenhuma especificação gerada para esta ideia."
+  },
+  "adminApprovals": {
+    "title": "Central de aprovações",
+    "subtitle": "Fila de decisões pendentes.",
+    "empty": "Nenhuma aprovação pendente.",
+    "decide": "Decidir",
+    "analyze": "Analisar",
+    "confirm": "Confirmar",
+    "modalTitle": "Registrar decisão"
+  },
+  "adminDepartments": {
+    "title": "Departamentos",
+    "subtitle": "Cadastro e governança organizacional.",
+    "new": "Novo departamento",
+    "edit": "Editar",
+    "save": "Salvar",
+    "description": "Descrição",
+    "metrics": "{{collab}} colaboradores · {{demands}} demandas"
+  },
+  "adminUsers": {
+    "title": "Usuários e permissões",
+    "subtitle": "Perfis demonstrativos do protótipo.",
+    "name": "Nome",
+    "email": "E-mail",
+    "profile": "Perfil",
+    "edit": "Editar"
+  },
+  "placeholder": {
+    "title": "Protótipo em evolução",
+    "body": "Esta tela será implementada na próxima etapa. O dashboard já reflete o layout do Innovation Hub."
+  }
+}
