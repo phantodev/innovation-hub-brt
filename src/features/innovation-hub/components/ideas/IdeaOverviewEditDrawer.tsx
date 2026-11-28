@@ -5,12 +5,13 @@ import { useTranslation } from "react-i18next";
 
 import { ideaService } from "@/services/ideaService";
 
-import { IhTextAreaField } from "../shared/ih-form-fields";
+import { IhTextAreaField, IhTextField } from "../shared/ih-form-fields";
 
 const DIALOG_CLASS =
   "ih-requirement-drawer flex h-full max-h-[100dvh] w-full max-w-2xl flex-col gap-0 overflow-hidden !p-0";
 
 type OverviewValues = {
+  title: string;
   problem: string;
   impact: string;
   solution?: string;
@@ -26,21 +27,31 @@ type Props = {
 
 export function IdeaOverviewEditDrawer({ ideaId, values, open, onOpenChange }: Props) {
   const { t } = useTranslation("innovationHub");
+  const [title, setTitle] = useState(values.title);
   const [problem, setProblem] = useState(values.problem);
   const [impact, setImpact] = useState(values.impact);
   const [solution, setSolution] = useState(values.solution ?? "");
   const [beneficiaries, setBeneficiaries] = useState(values.beneficiaries ?? "");
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!open) return;
+    setTitle(values.title);
     setProblem(values.problem);
     setImpact(values.impact);
     setSolution(values.solution ?? "");
     setBeneficiaries(values.beneficiaries ?? "");
-  }, [open, values.problem, values.impact, values.solution, values.beneficiaries]);
+    setError(null);
+  }, [open, values.title, values.problem, values.impact, values.solution, values.beneficiaries]);
 
   function handleSave() {
+    const titleTrimmed = title.trim();
+    if (titleTrimmed.length < 3) {
+      setError(t("ideas.editDrawer.validation"));
+      return;
+    }
     ideaService.update(ideaId, {
+      title: titleTrimmed,
       problem: problem.trim(),
       impact: impact.trim(),
       solution: solution.trim() || undefined,
@@ -53,14 +64,14 @@ export function IdeaOverviewEditDrawer({ ideaId, values, open, onOpenChange }: P
     <Drawer>
       <Drawer.Backdrop className="ih-requirement-drawer-root" isOpen={open} onOpenChange={onOpenChange}>
         <Drawer.Content placement="right">
-          <Drawer.Dialog className={DIALOG_CLASS} aria-label={t("ideaDetail.overviewEdit.title")}>
+          <Drawer.Dialog className={DIALOG_CLASS} aria-label={t("ideas.editDrawer.title")}>
             <Drawer.Header className="shrink-0 border-b border-[var(--ih-border)] bg-[var(--surface)] px-6 py-5">
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0">
                   <Drawer.Heading className="text-left text-lg font-semibold text-[var(--ih-text)]">
-                    {t("ideaDetail.overviewEdit.title")}
+                    {t("ideas.editDrawer.title")}
                   </Drawer.Heading>
-                  <p className="mt-1 text-xs text-[var(--ih-muted)]">{t("ideaDetail.overviewEdit.subtitle")}</p>
+                  <p className="mt-1 text-xs text-[var(--ih-muted)]">{t("ideas.editDrawer.subtitle")}</p>
                 </div>
                 <Drawer.CloseTrigger />
               </div>
@@ -74,6 +85,12 @@ export function IdeaOverviewEditDrawer({ ideaId, values, open, onOpenChange }: P
                   handleSave();
                 }}
               >
+                {error ? (
+                  <p className="rounded-lg border border-[var(--ih-amber)] bg-[var(--ih-amber-soft)] px-3 py-2 text-xs font-semibold text-[var(--ih-text)]">
+                    {error}
+                  </p>
+                ) : null}
+                <IhTextField label={t("form.title")} value={title} onChange={setTitle} autoFocus />
                 <IhTextAreaField
                   label={t("form.problem")}
                   value={problem}
@@ -119,7 +136,7 @@ export function IdeaOverviewEditDrawer({ ideaId, values, open, onOpenChange }: P
                 onClick={handleSave}
               >
                 <Save className="size-4" aria-hidden />
-                {t("ideaDetail.overviewEdit.save")}
+                {t("ideas.editDrawer.save")}
               </button>
             </div>
           </Drawer.Dialog>

@@ -1,21 +1,26 @@
 import { UserRound } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useQueryClient } from "@tanstack/react-query";
 
+import { env } from "@/config/env";
 import type { User } from "@/features/innovation-hub/domain/types";
 import { departmentService } from "@/services/departmentService";
-import { userService } from "@/services/userService";
+import { userQueryKeys, userService } from "@/services/userService";
 
+import { UserInviteDrawer } from "../../components/admin/UserInviteDrawer";
 import { IhSelectField, IhTextField } from "../../components/shared/ih-form-fields";
 import { InnovationHubLayout } from "../../components/InnovationHubLayout";
 import { PageHeader } from "../../components/shared/PageHeader";
-import { useDemoCatalog } from "../../hooks/use-demo-catalog";
+import { PanelNewButton } from "../../components/shared/PanelNewButton";
 
 export function UsersPage() {
   const { t } = useTranslation("innovationHub");
-  const users = useDemoCatalog((s) => s.users);
-  const departments = departmentService.list();
+  const queryClient = useQueryClient();
+  const departments = departmentService.useList();
+  const users = userService.useListWithStatus();
   const [editing, setEditing] = useState<User | null>(null);
+  const [inviteOpen, setInviteOpen] = useState(false);
 
   function save() {
     if (!editing) return;
@@ -23,9 +28,23 @@ export function UsersPage() {
     setEditing(null);
   }
 
+  function onInvited() {
+    if (!env.useMockApi) {
+      void queryClient.invalidateQueries({ queryKey: userQueryKeys.list() });
+    }
+  }
+
   return (
     <InnovationHubLayout>
-      <PageHeader title={t("adminUsers.title")} subtitle={t("adminUsers.subtitle")} />
+      <PageHeader
+        title={t("adminUsers.title")}
+        subtitle={t("adminUsers.subtitle")}
+        actions={
+          env.useMockApi ? null : (
+            <PanelNewButton label={t("adminUsers.inviteButton")} onClick={() => setInviteOpen(true)} />
+          )
+        }
+      />
       <div className="overflow-hidden rounded-xl border border-[var(--ih-border)] bg-[var(--ih-panel)]">
         <table className="w-full text-left text-sm">
           <thead className="bg-[var(--ih-bg)] text-[10px] uppercase text-[var(--ih-muted)]">
@@ -34,12 +53,20 @@ export function UsersPage() {
               <th className="px-4 py-3">{t("adminUsers.email")}</th>
               <th className="px-4 py-3">{t("form.department")}</th>
               <th className="px-4 py-3">{t("adminUsers.profile")}</th>
-              <th className="px-4 py-3" />
+              <th className="px-4 py-3">{t("adminUsers.status")}</th>
+              {env.useMockApi ? <th className="px-4 py-3" /> : null}
             </tr>
           </thead>
           <tbody>
             {users.map((user) => {
               const dept = departments.find((d) => d.id === user.departmentId);
+              const apiStatus = "apiStatus" in user ? user.apiStatus : undefined;
+              const statusLabel =
+                apiStatus === "PENDING_INVITE"
+                  ? t("adminUsers.statusPendingInvite")
+                  : user.status === "ACTIVE"
+                    ? t("adminUsers.statusActive")
+                    : t("adminUsers.statusInactive");
               return (
                 <tr key={user.id} className="border-t border-[var(--ih-border)]">
                   <td className="px-4 py-3 font-medium text-[var(--ih-text)]">{user.name}</td>
@@ -47,20 +74,41 @@ export function UsersPage() {
                   <td className="px-4 py-3">{dept?.name}</td>
                   <td className="px-4 py-3">{user.profile}</td>
                   <td className="px-4 py-3">
-                    <button
-                      type="button"
-                      onClick={() => setEditing({ ...user })}
-                      className="text-xs font-semibold text-[var(--ih-brand)]"
+                    <span
+                      className={
+                        apiStatus === "PENDING_INVITE"
+                          ? "rounded-md bg-amber-500/15 px-2 py-0.5 text-xs font-medium text-amber-800 dark:text-amber-200"
+                          : "text-[var(--ih-muted)]"
+                      }
                     >
-                      {t("adminUsers.edit")}
-                    </button>
+                      {statusLabel}
+                    </span>
                   </td>
+                  {env.useMockApi ? (
+                    <td className="px-4 py-3">
+                      <button
+                        type="button"
+                        onClick={() => setEditing({ ...user })}
+                        className="text-xs font-semibold text-[var(--ih-brand)]"
+                      >
+                        {t("adminUsers.edit")}
+                      </button>
+                    </td>
+                  ) : null}
                 </tr>
               );
             })}
           </tbody>
         </table>
       </div>
+      {!env.useMockApi ? (
+        <UserInviteDrawer
+          open={inviteOpen}
+          onOpenChange={setInviteOpen}
+          departments={departments}
+          onInvited={onInvited}
+        />
+      ) : null}
       {editing ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
           <form

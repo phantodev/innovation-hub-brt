@@ -54,6 +54,7 @@
     "updated": "Atualização",
     "actions": "Ações",
     "viewDetail": "Ver detalhes de {{title}}",
+    "editIdea": "Editar minhas ideias — {{title}}",
     "deleteIdea": "Excluir {{title}}",
     "deleteConfirm": "Excluir a ideia \"{{title}}\"? Esta ação não pode ser desfeita no protótipo."
   },
@@ -79,7 +80,20 @@
     "filterAll": "Todas",
     "filterAriaLabel": "Filtrar por status",
     "empty": "Nenhuma ideia encontrada",
-    "emptyHint": "Cadastre uma nova ideia para começar."
+    "emptyHint": "Cadastre uma nova ideia para começar.",
+    "createDrawer": {
+      "title": "Nova ideia",
+      "subtitle": "Informe o título e descreva o problema, o impacto, a solução proposta e quem se beneficia.",
+      "save": "Cadastrar ideia",
+      "validation": "Informe o título (mín. 3 caracteres), o problema (mín. 10) e o impacto (mín. 5).",
+      "noDepartment": "Nenhum departamento disponível para vincular a ideia."
+    },
+    "editDrawer": {
+      "title": "Editar minhas ideias",
+      "subtitle": "Atualize o título, o problema, o impacto, a solução proposta e quem se beneficia.",
+      "save": "Salvar alterações",
+      "validation": "Informe um título com pelo menos 3 caracteres."
+    }
   },
   "newIdea": {
     "title": "Nova ideia",
@@ -443,11 +457,23 @@
   },
   "adminUsers": {
     "title": "Usuários e permissões",
-    "subtitle": "Perfis demonstrativos do protótipo.",
+    "subtitle": "Convites por link e gestão de perfis.",
     "name": "Nome",
     "email": "E-mail",
     "profile": "Perfil",
-    "edit": "Editar"
+    "status": "Status",
+    "statusActive": "Ativo",
+    "statusInactive": "Inativo",
+    "statusPendingInvite": "Convite pendente",
+    "edit": "Editar",
+    "inviteButton": "Convidar usuário",
+    "inviteTitle": "Novo convite",
+    "inviteSubmit": "Gerar link",
+    "inviteLinkHelp": "Copie o link e envie ao colaborador (e-mail depois). O link é de uso único e expira em 7 dias.",
+    "inviteCopy": "Copiar link",
+    "inviteCopied": "Link copiado",
+    "inviteExpires": "Expira em {{date}}",
+    "inviteError": "Não foi possível criar o convite."
   },
   "placeholder": {
     "title": "Protótipo em evolução",

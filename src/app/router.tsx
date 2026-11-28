@@ -6,6 +6,7 @@ import { RouteErrorPage } from "@/components/routing/RouteErrorPage";
 import { RootRedirect } from "@/components/routing/RootRedirect";
 import { AdminLayout } from "@/layouts/AdminLayout";
 import { PublicAuthLayout } from "@/layouts/PublicAuthLayout";
+import { AcceptInvitePage } from "@/pages/login/AcceptInvitePage";
 import { LoginPage } from "@/pages/login/LoginPage";
 
 export const router = createBrowserRouter(
@@ -14,7 +15,10 @@ export const router = createBrowserRouter(
     {
       element: <PublicAuthLayout />,
       errorElement: <RouteErrorPage />,
-      children: [{ path: "/login", element: <LoginPage /> }],
+      children: [
+        { path: "/login", element: <LoginPage /> },
+        { path: "/accept-invite", element: <AcceptInvitePage /> },
+      ],
     },
     {
       element: <ProtectedRoute />,

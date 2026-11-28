@@ -1,4 +1,4 @@
-import { Eye, FileText, Trash2 } from "lucide-react";
+import { Eye, FileText, Pencil, Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 
@@ -12,9 +12,11 @@ import { formatIdeaDate } from "../../utils/format-date";
 export function IdeasDataTable({
   ideas,
   detailPath,
+  onEditOverview,
 }: {
   ideas: IdeaListItem[];
   detailPath: (id: string) => string;
+  onEditOverview?: (idea: IdeaListItem) => void;
 }) {
   const { t } = useTranslation("innovationHub");
 
@@ -65,6 +67,14 @@ export function IdeasDataTable({
                     to={detailPath(idea.id)}
                     tone="sky"
                   />
+                  {onEditOverview ? (
+                    <IconActionButton
+                      icon={Pencil}
+                      label={t("table.editIdea", { title: idea.title })}
+                      tone="violet"
+                      onPress={() => onEditOverview(idea)}
+                    />
+                  ) : null}
                   <IconActionButton
                     icon={Trash2}
                     label={t("table.deleteIdea", { title: idea.title })}

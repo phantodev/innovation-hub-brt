@@ -17,19 +17,21 @@ export function AdminInnovationDashboardPage() {
   const { t } = useTranslation("innovationHub");
   const ideas = ideaService.useList();
   const queue = approvalService.queue();
+  const users = userService.useListWithStatus();
 
   const stats = useMemo(() => {
     const waiting = ideas.filter((i) => i.status === "WAITING_APPROVAL").length;
-    const discovery = ideas.filter((i) =>
-      ["IN_DISCOVERY", "WAITING_INFORMATION"].includes(i.status),
+    const discovery = ideas.filter((i) => i.status === "IN_DISCOVERY" || i.status === "WAITING_INFORMATION").length;
+    const activeUsers = users.filter(
+      (u) => u.status === "ACTIVE" || ("apiStatus" in u && u.apiStatus === "ACTIVE"),
     ).length;
     return {
       total: ideas.length,
       waiting,
       discovery,
-      users: userService.list().filter((u) => u.status === "ACTIVE").length,
+      users: activeUsers,
     };
-  }, [ideas]);
+  }, [ideas, users]);
 
   const recent = [...ideas].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).slice(0, 5);
 

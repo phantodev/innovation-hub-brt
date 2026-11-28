@@ -38,6 +38,17 @@ const authHttpApi = {
       headers: { [CSRF_HEADER_NAME]: csrfToken },
     });
   },
+
+  async acceptInvite(input: {
+    token: string;
+    password: string;
+    name?: string;
+  }): Promise<LoginResult> {
+    const { csrfToken } = await authHttpApi.csrf();
+    return apiClient.post<LoginResult>(`${BASE_PATH}/accept-invite`, input, {
+      headers: { [CSRF_HEADER_NAME]: csrfToken },
+    });
+  },
 };
 
 export const authApi = env.useMockApi ? authMockApi : authHttpApi;

@@ -7,6 +7,6 @@ describe("public auth routes", () => {
     expect(router).toContain('path: "/login"');
     expect(router).not.toContain('path: "/forgot-password"');
     expect(router).not.toContain('path: "/reset-password"');
-    expect(router).not.toContain('path: "/accept-invite"');
+    expect(router).toContain('path: "/accept-invite"');
   });
 });

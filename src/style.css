@@ -357,21 +357,32 @@
  * Login — HeroUI dark usa --default cinza no variant secondary; forçamos azul BRT.
  * Unlayered (fora de @layer) para vencer input.css do HeroUI.
  */
-[data-theme="grupobrt-backoffice"] .input.nexu-field-input--auth {
-  --input-bg: var(--field-inset);
-  --input-bg-hover: var(--field-inset-hover);
-  --input-bg-focus: var(--field-inset);
-  --field-background: var(--field-inset);
+[data-theme="grupobrt-backoffice"] .input.nexu-field-input--auth,
+[data-theme="grupobrt-backoffice"] .auth-field-surface.input {
+  --input-bg: var(--auth-input-bg);
+  --input-bg-hover: var(--auth-input-bg-hover);
+  --input-bg-focus: var(--auth-input-bg);
+  --field-background: var(--auth-input-bg);
   --field-foreground: #ffffff;
   --field-border: rgb(255 255 255 / 0.14);
   --field-border-hover: rgb(255 255 255 / 0.24);
   --field-border-focus: var(--accent);
 
-  background-color: var(--field-inset) !important;
+  background-color: var(--auth-input-bg) !important;
   border-color: rgb(255 255 255 / 0.14) !important;
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff;
   box-shadow: none !important;
+}
+
+html.light[data-theme="grupobrt-backoffice"] .input.nexu-field-input--auth,
+html.light[data-theme="grupobrt-backoffice"] .auth-field-surface.input {
+  --field-foreground: var(--foreground);
+  --field-border: var(--border-subtle);
+  --field-border-hover: rgb(6 36 67 / 0.28);
+  color: var(--foreground) !important;
+  -webkit-text-fill-color: var(--foreground);
+  border-color: var(--border-subtle) !important;
 }
 
 [data-theme="grupobrt-backoffice"] .input::placeholder,
@@ -389,8 +400,11 @@
 }
 
 [data-theme="grupobrt-backoffice"] .input.nexu-field-input--auth:hover:not(:focus):not(:focus-visible),
-[data-theme="grupobrt-backoffice"] .input.nexu-field-input--auth[data-hovered="true"]:not([data-focused="true"]) {
-  background-color: var(--field-inset-hover) !important;
+[data-theme="grupobrt-backoffice"] .input.nexu-field-input--auth[data-hovered="true"]:not([data-focused="true"]),
+[data-theme="grupobrt-backoffice"] .auth-field-surface.input:hover:not(:focus):not(:focus-visible),
+[data-theme="grupobrt-backoffice"]
+  .auth-field-surface.input[data-hovered="true"]:not([data-focused="true"]) {
+  background-color: var(--auth-input-bg-hover) !important;
   border-color: var(--field-border-hover) !important;
 }
 
@@ -551,8 +565,12 @@ html.light[data-theme="grupobrt-backoffice"] .brt-data-table .table__footer {
 [data-theme="grupobrt-backoffice"] .input.nexu-field-input--auth:focus,
 [data-theme="grupobrt-backoffice"] .input.nexu-field-input--auth:focus-visible,
 [data-theme="grupobrt-backoffice"] .input.nexu-field-input--auth[data-focused="true"],
-[data-theme="grupobrt-backoffice"] .input.nexu-field-input--auth[data-focus-visible="true"] {
-  background-color: var(--field-inset) !important;
+[data-theme="grupobrt-backoffice"] .input.nexu-field-input--auth[data-focus-visible="true"],
+[data-theme="grupobrt-backoffice"] .auth-field-surface.input:focus,
+[data-theme="grupobrt-backoffice"] .auth-field-surface.input:focus-visible,
+[data-theme="grupobrt-backoffice"] .auth-field-surface.input[data-focused="true"],
+[data-theme="grupobrt-backoffice"] .auth-field-surface.input[data-focus-visible="true"] {
+  background-color: var(--auth-input-bg) !important;
   border-color: var(--accent) !important;
   box-shadow: 0 0 0 2px rgb(201 164 95 / 0.22) !important;
 }
@@ -1188,4 +1206,51 @@ html.dark[data-theme="grupobrt-backoffice"] .drawer__dialog.ih-requirement-drawe
 .ih-scope .ih-panel-toolbar .ih-panel-search,
 .ih-scope .ih-panel-toolbar .ih-panel-search:is(:hover, :focus, :focus-visible) {
   background-color: var(--ih-panel) !important;
+}
+
+/* Login — igual aos filtros da aba Requisitos (--ih-panel em .auth-page-shell) */
+html.light[data-theme="grupobrt-backoffice"] .auth-page-shell .auth-login-field.input,
+html.light[data-theme="grupobrt-backoffice"] .auth-page-shell .auth-login-field.input:is(
+    :hover,
+    :focus,
+    :focus-visible,
+    [data-hovered="true"],
+    [data-focused="true"],
+    [data-focus-visible="true"]
+  ) {
+  --input-bg: var(--ih-panel);
+  --input-bg-hover: var(--ih-panel);
+  --input-bg-focus: var(--ih-panel);
+  background-color: var(--ih-panel) !important;
+  border-color: var(--ih-border) !important;
+  color: var(--ih-text) !important;
+  -webkit-text-fill-color: var(--ih-text);
+  box-shadow: none !important;
+}
+
+html.dark[data-theme="grupobrt-backoffice"] .auth-page-shell .auth-login-field.input,
+html.dark[data-theme="grupobrt-backoffice"] .auth-page-shell .auth-login-field.input:is(
+    :hover,
+    :focus,
+    :focus-visible,
+    [data-hovered="true"],
+    [data-focused="true"],
+    [data-focus-visible="true"]
+  ) {
+  --input-bg: var(--ih-panel);
+  --input-bg-hover: var(--ih-panel);
+  --input-bg-focus: var(--ih-panel);
+  background-color: var(--ih-panel) !important;
+  border-color: rgb(255 255 255 / 0.14) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+  box-shadow: none !important;
+}
+
+html.light[data-theme="grupobrt-backoffice"] .auth-page-shell .auth-login-field.input:focus,
+html.light[data-theme="grupobrt-backoffice"] .auth-page-shell .auth-login-field.input:focus-visible,
+html.light[data-theme="grupobrt-backoffice"] .auth-page-shell .auth-login-field.input[data-focused="true"],
+html.light[data-theme="grupobrt-backoffice"] .auth-page-shell .auth-login-field.input[data-focus-visible="true"] {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 2px rgb(201 164 95 / 0.22) !important;
 }

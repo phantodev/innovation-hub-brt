@@ -4,7 +4,6 @@ import {
   LayoutDashboard,
   Lightbulb,
   MessageSquare,
-  PlusCircle,
   type LucideIcon,
 } from "lucide-react";
 
@@ -26,7 +25,6 @@ export function buildInteegraAdminNav(): AppNavEntry[] {
   return [
     item("dashboard", privatePaths.dashboard, LayoutDashboard, "nav.innovationDashboard"),
     item("ih-ideas", privatePaths.innovationHub.ideas, Lightbulb, "nav.innovationMyIdeas"),
-    item("ih-new", privatePaths.innovationHub.newIdea, PlusCircle, "nav.innovationNewIdea"),
     item(
       "ih-interviews",
       privatePaths.innovationHub.interviews,

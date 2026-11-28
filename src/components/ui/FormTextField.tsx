@@ -45,7 +45,7 @@ type FormTextFieldProps<TFieldValues extends FieldValues> = {
   labelAddon?: ReactNode;
   inputRef?: Ref<HTMLInputElement>;
   formatValue?: (value: string) => string;
-  /** Campos do login com fundo azul escuro */
+  /** Campos do login (nexu-field-input--auth) */
   tone?: "default" | "auth";
 };
 
@@ -67,13 +67,9 @@ export function FormTextField<TFieldValues extends FieldValues>({
   tone = "default",
 }: FormTextFieldProps<TFieldValues>) {
   const outlineClass = tone === "auth" ? fieldOutlineAuth : fieldOutline;
-  const labelClassName = [
-    formFieldLabelClassName,
-    tone === "auth" ? "text-white" : undefined,
-  ]
-    .filter(Boolean)
-    .join(" ");
-  const iconMutedClassName = tone === "auth" ? "text-white/45" : "text-gray-400";
+  const labelClassName =
+    tone === "auth" ? "text-xs font-semibold text-foreground" : formFieldLabelClassName;
+  const iconMutedClassName = tone === "auth" ? "text-muted" : "text-gray-400";
 
   return (
     <Controller
@@ -110,8 +106,8 @@ export function FormTextField<TFieldValues extends FieldValues>({
               <Input
                 ref={inputRef}
                 fullWidth
-                variant={tone === "auth" ? "primary" : "secondary"}
-                className={`${outlineClass} pl-11 ${endContent ? "pr-11" : ""} ${isReadOnly && tone !== "auth" ? "bg-gray-50" : ""}`}
+                variant="secondary"
+                className={`${outlineClass} ${tone === "auth" ? "bg-[var(--ih-panel)]" : ""} pl-11 ${endContent ? "pr-11" : ""} ${isReadOnly && tone !== "auth" ? "bg-gray-50" : ""}`}
                 placeholder={placeholder}
               />
               {endContent ? (
@@ -125,8 +121,8 @@ export function FormTextField<TFieldValues extends FieldValues>({
               <Input
                 ref={inputRef}
                 fullWidth
-                variant={tone === "auth" ? "primary" : "secondary"}
-                className={`${outlineClass} ${endContent ? "pr-11" : ""} ${isReadOnly && tone !== "auth" ? "bg-gray-50" : ""}`}
+                variant="secondary"
+                className={`${outlineClass} ${tone === "auth" ? "bg-[var(--ih-panel)]" : ""} ${endContent ? "pr-11" : ""} ${isReadOnly && tone !== "auth" ? "bg-gray-50" : ""}`}
                 placeholder={placeholder}
               />
               {endContent ? (

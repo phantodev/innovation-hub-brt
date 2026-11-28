@@ -5,7 +5,6 @@ import {
   LayoutDashboard,
   Lightbulb,
   MessageSquare,
-  PlusCircle,
   type LucideIcon,
 } from "lucide-react";
 
@@ -28,7 +27,6 @@ export function buildCollaboratorNav(): AppNavEntry[] {
   return [
     item("dashboard", p.dashboard, LayoutDashboard, "nav.innovationDashboard"),
     item("ih-ideas", p.ideas, Lightbulb, "nav.innovationMyIdeas"),
-    item("ih-new", p.newIdea, PlusCircle, "nav.innovationNewIdea"),
     item(
       "ih-interviews",
       p.ideaInterview("IDE-0042"),

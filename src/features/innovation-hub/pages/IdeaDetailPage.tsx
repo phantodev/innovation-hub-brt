@@ -8,7 +8,6 @@ import { innovationPaths } from "@/config/innovation-paths";
 import { ideaService } from "@/services/ideaService";
 import { IdeaStatusBadge } from "../components/IdeaStatusBadge";
 import { IdeaChangeHistoryTab } from "../components/history/IdeaChangeHistoryTab";
-import { IdeaOverviewEditDrawer } from "../components/ideas/IdeaOverviewEditDrawer";
 import { IdeaModulesTab } from "../components/modules/IdeaModulesTab";
 import { IdeaRequirementsTab } from "../components/requirements/IdeaRequirementsTab";
 import { InnovationHubLayout } from "../components/InnovationHubLayout";
@@ -26,7 +25,6 @@ export function IdeaDetailPage() {
     [ideas, ideaId],
   );
   const [tab, setTab] = useState<Tab>("overview");
-  const [overviewEditOpen, setOverviewEditOpen] = useState(false);
   const showInterviewCta = useMemo(() => {
     if (!idea) return false;
     return ["SUBMITTED", "IN_DISCOVERY", "WAITING_INFORMATION", "CHANGES_REQUESTED"].includes(
@@ -119,20 +117,7 @@ export function IdeaDetailPage() {
       ) : tab === "history" ? (
         <IdeaChangeHistoryTab ideaId={ideaId} />
       ) : tab === "overview" ? (
-        <IdeaDetailPanel
-          title={t("ideaDetail.tabs.overview")}
-          subtitle={t("ideaDetail.overviewHint")}
-          action={
-            <button
-              type="button"
-              className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-[var(--ih-border)] bg-[var(--surface)] px-3 py-1.5 text-sm font-semibold text-[var(--ih-text)] hover:bg-[var(--ih-panel)]"
-              onClick={() => setOverviewEditOpen(true)}
-            >
-              <Pencil className="size-4" aria-hidden />
-              {t("ideaDetail.editButton")}
-            </button>
-          }
-        >
+        <IdeaDetailPanel title={t("ideaDetail.tabs.overview")} subtitle={t("ideaDetail.overviewHint")}>
           <dl className="flex flex-col gap-5 text-sm text-[var(--ih-muted)]">
             <Field label={t("form.problem")} value={idea.problem} />
             <Field label={t("form.impact")} value={idea.impact} />
@@ -145,18 +130,6 @@ export function IdeaDetailPage() {
           <p className="py-8 text-center text-sm text-[var(--ih-muted)]">{t("ideaDetail.filesPlaceholder")}</p>
         </IdeaDetailPanel>
       )}
-
-      <IdeaOverviewEditDrawer
-        ideaId={ideaId}
-        open={overviewEditOpen}
-        onOpenChange={setOverviewEditOpen}
-        values={{
-          problem: idea.problem,
-          impact: idea.impact,
-          solution: idea.solution,
-          beneficiaries: idea.beneficiaries,
-        }}
-      />
     </InnovationHubLayout>
   );
 }

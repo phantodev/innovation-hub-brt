@@ -2,12 +2,15 @@ import { Tabs } from "@heroui/react";
 import { ClipboardList, Code2, Lightbulb, MessageSquare, Plus, Rocket, Search } from "lucide-react";
 import { useMemo, useState, type Key } from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router";
+import { useNavigate } from "react-router";
 
 import { innovationPaths } from "@/config/innovation-paths";
+import type { IdeaListItem } from "@/services/ideaService";
 import { ideaService } from "@/services/ideaService";
 import { projectService } from "@/services/projectService";
 
+import { IdeaCreateDrawer } from "../components/ideas/IdeaCreateDrawer";
+import { IdeaOverviewEditDrawer } from "../components/ideas/IdeaOverviewEditDrawer";
 import { InnovationHubLayout } from "../components/InnovationHubLayout";
 import { IdeasDataTable } from "../components/shared/IdeasDataTable";
 import { EmptyState } from "../components/shared/EmptyState";
@@ -37,10 +40,13 @@ const STATUS_FILTERS: Array<{ value: IdeaStatus | "ALL"; labelKey: string }> = [
 
 export function IdeasListPage() {
   const { t } = useTranslation("innovationHub");
+  const navigate = useNavigate();
   const collaboratorId = useCollaboratorId();
   const allIdeas = ideaService.useList();
   const [statusFilter, setStatusFilter] = useState<IdeaStatus | "ALL">("ALL");
   const [search, setSearch] = useState("");
+  const [createOpen, setCreateOpen] = useState(false);
+  const [editingIdea, setEditingIdea] = useState<IdeaListItem | null>(null);
 
   const myIdeas = useMemo(
     () => allIdeas.filter((i) => i.submitterUserId === collaboratorId),
@@ -87,15 +93,39 @@ export function IdeasListPage() {
         title={t("ideas.title")}
         subtitle={t("ideas.subtitle")}
         actions={
-          <Link
-            to={innovationPaths.collaborator.newIdea}
+          <button
+            type="button"
             className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-[var(--ih-brand)] px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
+            onClick={() => setCreateOpen(true)}
           >
             <Plus className="size-4" aria-hidden />
             {t("ideas.newCta")}
-          </Link>
+          </button>
         }
       />
+
+      <IdeaCreateDrawer
+        open={createOpen}
+        onOpenChange={setCreateOpen}
+        onCreated={(ideaId) => navigate(innovationPaths.collaborator.ideaDetail(ideaId))}
+      />
+
+      {editingIdea ? (
+        <IdeaOverviewEditDrawer
+          ideaId={editingIdea.id}
+          open={Boolean(editingIdea)}
+          onOpenChange={(open) => {
+            if (!open) setEditingIdea(null);
+          }}
+          values={{
+            title: editingIdea.title,
+            problem: editingIdea.problem,
+            impact: editingIdea.impact,
+            solution: editingIdea.solution,
+            beneficiaries: editingIdea.beneficiaries,
+          }}
+        />
+      ) : null}
 
       <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         <StatCard icon={Lightbulb} label={t("stats.myIdeas")} value={stats.total} />
@@ -143,7 +173,11 @@ export function IdeasListPage() {
         {filtered.length === 0 ? (
           <EmptyState icon={Lightbulb} title={t("ideas.empty")} description={t("ideas.emptyHint")} />
         ) : (
-          <IdeasDataTable ideas={filtered} detailPath={innovationPaths.collaborator.ideaDetail} />
+          <IdeasDataTable
+            ideas={filtered}
+            detailPath={innovationPaths.collaborator.ideaDetail}
+            onEditOverview={setEditingIdea}
+          />
         )}
       </section>
     </InnovationHubLayout>

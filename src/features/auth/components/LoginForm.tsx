@@ -53,7 +53,7 @@ export function LoginForm() {
         tone="auth"
       />
 
-      <div className="flex items-center text-sm text-white/85">
+      <div className="flex items-center text-sm text-foreground">
         <Checkbox aria-label={t("rememberMe")}>{t("rememberMe")}</Checkbox>
       </div>
 

@@ -23,8 +23,8 @@ const fieldShell = `${fieldRadius} border border-gray-200 bg-white shadow-none $
 /** Input HeroUI (formulários, header) — ver .nexu-field-input em style.css */
 export const fieldOutline = `nexu-field-input h-12 min-h-12 w-full ${fieldShell} px-4 text-sm`;
 
-/** Login / auth — fundo mais escuro que o painel, texto claro */
-export const fieldOutlineAuth = `nexu-field-input nexu-field-input--auth h-12 min-h-12 w-full ${fieldRadius} border text-white shadow-none placeholder:text-white/50 ${fieldInvalid} px-4 text-sm`;
+/** Login — mesmas classes dos filtros Requisitos (ih-form-fields + regra .auth-page-shell em style.css) */
+export const fieldOutlineAuth = `nexu-field-input nexu-field-input--auth ih-field-surface auth-login-field h-12 min-h-12 w-full ${fieldRadius} border border-[var(--ih-border)] bg-[var(--ih-panel)] px-4 text-sm font-normal text-[var(--ih-text)] shadow-none placeholder:text-[var(--field-placeholder)] ${fieldInvalid}`;
 
 /** Painel alinhado aos inputs auth (ex.: toggle de status em formulário escuro). */
 export const fieldAuthInsetPanel = `nexu-field-panel--auth flex min-h-12 items-center justify-between gap-4 ${fieldRadius} border border-white/14 bg-[var(--field-inset)] px-4 py-3`;

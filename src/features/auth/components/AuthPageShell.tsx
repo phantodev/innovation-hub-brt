@@ -15,11 +15,16 @@ export function AuthPageShell({
   return (
     <div
       data-theme={PUBLIC_THEME_ID}
-      className="flex h-dvh min-h-screen w-full flex-col overflow-hidden bg-background text-foreground lg:flex-row"
+      className={cn(
+        "auth-page-shell flex h-dvh min-h-screen w-full flex-col overflow-hidden bg-background text-foreground lg:flex-row",
+        "[--ih-bg:var(--surface)] [--ih-panel:var(--surface-elevated)] [--ih-text:var(--foreground)]",
+        "[--ih-muted:var(--muted)] [--ih-border:var(--border-subtle)]",
+        "dark:[--ih-panel:var(--field-inset)]",
+      )}
     >
       <BrandPanel />
 
-      <div className="flex min-h-0 flex-1 flex-col border-white/10 bg-background lg:w-1/2 lg:border-l">
+      <div className="flex min-h-0 flex-1 flex-col border-[var(--border-subtle)] bg-[var(--surface)] lg:w-1/2 lg:border-l">
         <div className="shrink-0 px-8 pt-8 lg:hidden">
           <LoginMobileHeader />
         </div>

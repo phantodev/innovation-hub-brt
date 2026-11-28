@@ -54,6 +54,7 @@
     "updated": "Actualización",
     "actions": "Acciones",
     "viewDetail": "Ver detalles de {{title}}",
+    "editIdea": "Editar mis ideas — {{title}}",
     "deleteIdea": "Eliminar {{title}}",
     "deleteConfirm": "¿Eliminar la idea \"{{title}}\"? Esta acción no se puede deshacer en el prototipo."
   },
@@ -74,7 +75,20 @@
     "filterAll": "Todas",
     "filterAriaLabel": "Filtrar por estado",
     "empty": "No se encontraron ideas",
-    "emptyHint": "Registra una nueva idea para comenzar."
+    "emptyHint": "Registra una nueva idea para comenzar.",
+    "createDrawer": {
+      "title": "Nueva idea",
+      "subtitle": "Indica el título y describe el problema, el impacto, la solución propuesta y quién se beneficia.",
+      "save": "Registrar idea",
+      "validation": "Indica el título (mín. 3 caracteres), el problema (mín. 10) y el impacto (mín. 5).",
+      "noDepartment": "No hay ningún departamento disponible para vincular la idea."
+    },
+    "editDrawer": {
+      "title": "Editar mis ideas",
+      "subtitle": "Actualiza el título, el problema, el impacto, la solución propuesta y quién se beneficia.",
+      "save": "Guardar cambios",
+      "validation": "Indica un título con al menos 3 caracteres."
+    }
   },
   "newIdea": {
     "title": "Nueva idea",
