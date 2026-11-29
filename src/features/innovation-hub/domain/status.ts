@@ -1,5 +1,31 @@
-export type IdeaStatus =
+export type IdeaLifecycleStatus =
   | "DRAFT"
+  | "PROTOTYPED"
+  | "IN_DEVELOPMENT"
+  | "WAITING_ADJUSTMENTS"
+  | "PUBLISHED"
+  | "DELIVERED";
+
+export const IDEA_LIFECYCLE_STATUSES = [
+  "DRAFT",
+  "PROTOTYPED",
+  "IN_DEVELOPMENT",
+  "WAITING_ADJUSTMENTS",
+  "PUBLISHED",
+  "DELIVERED",
+] as const satisfies readonly IdeaLifecycleStatus[];
+
+export const IDEA_NON_DELETABLE_STATUSES: IdeaLifecycleStatus[] = ["PUBLISHED", "DELIVERED"];
+
+export function isIdeaDeletable(status: IdeaStatus): boolean {
+  if (IDEA_NON_DELETABLE_STATUSES.includes(status as IdeaLifecycleStatus)) {
+    return false;
+  }
+  return true;
+}
+
+export type IdeaStatus =
+  | IdeaLifecycleStatus
   | "SUBMITTED"
   | "IN_DISCOVERY"
   | "WAITING_INFORMATION"
@@ -42,6 +68,11 @@ export const IDEA_STATUS_META: Record<
   { labelKey: string; tone: IdeaStatusTone }
 > = {
   DRAFT: { labelKey: "status.draft", tone: "" },
+  PROTOTYPED: { labelKey: "status.prototyped", tone: "purple" },
+  IN_DEVELOPMENT: { labelKey: "status.inDevelopmentLifecycle", tone: "blue" },
+  WAITING_ADJUSTMENTS: { labelKey: "status.waitingAdjustments", tone: "amber" },
+  PUBLISHED: { labelKey: "status.published", tone: "green" },
+  DELIVERED: { labelKey: "status.deliveredLifecycle", tone: "green" },
   SUBMITTED: { labelKey: "status.submitted", tone: "purple" },
   IN_DISCOVERY: { labelKey: "status.inDiscovery", tone: "blue" },
   WAITING_INFORMATION: { labelKey: "status.waitingInformation", tone: "amber" },

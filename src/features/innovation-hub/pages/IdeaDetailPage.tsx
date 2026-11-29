@@ -1,5 +1,5 @@
 import { Tabs } from "@heroui/react";
-import { MessageSquare, Pencil } from "lucide-react";
+import { FileText, MessageSquare } from "lucide-react";
 import { useMemo, useState, type Key, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router";
@@ -11,6 +11,7 @@ import { IdeaChangeHistoryTab } from "../components/history/IdeaChangeHistoryTab
 import { IdeaModulesTab } from "../components/modules/IdeaModulesTab";
 import { IdeaRequirementsTab } from "../components/requirements/IdeaRequirementsTab";
 import { InnovationHubLayout } from "../components/InnovationHubLayout";
+import { EmptyState } from "../components/shared/EmptyState";
 import { PageHeader } from "../components/shared/PageHeader";
 import { formatIdeaDate } from "../utils/format-date";
 
@@ -55,7 +56,10 @@ export function IdeaDetailPage() {
   return (
     <InnovationHubLayout>
       <PageHeader
-        eyebrow={idea.id}
+        breadcrumbs={[
+          { label: t("ideas.title"), to: innovationPaths.collaborator.ideas },
+          { label: t("ideaDetail.title") },
+        ]}
         title={idea.title}
         subtitle={
           <span className="flex flex-wrap items-center gap-2">
@@ -66,26 +70,15 @@ export function IdeaDetailPage() {
           </span>
         }
         actions={
-          <div className="flex flex-wrap gap-2">
-            {idea.status === "DRAFT" ? (
-              <Link
-                to={innovationPaths.collaborator.ideaEdit(ideaId)}
-                className="inline-flex items-center gap-2 rounded-lg border border-[var(--ih-border)] px-4 py-2 text-sm font-semibold"
-              >
-                <Pencil className="size-4" aria-hidden />
-                {t("ideaDetail.edit")}
-              </Link>
-            ) : null}
-            {showInterviewCta ? (
-              <Link
-                to={innovationPaths.collaborator.ideaInterview(ideaId)}
-                className="inline-flex items-center gap-2 rounded-lg bg-[var(--ih-brand)] px-4 py-2 text-sm font-semibold text-white"
-              >
-                <MessageSquare className="size-4" aria-hidden />
-                {t("ideaDetail.interviewCta")}
-              </Link>
-            ) : null}
-          </div>
+          showInterviewCta ? (
+            <Link
+              to={innovationPaths.collaborator.ideaInterview(ideaId)}
+              className="inline-flex items-center gap-2 rounded-lg bg-[var(--ih-brand)] px-4 py-2 text-sm font-semibold text-white"
+            >
+              <MessageSquare className="size-4" aria-hidden />
+              {t("ideaDetail.interviewCta")}
+            </Link>
+          ) : undefined
         }
       />
 
@@ -127,7 +120,11 @@ export function IdeaDetailPage() {
         </IdeaDetailPanel>
       ) : (
         <IdeaDetailPanel title={t("ideaDetail.tabs.files")} subtitle={t("ideaDetail.filesHint")}>
-          <p className="py-8 text-center text-sm text-[var(--ih-muted)]">{t("ideaDetail.filesPlaceholder")}</p>
+          <EmptyState
+            icon={FileText}
+            title={t("ideaDetail.filesEmpty")}
+            description={t("ideaDetail.filesEmptyHint")}
+          />
         </IdeaDetailPanel>
       )}
     </InnovationHubLayout>

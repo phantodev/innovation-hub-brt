@@ -56,6 +56,7 @@
     "viewDetail": "Ver detalhes de {{title}}",
     "editIdea": "Editar minhas ideias — {{title}}",
     "deleteIdea": "Excluir {{title}}",
+    "deleteDialogTitle": "Excluir ideia?",
     "deleteConfirm": "Excluir a ideia \"{{title}}\"? Esta ação não pode ser desfeita no protótipo."
   },
   "status": {
@@ -70,7 +71,12 @@
     "approved": "Aprovada",
     "rejected": "Rejeitada",
     "cancelled": "Cancelada",
-    "deployed": "Entregue"
+    "deployed": "Entregue",
+    "prototyped": "Prototipada",
+    "inDevelopmentLifecycle": "Em desenvolvimento",
+    "waitingAdjustments": "Aguardando ajustes",
+    "published": "Publicada",
+    "deliveredLifecycle": "Entregue"
   },
   "ideas": {
     "title": "Minhas ideias",
@@ -86,13 +92,17 @@
       "subtitle": "Informe o título e descreva o problema, o impacto, a solução proposta e quem se beneficia.",
       "save": "Cadastrar ideia",
       "validation": "Informe o título (mín. 3 caracteres), o problema (mín. 10) e o impacto (mín. 5).",
-      "noDepartment": "Nenhum departamento disponível para vincular a ideia."
+      "noDepartment": "Nenhum departamento disponível para vincular a ideia.",
+      "saving": "Salvando…",
+      "failed": "Não foi possível cadastrar a ideia."
     },
     "editDrawer": {
       "title": "Editar minhas ideias",
       "subtitle": "Atualize o título, o problema, o impacto, a solução proposta e quem se beneficia.",
       "save": "Salvar alterações",
-      "validation": "Informe um título com pelo menos 3 caracteres."
+      "saving": "Salvando…",
+      "validation": "Informe um título com pelo menos 3 caracteres.",
+      "failed": "Não foi possível salvar a ideia."
     }
   },
   "newIdea": {
@@ -133,11 +143,16 @@
       "save": "Salvar alterações"
     },
     "filesHint": "Documentos e anexos vinculados a esta ideia.",
+    "filesEmpty": "Nenhum arquivo encontrado",
+    "filesEmptyHint": "Faça o upload de um novo arquivo para começar.",
     "requirementsHint": "Resumo dos requisitos levantados na entrevista.",
-    "noRequirements": "Ainda não há requisitos registrados.",
+    "noRequirements": "Nenhum requisito encontrado",
+    "noRequirementsHint": "Cadastre um novo requisito para começar.",
+    "requirementsEmptyFilteredTitle": "Nenhum requisito encontrado",
+    "requirementsEmptyFilteredHint": "Ajuste os filtros ou cadastre um novo requisito.",
     "viewAllRequirements": "Ver documentação completa",
-    "filesPlaceholder": "Anexos estarão disponíveis em versão futura.",
-    "noHistory": "Nenhum evento registrado.",
+    "historyEmpty": "Nenhum histórico encontrado",
+    "historyEmptyHint": "Não há registros de alterações no momento.",
     "modulesHint": "Escopo funcional da solução organizado por módulos.",
     "history": {
       "title": "Histórico de alterações",
@@ -203,7 +218,8 @@
       "noSlugAvailable": "Todos os identificadores de módulo já foram cadastrados nesta ideia."
     },
     "tableAriaLabel": "Módulos da ideia",
-    "empty": "Nenhum módulo cadastrado para esta ideia.",
+    "empty": "Nenhum módulo encontrado",
+    "emptyHint": "Cadastre um novo módulo para começar.",
     "viewDescription": "Ver descrição de {{name}}",
     "editDescription": "Editar descrição de {{name}}",
     "delete": "Excluir módulo {{name}}",

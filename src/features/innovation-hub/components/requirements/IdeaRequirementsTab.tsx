@@ -1,5 +1,5 @@
 import { ListBox, Pagination, Select, Table } from "@heroui/react";
-import { Eye, Search, Trash2 } from "lucide-react";
+import { ClipboardList, Eye, Search, Trash2 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -10,6 +10,7 @@ import { REQUIREMENT_MODULE_IDS } from "@/features/innovation-hub/domain/types";
 import { ideaModuleService } from "@/services/ideaModuleService";
 import { requirementService } from "@/services/requirementService";
 
+import { EmptyState } from "../shared/EmptyState";
 import { PanelNewButton } from "../shared/PanelNewButton";
 import { RequirementCreateDrawer } from "./RequirementCreateDrawer";
 import { IhSearchField } from "../shared/ih-form-fields";
@@ -157,9 +158,17 @@ export function IdeaRequirementsTab({ ideaId }: { ideaId: string }) {
         </div>
 
         {requirements.length === 0 ? (
-          <p className="py-8 text-center text-sm text-[var(--ih-muted)]">{t("ideaDetail.noRequirements")}</p>
+          <EmptyState
+            icon={ClipboardList}
+            title={t("ideaDetail.noRequirements")}
+            description={t("ideaDetail.noRequirementsHint")}
+          />
         ) : filtered.length === 0 ? (
-          <p className="py-8 text-center text-sm text-[var(--ih-muted)]">{t("requirements.emptyFiltered")}</p>
+          <EmptyState
+            icon={ClipboardList}
+            title={t("ideaDetail.requirementsEmptyFilteredTitle")}
+            description={t("ideaDetail.requirementsEmptyFilteredHint")}
+          />
         ) : (
           <Table className="brt-data-table table-root table-root--primary w-full">
           <Table.ScrollContainer>

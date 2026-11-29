@@ -56,6 +56,7 @@
     "viewDetail": "Ver detalles de {{title}}",
     "editIdea": "Editar mis ideas — {{title}}",
     "deleteIdea": "Eliminar {{title}}",
+    "deleteDialogTitle": "¿Eliminar idea?",
     "deleteConfirm": "¿Eliminar la idea \"{{title}}\"? Esta acción no se puede deshacer en el prototipo."
   },
   "status": {
@@ -65,7 +66,12 @@
     "waitingInformation": "Esperando información",
     "readyForSpecification": "Lista para SPECS",
     "waitingApproval": "En análisis",
-    "deployed": "Entregada"
+    "deployed": "Entregada",
+    "prototyped": "Prototipada",
+    "inDevelopmentLifecycle": "En desarrollo",
+    "waitingAdjustments": "Esperando ajustes",
+    "published": "Publicada",
+    "deliveredLifecycle": "Entregada"
   },
   "ideas": {
     "title": "Mis ideas",
@@ -132,11 +138,16 @@
     },
     "overviewHint": "Contexto del problema, impacto y propuesta registrados al enviar la idea.",
     "filesHint": "Documentos y adjuntos vinculados a esta idea.",
+    "filesEmpty": "No se encontraron archivos",
+    "filesEmptyHint": "Suba un nuevo archivo para comenzar.",
     "requirementsHint": "Resumen de los requisitos recogidos en la entrevista.",
-    "noRequirements": "Aún no hay requisitos registrados.",
+    "noRequirements": "No se encontraron requisitos",
+    "noRequirementsHint": "Registre un nuevo requisito para comenzar.",
+    "requirementsEmptyFilteredTitle": "No se encontraron requisitos",
+    "requirementsEmptyFilteredHint": "Ajuste los filtros o registre un nuevo requisito.",
     "viewAllRequirements": "Ver documentación completa",
-    "filesPlaceholder": "Los adjuntos estarán disponibles en una versión futura.",
-    "noHistory": "No hay eventos registrados.",
+    "historyEmpty": "No se encontró historial",
+    "historyEmptyHint": "No hay registros de cambios por el momento.",
     "modulesHint": "Alcance funcional de la solución organizado por módulos.",
     "history": {
       "title": "Historial de cambios",
@@ -198,7 +209,8 @@
       "noSlugAvailable": "Todos los identificadores de módulo ya están registrados."
     },
     "tableAriaLabel": "Módulos de la idea",
-    "empty": "No hay módulos registrados para esta idea.",
+    "empty": "No se encontraron módulos",
+    "emptyHint": "Registre un nuevo módulo para comenzar.",
     "viewDescription": "Ver descripción de {{name}}",
     "editDescription": "Editar descripción de {{name}}",
     "delete": "Eliminar módulo {{name}}",

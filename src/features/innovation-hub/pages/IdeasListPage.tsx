@@ -4,8 +4,9 @@ import { useMemo, useState, type Key } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 
+import { env } from "@/config/env";
 import { innovationPaths } from "@/config/innovation-paths";
-import type { IdeaListItem } from "@/services/ideaService";
+import type { IdeaListItem, IdeaListFilters } from "@/services/ideaService";
 import { ideaService } from "@/services/ideaService";
 import { projectService } from "@/services/projectService";
 
@@ -18,7 +19,12 @@ import { PageHeader } from "../components/shared/PageHeader";
 import { IhSearchField } from "../components/shared/ih-form-fields";
 import { StatCard } from "../components/shared/StatCard";
 import { useCollaboratorId } from "../hooks/use-collaborator-id";
-import type { IdeaStatus, ProjectStatus } from "../domain/status";
+import {
+  IDEA_LIFECYCLE_STATUSES,
+  type IdeaLifecycleStatus,
+  type IdeaStatus,
+  type ProjectStatus,
+} from "../domain/status";
 
 const PROJECT_IN_DEVELOPMENT: ProjectStatus[] = [
   "PLANNING",
@@ -30,7 +36,7 @@ const PROJECT_IN_DEVELOPMENT: ProjectStatus[] = [
   "WAITING_RELEASE",
 ];
 
-const STATUS_FILTERS: Array<{ value: IdeaStatus | "ALL"; labelKey: string }> = [
+const LEGACY_STATUS_FILTERS: Array<{ value: IdeaStatus | "ALL"; labelKey: string }> = [
   { value: "ALL", labelKey: "ideas.filterAll" },
   { value: "DRAFT", labelKey: "status.draft" },
   { value: "IN_DISCOVERY", labelKey: "status.inDiscovery" },
@@ -38,22 +44,49 @@ const STATUS_FILTERS: Array<{ value: IdeaStatus | "ALL"; labelKey: string }> = [
   { value: "APPROVED", labelKey: "status.approved" },
 ];
 
+const LIFECYCLE_STATUS_FILTERS: Array<{ value: IdeaLifecycleStatus | "ALL"; labelKey: string }> = [
+  { value: "ALL", labelKey: "ideas.filterAll" },
+  ...IDEA_LIFECYCLE_STATUSES.map((value) => ({
+    value,
+    labelKey:
+      value === "DRAFT"
+        ? "status.draft"
+        : value === "PROTOTYPED"
+          ? "status.prototyped"
+          : value === "IN_DEVELOPMENT"
+            ? "status.inDevelopmentLifecycle"
+            : value === "WAITING_ADJUSTMENTS"
+              ? "status.waitingAdjustments"
+              : value === "PUBLISHED"
+                ? "status.published"
+                : "status.deliveredLifecycle",
+  })),
+];
+
 export function IdeasListPage() {
   const { t } = useTranslation("innovationHub");
   const navigate = useNavigate();
   const collaboratorId = useCollaboratorId();
-  const allIdeas = ideaService.useList();
   const [statusFilter, setStatusFilter] = useState<IdeaStatus | "ALL">("ALL");
   const [search, setSearch] = useState("");
+  const listFilters = useMemo((): IdeaListFilters | undefined => {
+    if (env.useMockApi) return undefined;
+    return {
+      statusFilter,
+      q: search.trim() || undefined,
+    };
+  }, [search, statusFilter]);
+  const allIdeas = ideaService.useList(listFilters);
   const [createOpen, setCreateOpen] = useState(false);
   const [editingIdea, setEditingIdea] = useState<IdeaListItem | null>(null);
 
-  const myIdeas = useMemo(
-    () => allIdeas.filter((i) => i.submitterUserId === collaboratorId),
-    [allIdeas, collaboratorId],
-  );
+  const myIdeas = useMemo(() => {
+    if (!env.useMockApi) return allIdeas;
+    return allIdeas.filter((i) => i.submitterUserId === collaboratorId);
+  }, [allIdeas, collaboratorId]);
 
   const filtered = useMemo(() => {
+    if (!env.useMockApi) return myIdeas;
     const q = search.trim().toLowerCase();
     return myIdeas.filter((idea) => {
       if (statusFilter !== "ALL" && idea.status !== statusFilter) return false;
@@ -67,6 +100,16 @@ export function IdeasListPage() {
   }, [myIdeas, search, statusFilter]);
 
   const stats = useMemo(() => {
+    if (!env.useMockApi) {
+      return {
+        total: myIdeas.length,
+        discovery: myIdeas.filter((x) => x.status === "PROTOTYPED").length,
+        review: myIdeas.filter((x) => x.status === "WAITING_ADJUSTMENTS").length,
+        inDevelopment: myIdeas.filter((x) => x.status === "IN_DEVELOPMENT").length,
+        approved: myIdeas.filter((x) => x.status === "PUBLISHED").length,
+        delivered: myIdeas.filter((x) => x.status === "DELIVERED").length,
+      };
+    }
     const discovery = myIdeas.filter((x) =>
       ["IN_DISCOVERY", "WAITING_INFORMATION"].includes(x.status),
     ).length;
@@ -80,7 +123,7 @@ export function IdeasListPage() {
       const project = projectsById.get(idea.projectId);
       return project ? PROJECT_IN_DEVELOPMENT.includes(project.status) : false;
     }).length;
-    return { total: myIdeas.length, discovery, review, inDevelopment, approved };
+    return { total: myIdeas.length, discovery, review, inDevelopment, approved, delivered: approved };
   }, [myIdeas]);
 
   function handleStatusFilterChange(key: Key) {
@@ -132,7 +175,12 @@ export function IdeasListPage() {
         <StatCard icon={MessageSquare} tone="blue" label={t("stats.inDiscovery")} value={stats.discovery} />
         <StatCard icon={ClipboardList} tone="amber" label={t("stats.inReview")} value={stats.review} />
         <StatCard icon={Code2} label={t("stats.inDevelopment")} value={stats.inDevelopment} />
-        <StatCard icon={Rocket} tone="green" label={t("stats.deployed")} value={stats.approved} />
+        <StatCard
+          icon={Rocket}
+          tone="green"
+          label={t("stats.deployed")}
+          value={env.useMockApi ? stats.approved : stats.delivered}
+        />
       </div>
 
       <section className="overflow-hidden rounded-xl border border-[var(--ih-border)] bg-[var(--ih-panel)] shadow-[0_2px_5px_#19234105]">
@@ -148,7 +196,7 @@ export function IdeasListPage() {
                 aria-label={t("ideas.filterAriaLabel")}
                 className="!inline-flex !w-auto !flex-row !flex-wrap !items-center"
               >
-                {STATUS_FILTERS.map(({ value, labelKey }) => (
+                {(env.useMockApi ? LEGACY_STATUS_FILTERS : LIFECYCLE_STATUS_FILTERS).map(({ value, labelKey }) => (
                   <Tabs.Tab key={value} id={value} className="!w-auto shrink-0">
                     {t(labelKey)}
                     <Tabs.Indicator />

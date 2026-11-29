@@ -1,10 +1,12 @@
-import { Eye, FileText, Pencil, Trash2 } from "lucide-react";
+import { Eye, FileText, Pencil } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 
 import { IconActionButton } from "@/components/ui/IconActionButton";
+import { env } from "@/config/env";
 import type { IdeaListItem } from "@/services/ideaService";
-import { ideaService } from "@/services/ideaService";
+
+import { IdeaDeleteAction } from "../ideas/IdeaDeleteAction";
 
 import { IdeaStatusBadge } from "../IdeaStatusBadge";
 import { formatIdeaDate } from "../../utils/format-date";
@@ -31,11 +33,11 @@ export function IdeasDataTable({
             <th className="px-4 py-3 text-right">{t("table.actions")}</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody className="bg-[var(--surface)]">
           {ideas.map((idea) => (
             <tr
               key={idea.id}
-              className="border-b border-[var(--ih-border)] text-xs text-[var(--ih-muted)] last:border-0 hover:bg-[var(--ih-bg)]"
+              className="border-b border-[var(--ih-border)] bg-[var(--surface)] text-xs text-[var(--ih-muted)] last:border-0 hover:bg-[var(--ih-panel)]"
             >
               <td className="px-5 py-4 pl-6">
                 <Link
@@ -67,7 +69,7 @@ export function IdeasDataTable({
                     to={detailPath(idea.id)}
                     tone="sky"
                   />
-                  {onEditOverview ? (
+                  {onEditOverview && (env.useMockApi || idea.status === "DRAFT") ? (
                     <IconActionButton
                       icon={Pencil}
                       label={t("table.editIdea", { title: idea.title })}
@@ -75,16 +77,7 @@ export function IdeasDataTable({
                       onPress={() => onEditOverview(idea)}
                     />
                   ) : null}
-                  <IconActionButton
-                    icon={Trash2}
-                    label={t("table.deleteIdea", { title: idea.title })}
-                    tone="rose"
-                    onPress={() => {
-                      if (window.confirm(t("table.deleteConfirm", { title: idea.title }))) {
-                        ideaService.remove(idea.id);
-                      }
-                    }}
-                  />
+                  <IdeaDeleteAction idea={idea} />
                 </div>
               </td>
             </tr>

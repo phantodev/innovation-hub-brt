@@ -1,4 +1,5 @@
 import { Table } from "@heroui/react";
+import { History } from "lucide-react";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -7,6 +8,8 @@ import { useDemoCatalog } from "@/features/innovation-hub/hooks/use-demo-catalog
 import { formatDateTime } from "@/features/innovation-hub/utils/format-date";
 import { listAuditEventsForIdea, resolveIdeaChangeArea } from "@/features/innovation-hub/utils/idea-audit";
 import { userService } from "@/services/userService";
+
+import { EmptyState } from "../shared/EmptyState";
 
 const CHANGE_AREA_CLASS: Record<IdeaChangeArea, string> = {
   DESCRIPTION: "bg-[var(--ih-soft)] text-[var(--ih-text)]",
@@ -48,20 +51,19 @@ export function IdeaChangeHistoryTab({ ideaId }: { ideaId: string }) {
       });
   }, [auditEvents, ideaId, t]);
 
-  if (rows.length === 0) {
-    return (
-      <div className="rounded-xl border border-[var(--ih-border)] bg-[var(--ih-panel)] px-6 py-12 text-center text-sm text-[var(--ih-muted)]">
-        {t("ideaDetail.noHistory")}
-      </div>
-    );
-  }
-
   return (
     <section className="overflow-hidden rounded-xl border border-[var(--ih-border)] bg-[var(--ih-panel)]">
       <div className="border-b border-[var(--ih-border)] bg-[var(--surface)] px-5 py-4">
         <h2 className="text-sm font-semibold text-[var(--ih-text)]">{t("ideaDetail.history.title")}</h2>
         <p className="mt-1 text-xs text-[var(--ih-muted)]">{t("ideaDetail.history.subtitle")}</p>
       </div>
+      {rows.length === 0 ? (
+        <EmptyState
+          icon={History}
+          title={t("ideaDetail.historyEmpty")}
+          description={t("ideaDetail.historyEmptyHint")}
+        />
+      ) : (
       <Table className="brt-data-table table-root table-root--primary w-full">
         <Table.ScrollContainer>
           <Table.Content aria-label={t("ideaDetail.history.tableAriaLabel")} className="min-w-[720px]">
@@ -102,6 +104,7 @@ export function IdeaChangeHistoryTab({ ideaId }: { ideaId: string }) {
           </Table.Content>
         </Table.ScrollContainer>
       </Table>
+      )}
     </section>
   );
 }

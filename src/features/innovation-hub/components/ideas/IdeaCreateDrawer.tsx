@@ -3,8 +3,9 @@ import { Save } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { departmentService } from "@/services/departmentService";
-import { ideaService } from "@/services/ideaService";
+import { env } from "@/config/env";
+import { useDemoStore } from "@/services/adapters/demo/demo-store";
+import { ideaService, useInvalidateIdeas } from "@/services/ideaService";
 
 import { useCollaboratorId } from "../../hooks/use-collaborator-id";
 import { IhTextAreaField, IhTextField } from "../shared/ih-form-fields";
@@ -21,6 +22,8 @@ type Props = {
 export function IdeaCreateDrawer({ open, onOpenChange, onCreated }: Props) {
   const { t } = useTranslation("innovationHub");
   const collaboratorId = useCollaboratorId();
+  const invalidateIdeas = useInvalidateIdeas();
+  const [saving, setSaving] = useState(false);
   const [title, setTitle] = useState("");
   const [problem, setProblem] = useState("");
   const [impact, setImpact] = useState("");
@@ -38,7 +41,7 @@ export function IdeaCreateDrawer({ open, onOpenChange, onCreated }: Props) {
     setError(null);
   }, [open]);
 
-  function handleSave() {
+  async function handleSave() {
     const titleTrimmed = title.trim();
     const problemTrimmed = problem.trim();
     const impactTrimmed = impact.trim();
@@ -50,25 +53,40 @@ export function IdeaCreateDrawer({ open, onOpenChange, onCreated }: Props) {
       setError(t("ideas.createDrawer.validation"));
       return;
     }
-    const departments = departmentService.list();
-    const departmentId = departments[0]?.id;
-    if (!departmentId) {
-      setError(t("ideas.createDrawer.noDepartment"));
-      return;
+
+    let departmentId = "";
+    if (env.useMockApi) {
+      const departments = useDemoStore.getState().departments;
+      departmentId = departments[0]?.id ?? "";
+      if (!departmentId) {
+        setError(t("ideas.createDrawer.noDepartment"));
+        return;
+      }
     }
 
-    const created = ideaService.create({
-      title: titleTrimmed,
-      departmentId,
-      submitterUserId: collaboratorId,
-      problem: problemTrimmed,
-      impact: impactTrimmed,
-      solution: solution.trim() || undefined,
-      beneficiaries: beneficiaries.trim() || undefined,
-      status: "DRAFT",
-    });
-    onOpenChange(false);
-    onCreated?.(created.id);
+    setSaving(true);
+    setError(null);
+    try {
+      const created = await ideaService.create({
+        title: titleTrimmed,
+        departmentId: departmentId || "session",
+        submitterUserId: collaboratorId,
+        problem: problemTrimmed,
+        impact: impactTrimmed,
+        solution: solution.trim() || undefined,
+        beneficiaries: beneficiaries.trim() || undefined,
+        status: "DRAFT",
+      });
+      if (!env.useMockApi) {
+        invalidateIdeas();
+      }
+      onOpenChange(false);
+      onCreated?.(created.id);
+    } catch {
+      setError(t("ideas.createDrawer.failed"));
+    } finally {
+      setSaving(false);
+    }
   }
 
   return (
@@ -144,10 +162,11 @@ export function IdeaCreateDrawer({ open, onOpenChange, onCreated }: Props) {
               <button
                 type="button"
                 className="inline-flex items-center gap-2 rounded-lg bg-[var(--ih-brand)] px-4 py-2 text-sm font-semibold text-white hover:opacity-90"
-                onClick={handleSave}
+                disabled={saving}
+                onClick={() => void handleSave()}
               >
                 <Save className="size-4" aria-hidden />
-                {t("ideas.createDrawer.save")}
+                {saving ? t("ideas.createDrawer.saving") : t("ideas.createDrawer.save")}
               </button>
             </div>
           </Drawer.Dialog>

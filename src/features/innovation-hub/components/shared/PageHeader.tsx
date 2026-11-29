@@ -1,12 +1,16 @@
 import type { ReactNode } from "react";
 
+import { IhPageBreadcrumbs, type IhBreadcrumbItem } from "./IhPageBreadcrumbs";
+
 export function PageHeader({
   eyebrow,
+  breadcrumbs,
   title,
   subtitle,
   actions,
 }: {
   eyebrow?: string;
+  breadcrumbs?: IhBreadcrumbItem[];
   title: string;
   subtitle?: ReactNode;
   actions?: ReactNode;
@@ -14,7 +18,9 @@ export function PageHeader({
   return (
     <header className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
       <div>
-        {eyebrow ? (
+        {breadcrumbs?.length ? (
+          <IhPageBreadcrumbs items={breadcrumbs} />
+        ) : eyebrow ? (
           <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--ih-brand)]">
             {eyebrow}
           </p>

@@ -1,5 +1,5 @@
 import { Table } from "@heroui/react";
-import { Eye, Pencil, Trash2 } from "lucide-react";
+import { Boxes, Eye, Pencil, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -8,6 +8,7 @@ import { IconActionButton } from "@/components/ui/IconActionButton";
 import type { IdeaModule } from "@/features/innovation-hub/domain/types";
 import { ideaModuleService } from "@/services/ideaModuleService";
 
+import { EmptyState } from "../shared/EmptyState";
 import { PanelNewButton } from "../shared/PanelNewButton";
 import { IdeaModuleStatusBadge } from "./IdeaModuleStatusBadge";
 import { ModuleCreateDrawer } from "./ModuleCreateDrawer";
@@ -70,7 +71,11 @@ export function IdeaModulesTab({ ideaId }: { ideaId: string }) {
         </div>
 
         {modules.length === 0 ? (
-          <p className="py-8 text-center text-sm text-[var(--ih-muted)]">{t("ideaModules.empty")}</p>
+          <EmptyState
+            icon={Boxes}
+            title={t("ideaModules.empty")}
+            description={t("ideaModules.emptyHint")}
+          />
         ) : (
         <Table className="brt-data-table table-root table-root--primary w-full">
           <Table.ScrollContainer>

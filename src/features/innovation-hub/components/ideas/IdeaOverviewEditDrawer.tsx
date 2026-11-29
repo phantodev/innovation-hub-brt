@@ -3,7 +3,8 @@ import { Save } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { ideaService } from "@/services/ideaService";
+import { env } from "@/config/env";
+import { ideaService, useInvalidateIdeas } from "@/services/ideaService";
 
 import { IhTextAreaField, IhTextField } from "../shared/ih-form-fields";
 
@@ -33,6 +34,8 @@ export function IdeaOverviewEditDrawer({ ideaId, values, open, onOpenChange }: P
   const [solution, setSolution] = useState(values.solution ?? "");
   const [beneficiaries, setBeneficiaries] = useState(values.beneficiaries ?? "");
   const [error, setError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  const invalidateIdeas = useInvalidateIdeas();
 
   useEffect(() => {
     if (!open) return;
@@ -44,20 +47,31 @@ export function IdeaOverviewEditDrawer({ ideaId, values, open, onOpenChange }: P
     setError(null);
   }, [open, values.title, values.problem, values.impact, values.solution, values.beneficiaries]);
 
-  function handleSave() {
+  async function handleSave() {
     const titleTrimmed = title.trim();
     if (titleTrimmed.length < 3) {
       setError(t("ideas.editDrawer.validation"));
       return;
     }
-    ideaService.update(ideaId, {
-      title: titleTrimmed,
-      problem: problem.trim(),
-      impact: impact.trim(),
-      solution: solution.trim() || undefined,
-      beneficiaries: beneficiaries.trim() || undefined,
-    });
-    onOpenChange(false);
+    setSaving(true);
+    setError(null);
+    try {
+      await ideaService.update(ideaId, {
+        title: titleTrimmed,
+        problem: problem.trim(),
+        impact: impact.trim(),
+        solution: solution.trim() || undefined,
+        beneficiaries: beneficiaries.trim() || undefined,
+      });
+      if (!env.useMockApi) {
+        invalidateIdeas();
+      }
+      onOpenChange(false);
+    } catch {
+      setError(t("ideas.editDrawer.failed"));
+    } finally {
+      setSaving(false);
+    }
   }
 
   return (
@@ -133,10 +147,11 @@ export function IdeaOverviewEditDrawer({ ideaId, values, open, onOpenChange }: P
               <button
                 type="button"
                 className="inline-flex items-center gap-2 rounded-lg bg-[var(--ih-brand)] px-4 py-2 text-sm font-semibold text-white hover:opacity-90"
-                onClick={handleSave}
+                disabled={saving}
+                onClick={() => void handleSave()}
               >
                 <Save className="size-4" aria-hidden />
-                {t("ideas.editDrawer.save")}
+                {saving ? t("ideas.editDrawer.saving") : t("ideas.editDrawer.save")}
               </button>
             </div>
           </Drawer.Dialog>
