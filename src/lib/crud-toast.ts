@@ -3,7 +3,13 @@ import type { TFunction } from "i18next";
 
 import { ApiError } from "@/lib/api-client";
 
-export type CrudDomain = "ideas" | "ideaModules";
+export type CrudDomain =
+  | "ideas"
+  | "ideaModules"
+  | "ideaObservations"
+  | "requirements"
+  | "businessRules"
+  | "openSpec";
 export type CrudAction = "created" | "updated" | "deleted";
 
 const API_ERROR_CODES = [
@@ -15,6 +21,13 @@ const API_ERROR_CODES = [
   "IDEA_MODULE_ALREADY_DELETED",
   "FORBIDDEN",
   "VALIDATION_FAILED",
+  "VALIDATION_ERROR",
+  "OPEN_SPEC_HEADER_REQUIRED",
+  "OPEN_SPEC_INTENTION_REQUIRED",
+  "OPEN_SPEC_NO_REQUIREMENTS",
+  "OPEN_SPEC_INCOMPLETE",
+  "IDEA_OBSERVATION_NOT_FOUND",
+  "IDEA_OBSERVATION_NOT_PENDING",
 ] as const;
 
 type ApiErrorCode = (typeof API_ERROR_CODES)[number];
@@ -29,12 +42,13 @@ export function extractApiErrorCode(error: unknown): string | undefined {
   if (isApiErrorCode(fromMessage)) return fromMessage;
   if (error.body && typeof error.body === "object" && "message" in error.body) {
     const code = (error.body as { message?: unknown }).message;
+    if (Array.isArray(code)) return "VALIDATION_FAILED";
     if (typeof code === "string" && code.trim()) return code.trim();
   }
   return undefined;
 }
 
-function successMessageKey(
+export function successMessageKey(
   domain: CrudDomain,
   action: CrudAction,
   cascadedRequirements?: number,
@@ -42,7 +56,21 @@ function successMessageKey(
   if (domain === "ideaModules" && action === "deleted" && cascadedRequirements && cascadedRequirements > 0) {
     return "ideaModules.toast.deletedWithRequirements";
   }
-  const prefix = domain === "ideas" ? "ideas" : "ideaModules";
+  if (domain === "ideaObservations" && action === "updated") {
+    return "ideaObservations.toast.approved";
+  }
+  const prefix =
+    domain === "ideas"
+      ? "ideas"
+      : domain === "ideaObservations"
+        ? "ideaObservations"
+        : domain === "requirements"
+          ? "requirements"
+          : domain === "openSpec"
+            ? "openSpec"
+            : domain === "businessRules"
+              ? "businessRules"
+              : "ideaModules";
   return `${prefix}.toast.${action}`;
 }
 
@@ -85,7 +113,11 @@ export function showCrudError(t: TFunction<"innovationHub">, error: unknown): vo
   const code = extractApiErrorCode(error);
   const fallback = t("crudToast.errors.generic");
   const message = code
-    ? t(`crudToast.errors.${code}`, { defaultValue: fallback })
+    ? code.startsWith("OPEN_SPEC_")
+      ? t(`openSpec.errors.${code}`, {
+          defaultValue: t(`crudToast.errors.${code}`, { defaultValue: fallback }),
+        })
+      : t(`crudToast.errors.${code}`, { defaultValue: fallback })
     : fallback;
   safeToastDanger(message);
 }
@@ -97,6 +129,7 @@ export async function runCrudMutation<T>(
     action: CrudAction;
     run: () => Promise<T>;
     cascadedRequirements?: number;
+    cascadedRequirementsFromResult?: (data: T) => number | undefined;
     onSuccess?: (data: T) => void | Promise<void>;
   },
 ): Promise<{ ok: true; data: T } | { ok: false }> {
@@ -109,7 +142,8 @@ export async function runCrudMutation<T>(
   }
 
   showCrudSuccess(t, options.domain, options.action, {
-    cascadedRequirements: options.cascadedRequirements,
+    cascadedRequirements:
+      options.cascadedRequirementsFromResult?.(data) ?? options.cascadedRequirements,
   });
 
   try {

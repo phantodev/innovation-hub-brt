@@ -30,6 +30,7 @@ export function IhTextField({
   placeholder,
   autoFocus,
   type = "text",
+  isDisabled,
 }: {
   label: string;
   value: string;
@@ -37,11 +38,13 @@ export function IhTextField({
   placeholder?: string;
   autoFocus?: boolean;
   type?: "text" | "search";
+  isDisabled?: boolean;
 }) {
   return (
     <TextField
       className="w-full"
       value={value}
+      isDisabled={isDisabled}
       onChange={(next) => onChange(String(next ?? ""))}
     >
       <Label className={ihLabelClassName}>{label}</Label>
@@ -103,12 +106,14 @@ export function IhSelectField<T extends string>({
   onChange,
   options,
   className,
+  isDisabled,
 }: {
   label: string;
   value: T;
   onChange: (value: T) => void;
   options: IhSelectOption[];
   className?: string;
+  isDisabled?: boolean;
 }) {
   return (
     <div className={cn("w-full", className)}>
@@ -116,6 +121,7 @@ export function IhSelectField<T extends string>({
       <Select
         className="mt-1.5 w-full"
         value={value}
+        isDisabled={isDisabled}
         onChange={(key) => {
           if (key == null) return;
           onChange(String(key) as T);

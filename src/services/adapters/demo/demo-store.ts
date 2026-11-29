@@ -7,6 +7,7 @@ import type {
   ChatMessage,
   CreateIdeaInput,
   CreateIdeaModuleInput,
+  BusinessRule,
   CreateRequirementInput,
   Department,
   InnovationIdea,
@@ -76,10 +77,28 @@ export type DemoStoreState = DemoSeedBundle & {
   upsertDepartment: (department: Department) => void;
   upsertUser: (user: User) => void;
   deleteRequirement: (requirementId: string) => void;
+  updateRequirement: (
+    id: string,
+    patch: Partial<
+      Pick<Requirement, "title" | "summary" | "module" | "category" | "status" | "architectComplement">
+    >,
+  ) => void;
   updateIdeaModule: (id: string, patch: Partial<Pick<IdeaModule, "description" | "status" | "name">>) => void;
   deleteIdeaModule: (id: string) => void;
   createIdeaModule: (input: CreateIdeaModuleInput) => IdeaModule | undefined;
   createRequirement: (input: CreateRequirementInput) => Requirement | undefined;
+  createBusinessRule: (input: {
+    ideaId: string;
+    description: string;
+    requirementId?: string;
+    code?: string;
+  }) => BusinessRule;
+  updateBusinessRule: (
+    id: string,
+    patch: Partial<Pick<BusinessRule, "description" | "requirementId">>,
+  ) => void;
+  deleteBusinessRule: (id: string) => void;
+  appendRequirementVersion: (requirementId: string, content: string, authorUserId?: string) => void;
   resetDemoData: () => void;
   getIdeasByDepartment: (departmentId: string) => InnovationIdea[];
 };
@@ -157,6 +176,14 @@ export const useDemoStore = create<DemoStoreState>()(
         }));
       },
 
+      updateRequirement: (id, patch) => {
+        set((state) => ({
+          requirements: state.requirements.map((r) =>
+            r.id === id ? { ...r, ...patch, updatedAt: isoNow() } : r,
+          ),
+        }));
+      },
+
       updateIdeaModule: (id, patch) => {
         set((state) => ({
           ideaModules: state.ideaModules.map((mod) =>
@@ -174,10 +201,11 @@ export const useDemoStore = create<DemoStoreState>()(
       createIdeaModule: (input) => {
         const timestamp = isoNow();
         const slug = ideaSlug(input.ideaId);
+        const moduleSlug = input.moduleId ?? "importacao";
         const mod: IdeaModule = {
-          id: `MOD-${slug}-${input.moduleId}-${Date.now()}`,
+          id: `MOD-${slug}-${moduleSlug}-${Date.now()}`,
           ideaId: input.ideaId,
-          moduleId: input.moduleId,
+          moduleId: moduleSlug,
           name: input.name.trim(),
           description: input.description.trim(),
           status: input.status,
@@ -224,6 +252,69 @@ export const useDemoStore = create<DemoStoreState>()(
         }));
 
         return requirement;
+      },
+
+      createBusinessRule: (input) => {
+        const state = get();
+        const code =
+          input.code?.trim() ||
+          (() => {
+            let n = 1;
+            const rules = state.businessRules.filter((r) => r.ideaId === input.ideaId);
+            while (rules.some((r) => r.code === `RN-${String(n).padStart(3, "0")}`)) n += 1;
+            return `RN-${String(n).padStart(3, "0")}`;
+          })();
+        const rule: BusinessRule = {
+          id: `RN-${code}-${Date.now()}`,
+          ideaId: input.ideaId,
+          code,
+          description: input.description.trim(),
+          requirementId: input.requirementId,
+        };
+        set((s) => ({ businessRules: [...s.businessRules, rule] }));
+        return rule;
+      },
+
+      updateBusinessRule: (id, patch) => {
+        set((state) => ({
+          businessRules: state.businessRules.map((rule) =>
+            rule.id === id ? { ...rule, ...patch } : rule,
+          ),
+        }));
+      },
+
+      deleteBusinessRule: (id) => {
+        set((state) => ({
+          businessRules: state.businessRules.filter((rule) => rule.id !== id),
+        }));
+      },
+
+      appendRequirementVersion: (requirementId, content, authorUserId = "USR-DEMO") => {
+        const timestamp = isoNow();
+        set((state) => {
+          const requirement = state.requirements.find((r) => r.id === requirementId);
+          if (!requirement) return state;
+          const prev = state.requirementVersions.filter((v) => v.requirementId === requirementId);
+          const version = (prev.reduce((max, v) => Math.max(max, v.version), 0) || 0) + 1;
+          const verId = `${requirementId}-v${version}`;
+          const row: RequirementVersion = {
+            id: verId,
+            requirementId,
+            version,
+            content,
+            status: requirement.status,
+            createdAt: timestamp,
+            authorUserId,
+          };
+          return {
+            requirementVersions: [...state.requirementVersions, row],
+            requirements: state.requirements.map((r) =>
+              r.id === requirementId
+                ? { ...r, currentVersionId: verId, updatedAt: timestamp }
+                : r,
+            ),
+          };
+        });
       },
 
       sendChatMessage: (ideaId, content, authorUserId) => {

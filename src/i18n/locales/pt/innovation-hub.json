@@ -120,7 +120,14 @@
       "IDEA_MODULE_NOT_FOUND": "Módulo não encontrado.",
       "IDEA_MODULE_ALREADY_DELETED": "Este módulo já foi excluído.",
       "FORBIDDEN": "Você não tem permissão para esta ação.",
-      "VALIDATION_FAILED": "Revise os campos e tente novamente."
+      "VALIDATION_FAILED": "Revise os campos e tente novamente.",
+      "VALIDATION_ERROR": "Revise os campos e tente novamente.",
+      "OPEN_SPEC_INTENTION_REQUIRED": "Preencha a intenção antes de salvar.",
+      "OPEN_SPEC_HEADER_REQUIRED": "Preencha a intenção antes de salvar.",
+      "OPEN_SPEC_NO_REQUIREMENTS": "Adicione pelo menos um requisito.",
+      "OPEN_SPEC_INCOMPLETE": "Cada requisito precisa de título, descrição e um cenário Dado/Quando/Então completo.",
+      "IDEA_OBSERVATION_NOT_FOUND": "Observação não encontrada.",
+      "IDEA_OBSERVATION_NOT_PENDING": "Esta observação não está aguardando aprovação."
     }
   },
   "newIdea": {
@@ -151,6 +158,7 @@
       "overview": "Visão geral",
       "requirements": "Requisitos",
       "modules": "Módulos",
+      "observations": "Observações",
       "files": "Arquivos",
       "history": "Histórico"
     },
@@ -163,7 +171,7 @@
     "filesHint": "Documentos e anexos vinculados a esta ideia.",
     "filesEmpty": "Nenhum arquivo encontrado",
     "filesEmptyHint": "Faça o upload de um novo arquivo para começar.",
-    "requirementsHint": "Resumo dos requisitos levantados na entrevista.",
+    "requirementsHint": "Especificação guiada por módulo (intenção e critérios em linguagem clara).",
     "noRequirements": "Nenhum requisito encontrado",
     "noRequirementsHint": "Cadastre um novo requisito para começar.",
     "requirementsEmptyFilteredTitle": "Nenhum requisito encontrado",
@@ -221,6 +229,64 @@
   "alertDialog": {
     "deleteAction": "Excluir"
   },
+  "ideaObservations": {
+    "title": "Observações",
+    "subtitle": "Registros de entrega e alinhamentos (não são ADR). Alguns níveis exigem aprovação antes de valer.",
+    "newButton": "Nova observação",
+    "empty": "Nenhuma observação",
+    "emptyHint": "Registre decisões de escopo e contexto para o time.",
+    "mockApiHint": "Observações exigem API real (VITE_USE_MOCK_API=false).",
+    "timelineTitle": "Linha do tempo de aprovações",
+    "noApprovalRequired": "Não precisa de aprovações",
+    "slotPending": "Aguardando aprovação",
+    "approveButton": "Aprovar observação",
+    "profiles": {
+      "COLLABORATOR": "Colaborador (dono)",
+      "ARCHITECT": "Arquiteto",
+      "PRODUCT_MANAGER": "Gerente de Projetos",
+      "VICE_PRESIDENCY": "Vice-Presidência",
+      "EXECUTIVE": "Vice-Presidência",
+      "ADMIN": "Administrador"
+    },
+    "slotStatus": {
+      "PENDING": "Pendente",
+      "APPROVED": "Aprovado",
+      "REJECTED": "Rejeitado"
+    },
+    "approverSwitches": {
+      "COLLABORATOR": "Colaborador (dono da ideia)",
+      "ARCHITECT": "Arquiteto",
+      "PRODUCT_MANAGER": "Gerente de Projetos",
+      "VICE_PRESIDENCY": "Vice-Presidência"
+    },
+    "approvalLevels": {
+      "NONE": "Não precisa de aprovações",
+      "OWNER_AND_ARCHITECT": "Colaborador + Arquiteto",
+      "OWNER_ARCHITECT_PM": "Colaborador + Arquiteto + Gerente de Projetos",
+      "OWNER_ARCHITECT_PM_VP": "Colaborador + Arquiteto + Gerente de Projetos + Vice-Presidência"
+    },
+    "create": {
+      "title": "Nova observação",
+      "subtitle": "Registre o que foi combinado e quem precisa aprovar.",
+      "titleLabel": "Título",
+      "descriptionLabel": "Descrição",
+      "approvalLabel": "Quem deverá aprovar",
+      "approvalHint": "Ative apenas quem precisa aprovar esta observação.",
+      "noApproversHint": "Nenhum perfil ativo — a observação não exigirá aprovação.",
+      "save": "Salvar observação",
+      "validation": "Preencha título e descrição."
+    },
+    "approveModal": {
+      "title": "Confirmar aprovação",
+      "body": "Você está aprovando a observação \"{{title}}\".",
+      "irreversible": "Depois de confirmar, não será possível voltar atrás desta decisão.",
+      "confirm": "Confirmar aprovação"
+    },
+    "toast": {
+      "created": "Observação registrada com sucesso.",
+      "approved": "Aprovação registrada."
+    }
+  },
   "ideaModules": {
     "title": "Módulos da solução",
     "subtitle": "Nome, descrição e status de cada módulo no escopo desta ideia.",
@@ -242,7 +308,8 @@
     "editDescription": "Editar descrição de {{name}}",
     "delete": "Excluir módulo {{name}}",
     "deleteDialogTitle": "Excluir módulo?",
-    "deleteConfirm": "O módulo \"{{name}}\" será removido desta ideia. Os requisitos vinculados ao slug permanecem no catálogo.",
+    "deleteConfirm": "O módulo \"{{name}}\" será removido desta ideia.",
+    "deleteConfirmWithRequirements": "O módulo \"{{name}}\" será removido. {{count}} requisito(s) vinculado(s) também serão removidos.",
     "columns": {
       "name": "Nome",
       "description": "Descrição",
@@ -269,8 +336,80 @@
       "deletedWithRequirements": "Módulo excluído. {{count}} requisito(s) vinculado(s) também foram removidos."
     }
   },
+  "openSpec": {
+    "tabHint": "Cada módulo da ideia ganha uma especificação com intenção, requisitos numerados e critérios Dado/Quando/Então.",
+    "loading": "Carregando especificação…",
+    "breadcrumb": "Especificação",
+    "pageTitle": "Especificação do módulo",
+    "pageSubtitle": "Descreva o que precisa ser construído neste módulo. Use linguagem simples — o sistema organiza o restante.",
+    "moduleLabel": "Módulo {{name}}",
+    "backToTab": "Voltar para Requisitos",
+    "backShort": "Voltar",
+    "save": "Salvar especificação",
+    "completeness": "Progresso dos critérios",
+    "completenessValue": "{{percent}}% · {{complete}}/{{total}} requisitos completos",
+    "tabsAriaLabel": "Partes da especificação",
+    "tabContext": "Intenção",
+    "tabRequirements": "Requisitos",
+    "sidebarTitle": "Requisitos",
+    "reqLabel": "REQ {{n}}",
+    "reqUntitled": "Sem título",
+    "reqComplete": "Requisito completo",
+    "reqIncomplete": "Falta descrição ou critério Dado/Quando/Então",
+    "addRequirement": "Adicionar requisito",
+    "removeRequirement": "Remover requisito",
+    "intentionTitle": "1. Intenção",
+    "intentionHelp": "Conte a necessidade com suas palavras: o problema, quem sente, o que seria um bom resultado. Não precisa definir o que entra ou não na entrega — isso é tratado depois pelo time.",
+    "intentionField": "Intenção",
+    "reqPanelTitle": "REQ {{n}}",
+    "reqPanelHelp": "Título curto e descrição em linguagem de negócio. Todo requisito precisa de ao menos um critério Dado/Quando/Então.",
+    "reqTitle": "Título do requisito",
+    "reqDescription": "Descrição",
+    "gwtTitle": "3. Critérios de aceite",
+    "gwtHelp": "Formato Dado / Quando / Então. Escreva o resultado esperado completo no campo Então.",
+    "scenarioLabel": "Cenário {{n}}",
+    "given": "Dado",
+    "when": "Quando",
+    "then": "Então",
+    "and": "E",
+    "addAnd": "Adicionar E",
+    "addScenario": "Adicionar outro cenário",
+    "removeScenario": "Remover cenário {{n}}",
+    "removeScenarioShort": "Remover",
+    "cardModule": "Módulo",
+    "cardStats": "{{count}} requisitos · {{percent}}% critérios completos",
+    "startCta": "Montar especificação",
+    "continueCta": "Continuar",
+    "viewCta": "Ver especificação",
+    "noModulesTitle": "Nenhum módulo cadastrado",
+    "noModulesHint": "Crie módulos na aba Módulos antes de documentar requisitos.",
+    "status": {
+      "EMPTY": "Não iniciado",
+      "DRAFT": "Rascunho",
+      "IN_PROGRESS": "Em andamento",
+      "READY": "Pronto para revisão"
+    },
+    "toast": {
+      "updated": "Especificação salva com sucesso."
+    },
+    "errors": {
+      "OPEN_SPEC_INTENTION_REQUIRED": "Preencha a intenção antes de salvar.",
+      "OPEN_SPEC_HEADER_REQUIRED": "Preencha a intenção antes de salvar.",
+      "OPEN_SPEC_NO_REQUIREMENTS": "Adicione pelo menos um requisito.",
+      "OPEN_SPEC_INCOMPLETE": "Cada requisito precisa de título, descrição e um cenário Dado/Quando/Então completo."
+    }
+  },
+  "businessRules": {
+    "toast": {
+      "created": "Regra de negócio criada com sucesso.",
+      "updated": "Regra de negócio atualizada com sucesso.",
+      "deleted": "Regra de negócio excluída com sucesso."
+    }
+  },
   "requirements": {
     "title": "Requisitos",
+    "loading": "Carregando requisitos…",
+    "adminOwnerReadOnly": "Você está logado como administrador. Por regra de produto, requisitos e regras de negócio são somente leitura para ADMIN (mesmo sendo o autor da ideia). Para criar RF, use colaborador@brt.local (mesma senha do seed).",
     "newButton": "Novo",
     "create": {
       "title": "Novo requisito",
@@ -284,11 +423,22 @@
     "subtitle": "Documentação viva levantada na entrevista.",
     "sections": "Seções",
     "moduleFilter": "Módulo",
+    "modulesLoadingPlaceholder": "Carregando módulos…",
     "searchPlaceholder": "Buscar por código, título ou resumo…",
     "tableAriaLabel": "Catálogo de requisitos",
     "emptyFiltered": "Nenhum requisito encontrado com os filtros atuais.",
     "viewDetail": "Ver detalhes de {{code}}",
+    "edit": "Editar {{code}}",
     "delete": "Excluir {{code}}",
+    "editDrawer": {
+      "title": "Editar requisito",
+      "subtitle": "Metadados de {{code}}"
+    },
+    "toast": {
+      "created": "Requisito criado com sucesso.",
+      "updated": "Requisito atualizado com sucesso.",
+      "deleted": "Requisito excluído com sucesso."
+    },
     "deleteDialogTitle": "Excluir requisito?",
     "deleteConfirm": "O requisito {{code}} — \"{{title}}\" será removido. Esta ação não pode ser desfeita no protótipo.",
     "drawerTitle": "Detalhe do requisito",
@@ -306,7 +456,7 @@
         "BUSINESS_OWNER": "Business Owner",
         "ROBOT": "Robot",
         "ARCHITECT": "Architect",
-        "PRODUCT_MANAGER": "Product Manager"
+        "PRODUCT_MANAGER": "Gerente de Projetos"
       },
       "dependencies": "Dependências",
       "dependencyBefore": "Este requisito só fica pronto depois deste item.",
@@ -315,7 +465,18 @@
       "dependencyMissing": "Requisito não encontrado no catálogo",
       "linkedRules": "Regras de negócio vinculadas",
       "notes": "Observações",
-      "sourceFromInterview": "Registrado na entrevista · {{date}}"
+      "sourceFromInterview": "Registrado na entrevista · {{date}}",
+      "contentEditor": "Documento versionado",
+      "saveContent": "Salvar nova versão",
+      "versionsHistory": "Histórico de versões",
+      "versionRow": "v{{version}} · {{date}}",
+      "architectObservations": "Observações do arquiteto",
+      "architectObservationsEmpty": "Nenhuma observação registrada.",
+      "businessRules": "Regras de negócio (RN)",
+      "businessRulesEmpty": "Nenhuma RN vinculada a este requisito.",
+      "newRuleDescription": "Descrição da regra",
+      "addRule": "Adicionar RN",
+      "deleteRule": "Excluir {{code}}"
     },
     "priority": {
       "HIGH": "Prioridade alta",

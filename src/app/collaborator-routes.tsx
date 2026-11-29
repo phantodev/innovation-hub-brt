@@ -10,6 +10,7 @@ import {
   PendingPage,
   ProjectDetailPage,
   ProjectsListPage,
+  ModuleOpenSpecPage,
   RequirementsFullPage,
 } from "@/features/innovation-hub/pages";
 import { AdminDashboardPage } from "@/pages/admin/AdminDashboardPage";
@@ -24,6 +25,7 @@ export const collaboratorRoutes: RouteObject[] = [
   { path: `${p.ideas}/:ideaId/edit`, element: <IdeaFormPage /> },
   { path: `${p.ideas}/:ideaId/interview`, element: <InterviewPage /> },
   { path: `${p.ideas}/:ideaId/requirements`, element: <RequirementsFullPage /> },
+  { path: `${p.ideas}/:ideaId/modules/:moduleId/spec`, element: <ModuleOpenSpecPage /> },
   { path: p.pending, element: <PendingPage /> },
   { path: p.projects, element: <ProjectsListPage /> },
   { path: `${p.projects}/:projectId`, element: <ProjectDetailPage /> },

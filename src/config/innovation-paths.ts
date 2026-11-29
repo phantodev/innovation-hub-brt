@@ -12,6 +12,8 @@ export const innovationPaths = {
     ideaEdit: (ideaId: string) => `${dashboardBase}/ideas/${ideaId}/edit`,
     ideaInterview: (ideaId: string) => `${dashboardBase}/ideas/${ideaId}/interview`,
     ideaRequirements: (ideaId: string) => `${dashboardBase}/ideas/${ideaId}/requirements`,
+    ideaModuleOpenSpec: (ideaId: string, moduleId: string) =>
+      `${dashboardBase}/ideas/${ideaId}/modules/${moduleId}/spec`,
     pending: `${dashboardBase}/pending`,
     projects: `${dashboardBase}/projects`,
     projectDetail: (projectId: string) => `${dashboardBase}/projects/${projectId}`,

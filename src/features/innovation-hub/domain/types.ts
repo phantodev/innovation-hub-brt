@@ -6,7 +6,13 @@ export type DemoProfile = "COLLABORATOR" | "ADMIN";
 
 export const demoProfileSchema = z.enum(["COLLABORATOR", "ADMIN"]);
 
-export type UserProfile = "COLLABORATOR" | "ADMIN" | "ARCHITECT" | "EXECUTIVE";
+export type UserProfile =
+  | "COLLABORATOR"
+  | "ADMIN"
+  | "ARCHITECT"
+  | "EXECUTIVE"
+  | "PRODUCT_MANAGER"
+  | "VICE_PRESIDENCY";
 
 export type EntityStatus = "ACTIVE" | "INACTIVE";
 
@@ -25,7 +31,14 @@ export const userSchema = z.object({
   name: z.string(),
   email: z.string().email(),
   departmentId: z.string(),
-  profile: z.enum(["COLLABORATOR", "ADMIN", "ARCHITECT", "EXECUTIVE"]),
+  profile: z.enum([
+    "COLLABORATOR",
+    "ADMIN",
+    "ARCHITECT",
+    "EXECUTIVE",
+    "PRODUCT_MANAGER",
+    "VICE_PRESIDENCY",
+  ]),
   status: z.enum(["ACTIVE", "INACTIVE"]),
   lastAccessAt: z.string().optional(),
 });
@@ -167,7 +180,8 @@ export type IdeaModuleStatus = (typeof IDEA_MODULE_STATUS_IDS)[number];
 export type IdeaModule = {
   id: string;
   ideaId: string;
-  moduleId: RequirementModuleId;
+  /** Legado demo (slug); omitido em módulos HTTP. */
+  moduleId?: RequirementModuleId;
   name: string;
   description: string;
   status: IdeaModuleStatus;
@@ -176,7 +190,7 @@ export type IdeaModule = {
 
 export type CreateIdeaModuleInput = {
   ideaId: string;
-  moduleId: RequirementModuleId;
+  moduleId?: RequirementModuleId;
   name: string;
   description: string;
   status: IdeaModuleStatus;
@@ -188,11 +202,13 @@ export type Requirement = {
   code: string;
   title: string;
   summary: string;
-  module: RequirementModuleId;
+  /** UUID do módulo (HTTP) ou slug demo legado */
+  module: RequirementModuleId | string;
   category: "FUNCTIONAL" | "NON_FUNCTIONAL" | "BUSINESS_RULE" | "INTEGRATION";
   status: RequirementStatus;
   currentVersionId: string;
   updatedAt: string;
+  architectComplement?: string;
 };
 
 export type CreateRequirementInput = {
@@ -200,7 +216,7 @@ export type CreateRequirementInput = {
   code?: string;
   title: string;
   summary: string;
-  module: RequirementModuleId;
+  module: RequirementModuleId | string;
   category: Requirement["category"];
   status: RequirementStatus;
 };
@@ -211,7 +227,7 @@ export const requirementSchema = z.object({
   code: z.string(),
   title: z.string(),
   summary: z.string(),
-  module: z.enum(REQUIREMENT_MODULE_IDS),
+  module: z.string(),
   category: z.enum(["FUNCTIONAL", "NON_FUNCTIONAL", "BUSINESS_RULE", "INTEGRATION"]),
   status: z.custom<RequirementStatus>(),
   currentVersionId: z.string(),

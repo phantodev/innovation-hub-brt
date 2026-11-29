@@ -1,14 +1,20 @@
 import { Table } from "@heroui/react";
 import { Boxes, Eye, Pencil, Trash2 } from "lucide-react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { DeleteConfirmAlertDialog } from "@/components/ui/DeleteConfirmAlertDialog";
 import { IconActionButton } from "@/components/ui/IconActionButton";
+import { env } from "@/config/env";
 import type { IdeaModule } from "@/features/innovation-hub/domain/types";
 import { runCrudMutation } from "@/lib/crud-toast";
 import { useDemoStore } from "@/services/adapters/demo/demo-store";
-import { ideaModuleService } from "@/services/ideaModuleService";
+import {
+  ideaModuleService,
+  isIdeaModuleMutationLocked,
+  useInvalidateIdeaModules,
+} from "@/services/ideaModuleService";
+import { countRequirementsByModule, useInvalidateRequirements } from "@/services/requirementService";
 
 import { EmptyState } from "../shared/EmptyState";
 import { PanelNewButton } from "../shared/PanelNewButton";
@@ -17,9 +23,27 @@ import { ModuleCreateDrawer } from "./ModuleCreateDrawer";
 import { ModuleDescriptionEditDrawer } from "./ModuleDescriptionEditDrawer";
 import { ModuleViewDrawer } from "./ModuleViewDrawer";
 
-export function IdeaModulesTab({ ideaId }: { ideaId: string }) {
+type Props = {
+  ideaId: string;
+  ideaStatus?: string;
+};
+
+function countLinkedRequirements(ideaId: string, mod: IdeaModule): number {
+  if (!env.useMockApi) {
+    return countRequirementsByModule(ideaId, mod.id);
+  }
+  const ref = mod.moduleId ?? mod.id;
+  return useDemoStore
+    .getState()
+    .requirements.filter((r) => r.ideaId === ideaId && r.module === ref).length;
+}
+
+export function IdeaModulesTab({ ideaId, ideaStatus }: Props) {
   const { t } = useTranslation("innovationHub");
-  const modules = ideaModuleService.useListByIdea(ideaId);
+  const invalidateModules = useInvalidateIdeaModules();
+  const invalidateRequirements = useInvalidateRequirements();
+  const { modules } = ideaModuleService.useModulesState(ideaId);
+  const moduleMutationLocked = isIdeaModuleMutationLocked(ideaStatus);
   const [viewModuleId, setViewModuleId] = useState<string | null>(null);
   const [editModuleId, setEditModuleId] = useState<string | null>(null);
   const [viewOpen, setViewOpen] = useState(false);
@@ -27,8 +51,14 @@ export function IdeaModulesTab({ ideaId }: { ideaId: string }) {
   const [deleteTarget, setDeleteTarget] = useState<IdeaModule | null>(null);
   const [createOpen, setCreateOpen] = useState(false);
 
-  const viewModule = viewModuleId ? ideaModuleService.getById(viewModuleId) : undefined;
-  const editModule = editModuleId ? ideaModuleService.getById(editModuleId) : undefined;
+  const viewModule = useMemo(
+    () => (viewModuleId ? modules.find((m) => m.id === viewModuleId) : undefined),
+    [modules, viewModuleId],
+  );
+  const editModule = useMemo(
+    () => (editModuleId ? modules.find((m) => m.id === editModuleId) : undefined),
+    [modules, editModuleId],
+  );
 
   function openView(mod: IdeaModule) {
     setViewModuleId(mod.id);
@@ -47,25 +77,30 @@ export function IdeaModulesTab({ ideaId }: { ideaId: string }) {
   async function confirmDelete(): Promise<boolean> {
     if (!deleteTarget) return false;
     const mod = deleteTarget;
-    const cascadedRequirements = useDemoStore
-      .getState()
-      .requirements.filter((r) => r.ideaId === mod.ideaId && r.module === mod.moduleId).length;
+    const previewCount = countLinkedRequirements(ideaId, mod);
 
     const result = await runCrudMutation(t, {
       domain: "ideaModules",
       action: "deleted",
-      cascadedRequirements,
+      cascadedRequirements: env.useMockApi ? previewCount : undefined,
+      cascadedRequirementsFromResult: (removed) =>
+        removed.cascadedRequirementsCount > 0 ? removed.cascadedRequirementsCount : undefined,
       run: async () => {
-        ideaModuleService.remove(mod.id);
-        if (cascadedRequirements > 0) {
+        const removed = await ideaModuleService.remove(ideaId, mod.id);
+        invalidateModules(ideaId);
+        invalidateRequirements(ideaId);
+        const cascadedRequirements = removed.cascadedRequirementsCount ?? previewCount;
+        if (env.useMockApi && cascadedRequirements > 0) {
           const { requirements, deleteRequirement } = useDemoStore.getState();
+          const ref = mod.moduleId ?? mod.id;
           const ids = requirements
-            .filter((r) => r.ideaId === mod.ideaId && r.module === mod.moduleId)
+            .filter((r) => r.ideaId === ideaId && r.module === ref)
             .map((r) => r.id);
           for (const id of ids) {
             deleteRequirement(id);
           }
         }
+        return removed;
       },
       onSuccess: () => {
         if (viewModuleId === mod.id) {
@@ -81,6 +116,18 @@ export function IdeaModulesTab({ ideaId }: { ideaId: string }) {
     });
     return result.ok;
   }
+
+  const deleteDescription = useMemo(() => {
+    if (!deleteTarget) return "";
+    const n = countLinkedRequirements(ideaId, deleteTarget);
+    if (n > 0) {
+      return t("ideaModules.deleteConfirmWithRequirements", {
+        name: deleteTarget.name,
+        count: n,
+      });
+    }
+    return t("ideaModules.deleteConfirm", { name: deleteTarget.name });
+  }, [deleteTarget, ideaId, t]);
 
   return (
     <>
@@ -131,18 +178,22 @@ export function IdeaModulesTab({ ideaId }: { ideaId: string }) {
                           onPress={() => openView(mod)}
                           tone="sky"
                         />
-                        <IconActionButton
-                          icon={Pencil}
-                          label={t("ideaModules.editDescription", { name: mod.name })}
-                          onPress={() => openEdit(mod)}
-                          tone="violet"
-                        />
-                        <IconActionButton
-                          icon={Trash2}
-                          label={t("ideaModules.delete", { name: mod.name })}
-                          onPress={() => requestDelete(mod)}
-                          tone="rose"
-                        />
+                        {!moduleMutationLocked ? (
+                          <>
+                            <IconActionButton
+                              icon={Pencil}
+                              label={t("ideaModules.editDescription", { name: mod.name })}
+                              onPress={() => openEdit(mod)}
+                              tone="violet"
+                            />
+                            <IconActionButton
+                              icon={Trash2}
+                              label={t("ideaModules.delete", { name: mod.name })}
+                              onPress={() => requestDelete(mod)}
+                              tone="rose"
+                            />
+                          </>
+                        ) : null}
                       </div>
                     </Table.Cell>
                   </Table.Row>
@@ -164,11 +215,7 @@ export function IdeaModulesTab({ ideaId }: { ideaId: string }) {
           if (!open) setDeleteTarget(null);
         }}
         title={t("ideaModules.deleteDialogTitle")}
-        description={
-          deleteTarget
-            ? t("ideaModules.deleteConfirm", { name: deleteTarget.name })
-            : ""
-        }
+        description={deleteDescription}
         onConfirm={() => confirmDelete()}
       />
     </>

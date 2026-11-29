@@ -495,11 +495,12 @@ html.light[data-theme="grupobrt-backoffice"] .auth-field-surface.input {
 }
 
 html.light[data-theme="grupobrt-backoffice"] .brt-data-table .table__header {
+  background-color: var(--ih-soft) !important;
   border-color: var(--border-subtle) !important;
 }
 
 html.light[data-theme="grupobrt-backoffice"] .brt-data-table .table__column {
-  background-color: var(--surface) !important;
+  background-color: var(--ih-soft) !important;
   color: var(--foreground) !important;
   border-color: var(--border-subtle) !important;
 }
@@ -1279,4 +1280,23 @@ html.light[data-theme="grupobrt-backoffice"] .auth-page-shell .auth-login-field.
 html.light[data-theme="grupobrt-backoffice"] .auth-page-shell .auth-login-field.input[data-focus-visible="true"] {
   border-color: var(--accent) !important;
   box-shadow: 0 0 0 2px rgb(201 164 95 / 0.22) !important;
+}
+
+/* Open Spec — textareas em cards (evita sobreposição do fundo --field-inset) */
+[data-theme="grupobrt-backoffice"] .ih-open-spec-editor .ih-field-surface.input,
+[data-theme="grupobrt-backoffice"] .ih-open-spec-editor .ih-field-surface.textarea {
+  --input-bg: #fff;
+  --textarea-bg: #fff;
+  background-color: #fff !important;
+  border-color: var(--ih-border, var(--border-subtle)) !important;
+}
+
+[data-theme="grupobrt-backoffice"] .ih-open-spec-editor .group\/text-field,
+[data-theme="grupobrt-backoffice"] .ih-open-spec-editor [class*="TextField"] {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.375rem;
 }

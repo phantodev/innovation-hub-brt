@@ -1,13 +1,18 @@
 import { Drawer } from "@heroui/react";
 import { Save } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import type { IdeaModule } from "@/features/innovation-hub/domain/types";
+import type { IdeaModule, IdeaModuleStatus } from "@/features/innovation-hub/domain/types";
+import { IDEA_MODULE_STATUS_IDS } from "@/features/innovation-hub/domain/types";
 import { runCrudMutation } from "@/lib/crud-toast";
-import { ideaModuleService } from "@/services/ideaModuleService";
+import { ideaModuleService, useInvalidateIdeaModules } from "@/services/ideaModuleService";
 
-import { IhTextAreaField } from "../shared/ih-form-fields";
+import {
+  IhSelectField,
+  IhTextAreaField,
+  IhTextField,
+} from "../shared/ih-form-fields";
 
 const DIALOG_CLASS =
   "ih-requirement-drawer flex h-full max-h-[100dvh] w-full max-w-2xl flex-col gap-0 overflow-hidden !p-0";
@@ -20,20 +25,40 @@ type Props = {
 
 export function ModuleDescriptionEditDrawer({ module, open, onOpenChange }: Props) {
   const { t } = useTranslation("innovationHub");
+  const invalidateModules = useInvalidateIdeaModules();
+  const [name, setName] = useState(module?.name ?? "");
   const [description, setDescription] = useState(module?.description ?? "");
+  const [status, setStatus] = useState<IdeaModuleStatus>(module?.status ?? "IN_DISCOVERY");
+
+  const statusOptions = useMemo(
+    () =>
+      IDEA_MODULE_STATUS_IDS.map((id) => ({
+        id,
+        label: t(`ideaModules.status.${id}`),
+      })),
+    [t],
+  );
 
   useEffect(() => {
-    if (!open) return;
-    setDescription(module?.description ?? "");
-  }, [open, module?.description]);
+    if (!open || !module) return;
+    setName(module.name);
+    setDescription(module.description);
+    setStatus(module.status);
+  }, [open, module]);
 
   async function handleSave() {
     if (!module) return;
+    if (!name.trim() || !description.trim()) return;
     const result = await runCrudMutation(t, {
       domain: "ideaModules",
       action: "updated",
       run: async () => {
-        ideaModuleService.updateDescription(module.id, description);
+        await ideaModuleService.update(module.ideaId, module.id, {
+          name: name.trim(),
+          description: description.trim(),
+          status,
+        });
+        invalidateModules(module.ideaId);
       },
       onSuccess: () => onOpenChange(false),
     });
@@ -65,13 +90,22 @@ export function ModuleDescriptionEditDrawer({ module, open, onOpenChange }: Prop
             </Drawer.Header>
 
             <Drawer.Body className="min-h-0 flex-1 overflow-y-auto bg-[var(--surface)] px-6 py-5">
-              <IhTextAreaField
-                label={t("ideaModules.columns.description")}
-                value={description}
-                onChange={setDescription}
-                rows={10}
-                className="min-h-[12rem]"
-              />
+              <div className="flex flex-col gap-5">
+                <IhTextField label={t("ideaModules.columns.name")} value={name} onChange={setName} />
+                <IhTextAreaField
+                  label={t("ideaModules.columns.description")}
+                  value={description}
+                  onChange={setDescription}
+                  rows={10}
+                  className="min-h-[12rem]"
+                />
+                <IhSelectField
+                  label={t("ideaModules.columns.status")}
+                  value={status}
+                  onChange={setStatus}
+                  options={statusOptions}
+                />
+              </div>
             </Drawer.Body>
 
             <div className="flex shrink-0 items-center justify-end gap-2 border-t border-[var(--ih-border)] bg-[var(--surface)] px-6 py-4">
@@ -85,7 +119,9 @@ export function ModuleDescriptionEditDrawer({ module, open, onOpenChange }: Prop
               <button
                 type="button"
                 className="inline-flex items-center gap-2 rounded-lg bg-[var(--ih-brand)] px-4 py-2 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50"
-                onClick={handleSave}
+                onClick={() => {
+                  void handleSave();
+                }}
                 disabled={!module}
               >
                 <Save className="size-4" aria-hidden />

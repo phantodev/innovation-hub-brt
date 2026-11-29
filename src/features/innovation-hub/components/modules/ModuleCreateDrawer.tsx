@@ -3,13 +3,10 @@ import { Save } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import type { IdeaModuleStatus, RequirementModuleId } from "@/features/innovation-hub/domain/types";
-import {
-  IDEA_MODULE_STATUS_IDS,
-  REQUIREMENT_MODULE_IDS,
-} from "@/features/innovation-hub/domain/types";
+import type { IdeaModuleStatus } from "@/features/innovation-hub/domain/types";
+import { IDEA_MODULE_STATUS_IDS } from "@/features/innovation-hub/domain/types";
 import { runCrudMutation } from "@/lib/crud-toast";
-import { ideaModuleService } from "@/services/ideaModuleService";
+import { ideaModuleService, useInvalidateIdeaModules } from "@/services/ideaModuleService";
 
 import {
   IhSelectField,
@@ -26,25 +23,14 @@ type Props = {
   onOpenChange: (open: boolean) => void;
 };
 
-function pickModuleSlug(
-  ideaId: string,
-  modules: ReturnType<typeof ideaModuleService.listByIdea>,
-): RequirementModuleId {
-  const used = new Set(modules.filter((m) => m.ideaId === ideaId).map((m) => m.moduleId));
-  const free = REQUIREMENT_MODULE_IDS.find((id) => !used.has(id));
-  return free ?? REQUIREMENT_MODULE_IDS[0];
-}
-
 export function ModuleCreateDrawer({ ideaId, open, onOpenChange }: Props) {
   const { t } = useTranslation("innovationHub");
-  const modules = ideaModuleService.useListByIdea(ideaId);
+  const invalidateModules = useInvalidateIdeaModules();
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
   const [status, setStatus] = useState<IdeaModuleStatus>("IN_DISCOVERY");
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
-
-  const moduleId = useMemo(() => pickModuleSlug(ideaId, modules), [ideaId, modules]);
 
   const statusOptions = useMemo(
     () =>
@@ -73,14 +59,15 @@ export function ModuleCreateDrawer({ ideaId, open, onOpenChange }: Props) {
     const result = await runCrudMutation(t, {
       domain: "ideaModules",
       action: "created",
-      run: async () =>
-        ideaModuleService.create({
+      run: async () => {
+        await ideaModuleService.create({
           ideaId,
-          moduleId,
           name: name.trim(),
           description: description.trim(),
           status,
-        }),
+        });
+        invalidateModules(ideaId);
+      },
       onSuccess: () => onOpenChange(false),
     });
     setSaving(false);

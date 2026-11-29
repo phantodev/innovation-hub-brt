@@ -2,6 +2,7 @@ export { IdeasListPage } from "./IdeasListPage";
 export { IdeaFormPage } from "./IdeaFormPage";
 export { IdeaDetailPage } from "./IdeaDetailPage";
 export { InterviewPage } from "./InterviewPage";
+export { ModuleOpenSpecPage } from "./ModuleOpenSpecPage";
 export { RequirementsFullPage } from "./RequirementsFullPage";
 export { PendingPage } from "./PendingPage";
 export { ProjectsListPage } from "./ProjectsListPage";

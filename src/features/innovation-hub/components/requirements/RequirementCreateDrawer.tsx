@@ -3,11 +3,13 @@ import { Save } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { env } from "@/config/env";
 import type { RequirementStatus } from "@/features/innovation-hub/domain/status";
 import type { Requirement, RequirementModuleId } from "@/features/innovation-hub/domain/types";
 import { REQUIREMENT_MODULE_IDS } from "@/features/innovation-hub/domain/types";
 import { ideaModuleService } from "@/services/ideaModuleService";
-import { requirementService } from "@/services/requirementService";
+import { runCrudMutation } from "@/lib/crud-toast";
+import { requirementService, useInvalidateRequirements } from "@/services/requirementService";
 
 import {
   IhSelectField,
@@ -42,7 +44,9 @@ type Props = {
 
 export function RequirementCreateDrawer({ ideaId, open, onOpenChange }: Props) {
   const { t } = useTranslation("innovationHub");
-  const ideaModules = ideaModuleService.useListByIdea(ideaId);
+  const invalidate = useInvalidateRequirements();
+  const { modules: ideaModules, isLoading: modulesLoading } =
+    ideaModuleService.useModulesState(ideaId);
   const [code, setCode] = useState("");
   const [title, setTitle] = useState("");
   const [summary, setSummary] = useState("");
@@ -53,7 +57,10 @@ export function RequirementCreateDrawer({ ideaId, open, onOpenChange }: Props) {
 
   const moduleOptions = useMemo(() => {
     if (ideaModules.length > 0) {
-      return ideaModules.map((mod) => ({ id: mod.moduleId, label: mod.name }));
+      return ideaModules.map((mod) => ({
+        id: env.useMockApi ? (mod.moduleId ?? mod.id) : mod.id,
+        label: mod.name,
+      }));
     }
     return REQUIREMENT_MODULE_IDS.map((id) => ({
       id,
@@ -90,25 +97,32 @@ export function RequirementCreateDrawer({ ideaId, open, onOpenChange }: Props) {
     setError(null);
   }, [open, ideaId, moduleOptions]);
 
-  function handleSave() {
+  async function handleSave() {
     if (!title.trim() || !summary.trim()) {
       setError(t("requirements.create.validation"));
       return;
     }
-    const created = requirementService.create({
-      ideaId,
-      code: code.trim() || undefined,
-      title: title.trim(),
-      summary: summary.trim(),
-      module,
-      category,
-      status,
+    const result = await runCrudMutation(t, {
+      domain: "requirements",
+      action: "created",
+      run: async () => {
+        const created = await requirementService.create({
+          ideaId,
+          code: code.trim() || undefined,
+          title: title.trim(),
+          summary: summary.trim(),
+          module,
+          category,
+          status,
+        });
+        if (!created) throw new Error("create_failed");
+        invalidate(ideaId);
+      },
+      onSuccess: () => onOpenChange(false),
     });
-    if (!created) {
+    if (!result.ok) {
       setError(t("requirements.create.failed"));
-      return;
     }
-    onOpenChange(false);
   }
 
   return (
@@ -159,6 +173,7 @@ export function RequirementCreateDrawer({ ideaId, open, onOpenChange }: Props) {
                   value={module}
                   onChange={setModule}
                   options={moduleOptions}
+                  isDisabled={modulesLoading || moduleOptions.length === 0}
                 />
                 <IhSelectField
                   label={t("requirements.create.categoryLabel")}

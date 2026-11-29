@@ -6,6 +6,11 @@ import { useTranslation } from "react-i18next";
 import type { BusinessRule, Requirement, RequirementVersion } from "@/features/innovation-hub/domain/types";
 import { requirementService } from "@/services/requirementService";
 
+import {
+  RequirementArchitectObservationsSection,
+  RequirementBusinessRulesSection,
+  RequirementContentSection,
+} from "./RequirementDetailSections";
 import { RequirementStatusBadge } from "./RequirementStatusBadge";
 import { formatIdeaDate } from "../../utils/format-date";
 import {
@@ -21,8 +26,12 @@ type Props = {
   detail: Requirement | undefined;
   version: RequirementVersion | undefined;
   rules: BusinessRule[];
+  moduleLabel: string;
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  canMutateContent: boolean;
+  canEditObservations: boolean;
+  canMutateRules: boolean;
 };
 
 const ACCEPTANCE_OWNER_CLASS: Record<AcceptanceOwner, string> = {
@@ -41,7 +50,17 @@ const PRIORITY_CLASS: Record<ReturnType<typeof deriveRequirementPriority>, strin
 const DIALOG_CLASS =
   "ih-requirement-drawer flex h-full max-h-[100dvh] w-full max-w-3xl flex-col gap-0 overflow-hidden !p-0";
 
-export function RequirementDetailDrawer({ detail, version, rules, open, onOpenChange }: Props) {
+export function RequirementDetailDrawer({
+  detail,
+  version,
+  rules,
+  moduleLabel,
+  open,
+  onOpenChange,
+  canMutateContent,
+  canEditObservations,
+  canMutateRules,
+}: Props) {
   const { t } = useTranslation("innovationHub");
   const [sectionTab, setSectionTab] = useState<Key | null>(null);
 
@@ -261,7 +280,7 @@ export function RequirementDetailDrawer({ detail, version, rules, open, onOpenCh
 
             <Drawer.Body className="bg-[var(--surface)] px-6 py-5 text-sm text-[var(--ih-muted)]">
               <dl className="grid grid-cols-2 gap-x-6 gap-y-4 rounded-lg bg-[var(--field-inset)] px-4 py-3.5">
-                <MetaItem icon={Tag} label={t("requirements.drawer.module")} value={t(`requirements.modules.${detail.module}`)} />
+                <MetaItem icon={Tag} label={t("requirements.drawer.module")} value={moduleLabel} />
                 <MetaItem
                   icon={FileStack}
                   label={t("requirements.drawer.version")}
@@ -307,6 +326,22 @@ export function RequirementDetailDrawer({ detail, version, rules, open, onOpenCh
               ) : null}
 
               {activeBlock ? <div className="mt-5">{activeBlock.body}</div> : null}
+
+              <RequirementContentSection
+                detail={detail}
+                version={version}
+                canEdit={canMutateContent}
+              />
+              <RequirementArchitectObservationsSection
+                detail={detail}
+                canEdit={canEditObservations}
+                readOnly={!canEditObservations}
+              />
+              <RequirementBusinessRulesSection
+                detail={detail}
+                rules={rules}
+                canMutate={canMutateRules}
+              />
             </Drawer.Body>
           </Drawer.Dialog>
         </Drawer.Content>

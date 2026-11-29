@@ -1,3 +1,4 @@
+import type { UserProfile } from "@/features/innovation-hub/domain/types";
 import type { LoginInput, LoginResult } from "@/features/auth/types";
 import type { AuthSession } from "@/types/auth";
 
@@ -9,12 +10,18 @@ export const MOCK_AGENCY_USER_PASSWORD = "Backoffice123!";
 
 const MOCK_SESSION_STORAGE_KEY = "brt-backoffice-mock-session";
 
-export function buildMockSession(email: string, name: string, id: string): AuthSession {
+export function buildMockSession(
+  email: string,
+  name: string,
+  id: string,
+  profile: UserProfile = "COLLABORATOR",
+): AuthSession {
   return {
     user: {
       id,
       email,
       name,
+      profile,
     },
   };
 }
@@ -24,11 +31,11 @@ export function resolveMockLogin(input: LoginInput): LoginResult | null {
   const password = input.password;
 
   if (email === MOCK_PLATFORM_OPERATOR_EMAIL && password === MOCK_PLATFORM_OPERATOR_PASSWORD) {
-    return buildMockSession(email, "Administrador BRT", "po-mock-brt-1");
+    return buildMockSession(email, "Administrador BRT", "po-mock-brt-1", "ADMIN");
   }
 
   if (email === MOCK_AGENCY_USER_EMAIL && password === MOCK_AGENCY_USER_PASSWORD) {
-    return buildMockSession(email, "Equipe Conteúdo", "au-mock-brt-1");
+    return buildMockSession(email, "Equipe Conteúdo", "au-mock-brt-1", "COLLABORATOR");
   }
 
   return null;

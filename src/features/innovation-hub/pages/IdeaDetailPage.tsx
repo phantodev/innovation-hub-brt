@@ -1,21 +1,22 @@
 import { Tabs } from "@heroui/react";
 import { FileText, MessageSquare } from "lucide-react";
-import { useMemo, useState, type Key, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type Key, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useParams } from "react-router";
+import { Link, useParams, useSearchParams } from "react-router";
 
 import { innovationPaths } from "@/config/innovation-paths";
 import { ideaService } from "@/services/ideaService";
 import { IdeaStatusBadge } from "../components/IdeaStatusBadge";
 import { IdeaChangeHistoryTab } from "../components/history/IdeaChangeHistoryTab";
 import { IdeaModulesTab } from "../components/modules/IdeaModulesTab";
+import { IdeaObservationsTab } from "../components/observations/IdeaObservationsTab";
 import { IdeaRequirementsTab } from "../components/requirements/IdeaRequirementsTab";
 import { InnovationHubLayout } from "../components/InnovationHubLayout";
 import { EmptyState } from "../components/shared/EmptyState";
 import { PageHeader } from "../components/shared/PageHeader";
 import { formatIdeaDate } from "../utils/format-date";
 
-type Tab = "overview" | "requirements" | "modules" | "files" | "history";
+type Tab = "overview" | "requirements" | "modules" | "observations" | "files" | "history";
 
 export function IdeaDetailPage() {
   const { t } = useTranslation("innovationHub");
@@ -25,7 +26,22 @@ export function IdeaDetailPage() {
     () => (ideaId ? ideas.find((i) => i.id === ideaId) : undefined),
     [ideas, ideaId],
   );
+  const [searchParams] = useSearchParams();
   const [tab, setTab] = useState<Tab>("overview");
+
+  useEffect(() => {
+    const requested = searchParams.get("tab");
+    if (
+      requested === "overview" ||
+      requested === "requirements" ||
+      requested === "modules" ||
+      requested === "observations" ||
+      requested === "files" ||
+      requested === "history"
+    ) {
+      setTab(requested);
+    }
+  }, [searchParams]);
   const showInterviewCta = useMemo(() => {
     if (!idea) return false;
     return ["SUBMITTED", "IN_DISCOVERY", "WAITING_INFORMATION", "CHANGES_REQUESTED"].includes(
@@ -45,6 +61,7 @@ export function IdeaDetailPage() {
     { id: "overview", label: t("ideaDetail.tabs.overview") },
     { id: "modules", label: t("ideaDetail.tabs.modules") },
     { id: "requirements", label: t("ideaDetail.tabs.requirements") },
+    { id: "observations", label: t("ideaDetail.tabs.observations") },
     { id: "files", label: t("ideaDetail.tabs.files") },
     { id: "history", label: t("ideaDetail.tabs.history") },
   ];
@@ -104,9 +121,15 @@ export function IdeaDetailPage() {
       </Tabs>
 
       {tab === "modules" ? (
-        <IdeaModulesTab ideaId={ideaId} />
+        <IdeaModulesTab ideaId={ideaId} ideaStatus={idea.status} />
       ) : tab === "requirements" ? (
-        <IdeaRequirementsTab ideaId={ideaId} />
+        <IdeaRequirementsTab ideaId={ideaId} idea={idea} />
+      ) : tab === "observations" ? (
+        <IdeaObservationsTab
+          ideaId={ideaId}
+          submitterUserId={idea.submitterUserId}
+          ideaStatus={idea.status}
+        />
       ) : tab === "history" ? (
         <IdeaChangeHistoryTab ideaId={ideaId} />
       ) : tab === "overview" ? (
