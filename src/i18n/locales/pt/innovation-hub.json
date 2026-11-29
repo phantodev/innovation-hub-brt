@@ -103,6 +103,24 @@
       "saving": "Salvando…",
       "validation": "Informe um título com pelo menos 3 caracteres.",
       "failed": "Não foi possível salvar a ideia."
+    },
+    "toast": {
+      "created": "Ideia cadastrada com sucesso.",
+      "updated": "Alterações salvas com sucesso.",
+      "deleted": "Ideia excluída com sucesso."
+    }
+  },
+  "crudToast": {
+    "errors": {
+      "generic": "Não foi possível concluir a ação. Tente novamente.",
+      "IDEA_NOT_EDITABLE": "Esta ideia não pode ser alterada no status atual.",
+      "IDEA_NOT_DELETABLE": "Ideias publicadas ou entregues não podem ser excluídas.",
+      "IDEA_ALREADY_DELETED": "Esta ideia já foi excluída.",
+      "IDEA_NOT_FOUND": "Ideia não encontrada.",
+      "IDEA_MODULE_NOT_FOUND": "Módulo não encontrado.",
+      "IDEA_MODULE_ALREADY_DELETED": "Este módulo já foi excluído.",
+      "FORBIDDEN": "Você não tem permissão para esta ação.",
+      "VALIDATION_FAILED": "Revise os campos e tente novamente."
     }
   },
   "newIdea": {
@@ -243,6 +261,12 @@
       "IN_SCOPE": "No escopo",
       "VALIDATED": "Validado",
       "ON_HOLD": "Em pausa"
+    },
+    "toast": {
+      "created": "Módulo criado com sucesso.",
+      "updated": "Módulo atualizado com sucesso.",
+      "deleted": "Módulo excluído com sucesso.",
+      "deletedWithRequirements": "Módulo excluído. {{count}} requisito(s) vinculado(s) também foram removidos."
     }
   },
   "requirements": {

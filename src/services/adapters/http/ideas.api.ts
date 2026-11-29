@@ -52,6 +52,7 @@ export const ideasHttpApi = {
     const { csrfToken } = await authApi.csrf();
     return apiClient.post<ApiIdeaResponse>("/ideas", body, {
       headers: { [CSRF_HEADER_NAME]: csrfToken },
+      silent: true,
     });
   },
 
@@ -59,6 +60,7 @@ export const ideasHttpApi = {
     const { csrfToken } = await authApi.csrf();
     return apiClient.patch<ApiIdeaResponse>(`/ideas/${id}`, body, {
       headers: { [CSRF_HEADER_NAME]: csrfToken },
+      silent: true,
     });
   },
 
@@ -66,6 +68,7 @@ export const ideasHttpApi = {
     const { csrfToken } = await authApi.csrf();
     await apiClient.delete<void>(`/ideas/${id}`, {
       headers: { [CSRF_HEADER_NAME]: csrfToken },
+      silent: true,
     });
   },
 };

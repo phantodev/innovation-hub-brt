@@ -7,7 +7,8 @@ type Props = {
   title: string;
   description: string;
   confirmLabel?: string;
-  onConfirm: () => void;
+  /** Retorne `false` para manter o diálogo aberto (ex.: falha na exclusão). */
+  onConfirm: () => void | boolean | Promise<void | boolean>;
 };
 
 export function DeleteConfirmAlertDialog({
@@ -20,9 +21,11 @@ export function DeleteConfirmAlertDialog({
 }: Props) {
   const { t } = useTranslation("innovationHub");
 
-  function handleConfirm() {
-    onConfirm();
-    onOpenChange(false);
+  async function handleConfirm() {
+    const result = await Promise.resolve(onConfirm());
+    if (result !== false) {
+      onOpenChange(false);
+    }
   }
 
   return (

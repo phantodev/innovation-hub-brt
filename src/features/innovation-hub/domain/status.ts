@@ -67,7 +67,7 @@ export const IDEA_STATUS_META: Record<
   IdeaStatus,
   { labelKey: string; tone: IdeaStatusTone }
 > = {
-  DRAFT: { labelKey: "status.draft", tone: "" },
+  DRAFT: { labelKey: "status.draft", tone: "amber" },
   PROTOTYPED: { labelKey: "status.prototyped", tone: "purple" },
   IN_DEVELOPMENT: { labelKey: "status.inDevelopmentLifecycle", tone: "blue" },
   WAITING_ADJUSTMENTS: { labelKey: "status.waitingAdjustments", tone: "amber" },

@@ -7,6 +7,7 @@ import { IconActionButton } from "@/components/ui/IconActionButton";
 import { env } from "@/config/env";
 import { isIdeaDeletable } from "@/features/innovation-hub/domain/status";
 import type { IdeaListItem } from "@/services/ideaService";
+import { runCrudMutation } from "@/lib/crud-toast";
 import { ideaService, useInvalidateIdeas } from "@/services/ideaService";
 
 type Props = {
@@ -23,10 +24,18 @@ export function IdeaDeleteAction({ idea }: Props) {
   }
 
   async function handleConfirmDelete() {
-    await ideaService.remove(idea.id);
-    if (!env.useMockApi) {
-      invalidate();
-    }
+    const result = await runCrudMutation(t, {
+      domain: "ideas",
+      action: "deleted",
+      run: () => ideaService.remove(idea.id),
+      onSuccess: async () => {
+        if (!env.useMockApi) {
+          invalidate();
+        }
+        setConfirmOpen(false);
+      },
+    });
+    if (!result.ok) return;
   }
 
   return (

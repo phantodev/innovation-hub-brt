@@ -6,6 +6,8 @@ import { useTranslation } from "react-i18next";
 import { DeleteConfirmAlertDialog } from "@/components/ui/DeleteConfirmAlertDialog";
 import { IconActionButton } from "@/components/ui/IconActionButton";
 import type { IdeaModule } from "@/features/innovation-hub/domain/types";
+import { runCrudMutation } from "@/lib/crud-toast";
+import { useDemoStore } from "@/services/adapters/demo/demo-store";
 import { ideaModuleService } from "@/services/ideaModuleService";
 
 import { EmptyState } from "../shared/EmptyState";
@@ -42,19 +44,42 @@ export function IdeaModulesTab({ ideaId }: { ideaId: string }) {
     setDeleteTarget(mod);
   }
 
-  function confirmDelete() {
-    if (!deleteTarget) return;
+  async function confirmDelete(): Promise<boolean> {
+    if (!deleteTarget) return false;
     const mod = deleteTarget;
-    ideaModuleService.remove(mod.id);
-    if (viewModuleId === mod.id) {
-      setViewOpen(false);
-      setViewModuleId(null);
-    }
-    if (editModuleId === mod.id) {
-      setEditOpen(false);
-      setEditModuleId(null);
-    }
-    setDeleteTarget(null);
+    const cascadedRequirements = useDemoStore
+      .getState()
+      .requirements.filter((r) => r.ideaId === mod.ideaId && r.module === mod.moduleId).length;
+
+    const result = await runCrudMutation(t, {
+      domain: "ideaModules",
+      action: "deleted",
+      cascadedRequirements,
+      run: async () => {
+        ideaModuleService.remove(mod.id);
+        if (cascadedRequirements > 0) {
+          const { requirements, deleteRequirement } = useDemoStore.getState();
+          const ids = requirements
+            .filter((r) => r.ideaId === mod.ideaId && r.module === mod.moduleId)
+            .map((r) => r.id);
+          for (const id of ids) {
+            deleteRequirement(id);
+          }
+        }
+      },
+      onSuccess: () => {
+        if (viewModuleId === mod.id) {
+          setViewOpen(false);
+          setViewModuleId(null);
+        }
+        if (editModuleId === mod.id) {
+          setEditOpen(false);
+          setEditModuleId(null);
+        }
+        setDeleteTarget(null);
+      },
+    });
+    return result.ok;
   }
 
   return (
@@ -144,7 +169,7 @@ export function IdeaModulesTab({ ideaId }: { ideaId: string }) {
             ? t("ideaModules.deleteConfirm", { name: deleteTarget.name })
             : ""
         }
-        onConfirm={confirmDelete}
+        onConfirm={() => confirmDelete()}
       />
     </>
   );

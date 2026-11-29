@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { env } from "@/config/env";
+import { runCrudMutation } from "@/lib/crud-toast";
 import { ideaService, useInvalidateIdeas } from "@/services/ideaService";
 
 import { IhTextAreaField, IhTextField } from "../shared/ih-form-fields";
@@ -55,23 +56,26 @@ export function IdeaOverviewEditDrawer({ ideaId, values, open, onOpenChange }: P
     }
     setSaving(true);
     setError(null);
-    try {
-      await ideaService.update(ideaId, {
-        title: titleTrimmed,
-        problem: problem.trim(),
-        impact: impact.trim(),
-        solution: solution.trim() || undefined,
-        beneficiaries: beneficiaries.trim() || undefined,
-      });
-      if (!env.useMockApi) {
-        invalidateIdeas();
-      }
-      onOpenChange(false);
-    } catch {
-      setError(t("ideas.editDrawer.failed"));
-    } finally {
-      setSaving(false);
-    }
+    const result = await runCrudMutation(t, {
+      domain: "ideas",
+      action: "updated",
+      run: () =>
+        ideaService.update(ideaId, {
+          title: titleTrimmed,
+          problem: problem.trim(),
+          impact: impact.trim(),
+          solution: solution.trim() || undefined,
+          beneficiaries: beneficiaries.trim() || undefined,
+        }),
+      onSuccess: async () => {
+        if (!env.useMockApi) {
+          invalidateIdeas();
+        }
+        onOpenChange(false);
+      },
+    });
+    setSaving(false);
+    if (!result.ok) return;
   }
 
   return (

@@ -323,27 +323,53 @@
 }
 
 /*
- * Toast de sucesso — fundo verde e texto branco.
- * Fora de @layer para vencer o bg-surface e o text-success do HeroUI.
+ * Toasts CRUD — pastel (verde / rosa), texto na mesma família.
+ * z-index acima de drawer/modal (HeroUI usa z-50 nos dois).
  */
+.toast-region {
+  z-index: 200;
+}
+
 .toast.toast--success {
-  background-color: #15803d;
-  color: #ffffff;
+  background-color: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #047857;
+  box-shadow: 0 10px 24px rgb(4 120 87 / 0.12);
 }
 
 .toast.toast--success .toast__title,
 .toast.toast--success .toast__description,
-.toast.toast--success .toast__indicator,
-.toast.toast--success .toast__close-button {
-  color: #ffffff;
+.toast.toast--success .toast__indicator {
+  color: #047857;
 }
 
 .toast.toast--success .toast__close-button,
 .toast.toast--success .toast__close-button:hover,
 .toast.toast--success .toast__close-button[data-hovered="true"] {
-  background-color: rgb(255 255 255 / 0.16);
-  border-color: transparent;
-  color: #ffffff;
+  background-color: rgb(4 120 87 / 0.08);
+  border-color: #a7f3d0;
+  color: #047857;
+}
+
+.toast.toast--danger {
+  background-color: #fff1f2;
+  border: 1px solid #fecdd3;
+  color: #be123c;
+  box-shadow: 0 10px 24px rgb(190 18 60 / 0.1);
+}
+
+.toast.toast--danger .toast__title,
+.toast.toast--danger .toast__description,
+.toast.toast--danger .toast__indicator {
+  color: #be123c;
+}
+
+.toast.toast--danger .toast__close-button,
+.toast.toast--danger .toast__close-button:hover,
+.toast.toast--danger .toast__close-button[data-hovered="true"] {
+  background-color: rgb(190 18 60 / 0.08);
+  border-color: #fecdd3;
+  color: #be123c;
 }
 
 /* Overlay menus — HeroUI default is radius-3xl (~32px). Unlayered so it wins. */

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import type { IdeaModule } from "@/features/innovation-hub/domain/types";
+import { runCrudMutation } from "@/lib/crud-toast";
 import { ideaModuleService } from "@/services/ideaModuleService";
 
 import { IhTextAreaField } from "../shared/ih-form-fields";
@@ -26,10 +27,17 @@ export function ModuleDescriptionEditDrawer({ module, open, onOpenChange }: Prop
     setDescription(module?.description ?? "");
   }, [open, module?.description]);
 
-  function handleSave() {
+  async function handleSave() {
     if (!module) return;
-    ideaModuleService.updateDescription(module.id, description);
-    onOpenChange(false);
+    const result = await runCrudMutation(t, {
+      domain: "ideaModules",
+      action: "updated",
+      run: async () => {
+        ideaModuleService.updateDescription(module.id, description);
+      },
+      onSuccess: () => onOpenChange(false),
+    });
+    if (!result.ok) return;
   }
 
   return (

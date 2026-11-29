@@ -94,6 +94,24 @@
       "subtitle": "Actualiza el título, el problema, el impacto, la solución propuesta y quién se beneficia.",
       "save": "Guardar cambios",
       "validation": "Indica un título con al menos 3 caracteres."
+    },
+    "toast": {
+      "created": "Idea registrada correctamente.",
+      "updated": "Cambios guardados correctamente.",
+      "deleted": "Idea eliminada correctamente."
+    }
+  },
+  "crudToast": {
+    "errors": {
+      "generic": "No se pudo completar la acción. Inténtalo de nuevo.",
+      "IDEA_NOT_EDITABLE": "Esta idea no puede modificarse en el estado actual.",
+      "IDEA_NOT_DELETABLE": "Las ideas publicadas o entregadas no pueden eliminarse.",
+      "IDEA_ALREADY_DELETED": "Esta idea ya fue eliminada.",
+      "IDEA_NOT_FOUND": "Idea no encontrada.",
+      "IDEA_MODULE_NOT_FOUND": "Módulo no encontrado.",
+      "IDEA_MODULE_ALREADY_DELETED": "Este módulo ya fue eliminado.",
+      "FORBIDDEN": "No tienes permiso para esta acción.",
+      "VALIDATION_FAILED": "Revisa los campos e inténtalo de nuevo."
     }
   },
   "newIdea": {
@@ -234,6 +252,12 @@
       "IN_SCOPE": "En alcance",
       "VALIDATED": "Validado",
       "ON_HOLD": "En pausa"
+    },
+    "toast": {
+      "created": "Módulo creado correctamente.",
+      "updated": "Módulo actualizado correctamente.",
+      "deleted": "Módulo eliminado correctamente.",
+      "deletedWithRequirements": "Módulo eliminado. También se eliminaron {{count}} requisito(s) vinculado(s)."
     }
   },
   "requirements": {

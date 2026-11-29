@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 
 import { env } from "@/config/env";
 import { useDemoStore } from "@/services/adapters/demo/demo-store";
+import { runCrudMutation } from "@/lib/crud-toast";
 import { ideaService, useInvalidateIdeas } from "@/services/ideaService";
 
 import { useCollaboratorId } from "../../hooks/use-collaborator-id";
@@ -66,27 +67,30 @@ export function IdeaCreateDrawer({ open, onOpenChange, onCreated }: Props) {
 
     setSaving(true);
     setError(null);
-    try {
-      const created = await ideaService.create({
-        title: titleTrimmed,
-        departmentId: departmentId || "session",
-        submitterUserId: collaboratorId,
-        problem: problemTrimmed,
-        impact: impactTrimmed,
-        solution: solution.trim() || undefined,
-        beneficiaries: beneficiaries.trim() || undefined,
-        status: "DRAFT",
-      });
-      if (!env.useMockApi) {
-        invalidateIdeas();
-      }
-      onOpenChange(false);
-      onCreated?.(created.id);
-    } catch {
-      setError(t("ideas.createDrawer.failed"));
-    } finally {
-      setSaving(false);
-    }
+    const result = await runCrudMutation(t, {
+      domain: "ideas",
+      action: "created",
+      run: () =>
+        ideaService.create({
+          title: titleTrimmed,
+          departmentId: departmentId || "session",
+          submitterUserId: collaboratorId,
+          problem: problemTrimmed,
+          impact: impactTrimmed,
+          solution: solution.trim() || undefined,
+          beneficiaries: beneficiaries.trim() || undefined,
+          status: "DRAFT",
+        }),
+      onSuccess: async (created) => {
+        if (!env.useMockApi) {
+          invalidateIdeas();
+        }
+        onOpenChange(false);
+        onCreated?.(created.id);
+      },
+    });
+    setSaving(false);
+    if (!result.ok) return;
   }
 
   return (

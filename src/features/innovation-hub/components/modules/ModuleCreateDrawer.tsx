@@ -8,6 +8,7 @@ import {
   IDEA_MODULE_STATUS_IDS,
   REQUIREMENT_MODULE_IDS,
 } from "@/features/innovation-hub/domain/types";
+import { runCrudMutation } from "@/lib/crud-toast";
 import { ideaModuleService } from "@/services/ideaModuleService";
 
 import {
@@ -41,6 +42,7 @@ export function ModuleCreateDrawer({ ideaId, open, onOpenChange }: Props) {
   const [description, setDescription] = useState("");
   const [status, setStatus] = useState<IdeaModuleStatus>("IN_DISCOVERY");
   const [error, setError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
 
   const moduleId = useMemo(() => pickModuleSlug(ideaId, modules), [ideaId, modules]);
 
@@ -61,19 +63,28 @@ export function ModuleCreateDrawer({ ideaId, open, onOpenChange }: Props) {
     setError(null);
   }, [open]);
 
-  function handleSave() {
+  async function handleSave() {
     if (!name.trim() || !description.trim()) {
       setError(t("ideaModules.create.validation"));
       return;
     }
-    ideaModuleService.create({
-      ideaId,
-      moduleId,
-      name: name.trim(),
-      description: description.trim(),
-      status,
+    setSaving(true);
+    setError(null);
+    const result = await runCrudMutation(t, {
+      domain: "ideaModules",
+      action: "created",
+      run: async () =>
+        ideaModuleService.create({
+          ideaId,
+          moduleId,
+          name: name.trim(),
+          description: description.trim(),
+          status,
+        }),
+      onSuccess: () => onOpenChange(false),
     });
-    onOpenChange(false);
+    setSaving(false);
+    if (!result.ok) return;
   }
 
   return (
@@ -98,7 +109,7 @@ export function ModuleCreateDrawer({ ideaId, open, onOpenChange }: Props) {
                 className="flex flex-col gap-5"
                 onSubmit={(e) => {
                   e.preventDefault();
-                  handleSave();
+                  void handleSave();
                 }}
               >
                 <IhTextField
@@ -135,10 +146,13 @@ export function ModuleCreateDrawer({ ideaId, open, onOpenChange }: Props) {
               <button
                 type="button"
                 className="inline-flex items-center gap-2 rounded-lg bg-[var(--ih-brand)] px-4 py-2 text-sm font-semibold text-white hover:opacity-90"
-                onClick={handleSave}
+                onClick={() => {
+                  void handleSave();
+                }}
+                disabled={saving}
               >
                 <Save className="size-4" aria-hidden />
-                {t("ideaModules.create.save")}
+                {saving ? t("ideas.createDrawer.saving") : t("ideaModules.create.save")}
               </button>
             </div>
           </Drawer.Dialog>
