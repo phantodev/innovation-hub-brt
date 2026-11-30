@@ -1,5 +1,5 @@
-import { Table } from "@heroui/react";
-import { Bot, Boxes, Eye, Pencil, Trash2 } from "lucide-react";
+import { Table, toast } from "@heroui/react";
+import { Bot, Boxes, Eye, Loader2, Pencil, Sparkles, Trash2 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -7,7 +7,7 @@ import { DeleteConfirmAlertDialog } from "@/components/ui/DeleteConfirmAlertDial
 import { IconActionButton } from "@/components/ui/IconActionButton";
 import { env } from "@/config/env";
 import type { IdeaModule } from "@/features/innovation-hub/domain/types";
-import { runCrudMutation } from "@/lib/crud-toast";
+import { runCrudMutation, showCrudError } from "@/lib/crud-toast";
 import { useDemoStore } from "@/services/adapters/demo/demo-store";
 import {
   ideaModuleService,
@@ -57,6 +57,7 @@ export function IdeaModulesTab({
   const [editOpen, setEditOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<IdeaModule | null>(null);
   const [createOpen, setCreateOpen] = useState(false);
+  const [eraldinhoDiscovering, setEraldinhoDiscovering] = useState(false);
 
   const viewModule = useMemo(
     () => (viewModuleId ? modules.find((m) => m.id === viewModuleId) : undefined),
@@ -124,6 +125,31 @@ export function IdeaModulesTab({
     return result.ok;
   }
 
+  async function runEraldinhoDiscover() {
+    if (eraldinhoDiscovering || moduleMutationLocked) return;
+    setEraldinhoDiscovering(true);
+    try {
+      const result = await ideaModuleService.discoverWithEraldinho(ideaId);
+      invalidateModules(ideaId);
+      queueMicrotask(() => {
+        const key =
+          result.skippedDuplicates > 0
+            ? "ideaModules.toast.eraldinhoDiscoveredWithSkipped"
+            : "ideaModules.toast.eraldinhoDiscovered";
+        toast.success(
+          t(key, {
+            count: result.created.length,
+            skipped: result.skippedDuplicates,
+          }),
+        );
+      });
+    } catch (error) {
+      showCrudError(t, error);
+    } finally {
+      setEraldinhoDiscovering(false);
+    }
+  }
+
   const deleteDescription = useMemo(() => {
     if (!deleteTarget) return "";
     const n = countLinkedRequirements(ideaId, deleteTarget);
@@ -168,7 +194,26 @@ export function IdeaModulesTab({
               <h2 className="text-sm font-semibold text-[var(--ih-text)]">{t("ideaModules.title")}</h2>
               <p className="mt-1 text-xs text-[var(--ih-muted)]">{t("ideaModules.subtitle")}</p>
             </div>
-            <PanelNewButton label={t("ideaModules.newButton")} onClick={() => setCreateOpen(true)} />
+            {!moduleMutationLocked ? (
+              <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
+                <button
+                  type="button"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--ih-brand)]/35 bg-[var(--ih-brand)]/8 px-3 py-1.5 text-sm font-semibold text-[var(--ih-brand)] hover:bg-[var(--ih-brand)]/12 disabled:cursor-not-allowed disabled:opacity-50"
+                  disabled={eraldinhoDiscovering}
+                  onClick={() => void runEraldinhoDiscover()}
+                >
+                  {eraldinhoDiscovering ? (
+                    <Loader2 className="size-4 animate-spin" aria-hidden />
+                  ) : (
+                    <Sparkles className="size-4" aria-hidden />
+                  )}
+                  {eraldinhoDiscovering
+                    ? t("ideaModules.eraldinhoDiscovering")
+                    : t("ideaModules.eraldinhoDiscoverButton")}
+                </button>
+                <PanelNewButton label={t("ideaModules.newButton")} onClick={() => setCreateOpen(true)} />
+              </div>
+            ) : null}
           </div>
         </div>
 
@@ -181,23 +226,27 @@ export function IdeaModulesTab({
         ) : (
         <Table className="brt-data-table table-root table-root--primary w-full">
           <Table.ScrollContainer>
-            <Table.Content aria-label={t("ideaModules.tableAriaLabel")} className="min-w-[640px]">
+            <Table.Content aria-label={t("ideaModules.tableAriaLabel")} className="min-w-[720px]">
               <Table.Header>
-                <Table.Column isRowHeader>{t("ideaModules.columns.name")}</Table.Column>
+                <Table.Column isRowHeader className="w-[14rem] min-w-[14rem]">
+                  {t("ideaModules.columns.name")}
+                </Table.Column>
                 <Table.Column>{t("ideaModules.columns.description")}</Table.Column>
-                <Table.Column>{t("ideaModules.columns.status")}</Table.Column>
+                <Table.Column className="w-[7.5rem] min-w-[7.5rem]">{t("ideaModules.columns.status")}</Table.Column>
                 <Table.Column className="text-right">{t("table.actions")}</Table.Column>
               </Table.Header>
               <Table.Body>
                 {modules.map((mod) => (
                   <Table.Row key={mod.id}>
-                    <Table.Cell className="text-sm font-medium text-[var(--ih-text)]">{mod.name}</Table.Cell>
+                    <Table.Cell className="w-[14rem] min-w-[14rem] whitespace-nowrap text-sm font-medium text-[var(--ih-text)]">
+                      {mod.name}
+                    </Table.Cell>
                     <Table.Cell>
                       <span className="block line-clamp-2 text-sm leading-relaxed text-[var(--ih-muted)]">
                         {mod.description}
                       </span>
                     </Table.Cell>
-                    <Table.Cell>
+                    <Table.Cell className="w-[7.5rem] min-w-[7.5rem]">
                       <IdeaModuleStatusBadge status={mod.status} />
                     </Table.Cell>
                     <Table.Cell>

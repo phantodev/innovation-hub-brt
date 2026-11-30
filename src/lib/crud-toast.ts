@@ -28,6 +28,9 @@ const API_ERROR_CODES = [
   "OPEN_SPEC_INCOMPLETE",
   "IDEA_OBSERVATION_NOT_FOUND",
   "IDEA_OBSERVATION_NOT_PENDING",
+  "OVERVIEW_NOT_APPROVED",
+  "ERALDINHO_UNAVAILABLE",
+  "ERALDINHO_MODULES_NOTHING_CREATED",
 ] as const;
 
 type ApiErrorCode = (typeof API_ERROR_CODES)[number];
@@ -37,6 +40,10 @@ function isApiErrorCode(value: string): value is ApiErrorCode {
 }
 
 export function extractApiErrorCode(error: unknown): string | undefined {
+  if (error instanceof Error && !(error instanceof ApiError)) {
+    const plain = error.message.trim();
+    if (isApiErrorCode(plain)) return plain;
+  }
   if (!(error instanceof ApiError)) return undefined;
   const fromMessage = error.message.trim();
   if (isApiErrorCode(fromMessage)) return fromMessage;

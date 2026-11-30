@@ -66,4 +66,22 @@ describe("ideaModulesHttpApi", () => {
       silent: true,
     });
   });
+
+  it("eraldinho_discovery_posts_csrf", async () => {
+    postMock.mockResolvedValueOnce({
+      created: [{ id: "mod-a" }],
+      skippedDuplicates: 0,
+      modelLabel: "mock",
+    });
+    const res = await ideaModulesHttpApi.discoverWithEraldinho("idea-1");
+    expect(res.created).toHaveLength(1);
+    expect(postMock).toHaveBeenCalledWith(
+      "/ideas/idea-1/modules/eraldinho-discovery",
+      {},
+      {
+        headers: { [CSRF_HEADER_NAME]: "csrf-modules" },
+        silent: true,
+      },
+    );
+  });
 });

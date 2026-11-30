@@ -12,7 +12,9 @@ import type {
 import {
   ideaModulesHttpApi,
   type ApiIdeaModuleResponse,
+  type EraldinhoModuleDiscoveryResponse,
 } from "@/services/adapters/http/idea-modules.api";
+import { ERALDINHO_MODULE_DISCOVERY_MOCK } from "@/features/innovation-hub/mocks/eraldinho-module-discovery-mock";
 import { useDemoStore } from "@/services/adapters/demo/demo-store";
 
 export const ideaModuleQueryKeys = {
@@ -69,6 +71,49 @@ const demoIdeaModuleService = {
   async remove(_ideaId: string, id: string) {
     useDemoStore.getState().deleteIdeaModule(id);
     return { cascadedRequirementsCount: 0 };
+  },
+
+  async discoverWithEraldinho(ideaId: string): Promise<EraldinhoModuleDiscoveryResponse> {
+    const existing = useDemoStore
+      .getState()
+      .ideaModules.filter((m) => m.ideaId === ideaId)
+      .map((m) => m.name.trim().toLowerCase());
+    const seen = new Set(existing);
+    let skippedDuplicates = 0;
+    const created: IdeaModule[] = [];
+
+    for (const draft of ERALDINHO_MODULE_DISCOVERY_MOCK) {
+      const key = draft.name.trim().toLowerCase();
+      if (seen.has(key)) {
+        skippedDuplicates += 1;
+        continue;
+      }
+      seen.add(key);
+      const mod = useDemoStore.getState().createIdeaModule({
+        ideaId,
+        name: draft.name,
+        description: draft.description,
+        status: draft.status ?? "IN_DISCOVERY",
+      });
+      if (mod) created.push(mod);
+    }
+
+    if (created.length === 0) {
+      throw new Error("ERALDINHO_MODULES_NOTHING_CREATED");
+    }
+
+    return {
+      created: created.map((m) => ({
+        id: m.id,
+        ideaId: m.ideaId,
+        name: m.name,
+        description: m.description,
+        status: m.status,
+        updatedAt: m.updatedAt,
+      })),
+      skippedDuplicates,
+      modelLabel: "mock-module-discovery-v1",
+    };
   },
 
   useListByIdea(ideaId: string): IdeaModule[] {
@@ -140,6 +185,15 @@ const httpIdeaModuleService = {
     const result = await ideaModulesHttpApi.delete(ideaId, id);
     moduleByIdCache.delete(id);
     httpListCache.delete(ideaId);
+    return result;
+  },
+
+  async discoverWithEraldinho(ideaId: string): Promise<EraldinhoModuleDiscoveryResponse> {
+    const result = await ideaModulesHttpApi.discoverWithEraldinho(ideaId);
+    httpListCache.delete(ideaId);
+    for (const row of result.created) {
+      moduleByIdCache.set(row.id, mapApiModule(row));
+    }
     return result;
   },
 

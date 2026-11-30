@@ -19,6 +19,12 @@ export type CreateIdeaModuleBody = {
 
 export type UpdateIdeaModuleBody = Partial<CreateIdeaModuleBody>;
 
+export type EraldinhoModuleDiscoveryResponse = {
+  created: ApiIdeaModuleResponse[];
+  skippedDuplicates: number;
+  modelLabel: string;
+};
+
 export const ideaModulesHttpApi = {
   list(ideaId: string): Promise<ApiIdeaModuleResponse[]> {
     return apiClient.get<ApiIdeaModuleResponse[]>(`/ideas/${ideaId}/modules`);
@@ -34,6 +40,18 @@ export const ideaModulesHttpApi = {
       headers: { [CSRF_HEADER_NAME]: csrfToken },
       silent: true,
     });
+  },
+
+  async discoverWithEraldinho(ideaId: string): Promise<EraldinhoModuleDiscoveryResponse> {
+    const { csrfToken } = await authApi.csrf();
+    return apiClient.post<EraldinhoModuleDiscoveryResponse>(
+      `/ideas/${ideaId}/modules/eraldinho-discovery`,
+      {},
+      {
+        headers: { [CSRF_HEADER_NAME]: csrfToken },
+        silent: true,
+      },
+    );
   },
 
   async update(

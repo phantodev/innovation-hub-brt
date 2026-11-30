@@ -22,7 +22,7 @@ export function IdeaModuleStatusBadge({
   return (
     <span
       className={cn(
-        "inline-flex rounded-md px-2 py-0.5 text-[10px] font-semibold leading-snug",
+        "inline-flex whitespace-nowrap rounded-md px-2 py-0.5 text-[10px] font-semibold leading-snug",
         TONE_CLASS[status],
         className,
       )}

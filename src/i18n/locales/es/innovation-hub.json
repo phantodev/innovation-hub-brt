@@ -111,7 +111,10 @@
       "IDEA_MODULE_NOT_FOUND": "Módulo no encontrado.",
       "IDEA_MODULE_ALREADY_DELETED": "Este módulo ya fue eliminado.",
       "FORBIDDEN": "No tienes permiso para esta acción.",
-      "VALIDATION_FAILED": "Revisa los campos e inténtalo de nuevo."
+      "VALIDATION_FAILED": "Revisa los campos e inténtalo de nuevo.",
+      "OVERVIEW_NOT_APPROVED": "La visión general debe estar aprobada por ERALDINHO (nota ≥ 90) antes de crear módulos.",
+      "ERALDINHO_UNAVAILABLE": "ERALDINHO no está disponible en este momento. Inténtalo de nuevo en un momento.",
+      "ERALDINHO_MODULES_NOTHING_CREATED": "No se sugirió ningún módulo nuevo (quizá ya existen con el mismo nombre)."
     }
   },
   "newIdea": {
@@ -251,6 +254,8 @@
     "title": "Módulos de la solución",
     "subtitle": "Nombre, descripción y estado de cada módulo en el alcance de esta idea.",
     "newButton": "Nuevo",
+    "eraldinhoDiscoverButton": "Crear con ERALDINHO",
+    "eraldinhoDiscovering": "ERALDINHO armando módulos…",
     "create": {
       "title": "Nuevo módulo",
       "subtitle": "Registre un módulo en el alcance de esta idea.",
@@ -295,7 +300,9 @@
       "created": "Módulo creado correctamente.",
       "updated": "Módulo actualizado correctamente.",
       "deleted": "Módulo eliminado correctamente.",
-      "deletedWithRequirements": "Módulo eliminado. También se eliminaron {{count}} requisito(s) vinculado(s)."
+      "deletedWithRequirements": "Módulo eliminado. También se eliminaron {{count}} requisito(s) vinculado(s).",
+      "eraldinhoDiscovered": "{{count}} módulo(s) creado(s) por ERALDINHO.",
+      "eraldinhoDiscoveredWithSkipped": "{{count}} módulo(s) creado(s). {{skipped}} omitido(s) por nombre duplicado."
     }
   },
   "requirements": {

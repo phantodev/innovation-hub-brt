@@ -127,7 +127,10 @@
       "OPEN_SPEC_NO_REQUIREMENTS": "Adicione pelo menos um requisito.",
       "OPEN_SPEC_INCOMPLETE": "Cada requisito precisa de título, descrição e um cenário Dado/Quando/Então completo.",
       "IDEA_OBSERVATION_NOT_FOUND": "Observação não encontrada.",
-      "IDEA_OBSERVATION_NOT_PENDING": "Esta observação não está aguardando aprovação."
+      "IDEA_OBSERVATION_NOT_PENDING": "Esta observação não está aguardando aprovação.",
+      "OVERVIEW_NOT_APPROVED": "A visão geral precisa estar aprovada pelo ERALDINHO (nota ≥ 90) antes de criar módulos.",
+      "ERALDINHO_UNAVAILABLE": "O ERALDINHO não está disponível no momento. Tente de novo em instantes.",
+      "ERALDINHO_MODULES_NOTHING_CREATED": "Nenhum módulo novo foi sugerido (talvez todos já existam com o mesmo nome)."
     }
   },
   "newIdea": {
@@ -328,6 +331,8 @@
     "title": "Módulos da solução",
     "subtitle": "Nome, descrição e status de cada módulo no escopo desta ideia.",
     "newButton": "Novo",
+    "eraldinhoDiscoverButton": "Criar com ERALDINHO",
+    "eraldinhoDiscovering": "ERALDINHO montando módulos…",
     "create": {
       "title": "Novo módulo",
       "subtitle": "Cadastre um módulo no escopo desta ideia.",
@@ -373,7 +378,9 @@
       "created": "Módulo criado com sucesso.",
       "updated": "Módulo atualizado com sucesso.",
       "deleted": "Módulo excluído com sucesso.",
-      "deletedWithRequirements": "Módulo excluído. {{count}} requisito(s) vinculado(s) também foram removidos."
+      "deletedWithRequirements": "Módulo excluído. {{count}} requisito(s) vinculado(s) também foram removidos.",
+      "eraldinhoDiscovered": "{{count}} módulo(s) criado(s) pelo ERALDINHO.",
+      "eraldinhoDiscoveredWithSkipped": "{{count}} módulo(s) criado(s). {{skipped}} ignorado(s) por nome duplicado."
     }
   },
   "openSpec": {
