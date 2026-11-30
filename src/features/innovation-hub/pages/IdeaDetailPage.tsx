@@ -1,13 +1,17 @@
 import { Tabs } from "@heroui/react";
-import { FileText, MessageSquare } from "lucide-react";
+import { FileText, MessageSquare, Pencil } from "lucide-react";
 import { useEffect, useMemo, useState, type Key, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams, useSearchParams } from "react-router";
 
 import { innovationPaths } from "@/config/innovation-paths";
-import { ideaService } from "@/services/ideaService";
+import { ideaService, useInvalidateIdeas } from "@/services/ideaService";
 import { IdeaStatusBadge } from "../components/IdeaStatusBadge";
+import { EraldinhoOverviewReviewCard } from "../components/eraldinho/EraldinhoOverviewReviewCard";
+import { IdeaOverviewEditDrawer } from "../components/ideas/IdeaOverviewEditDrawer";
 import { IdeaChangeHistoryTab } from "../components/history/IdeaChangeHistoryTab";
+import { useEraldinhoOverviewReview } from "../hooks/useEraldinhoOverviewReview";
+import { isEraldinhoOverviewApproved } from "../domain/eraldinho-overview-review";
 import { IdeaModulesTab } from "../components/modules/IdeaModulesTab";
 import { IdeaObservationsTab } from "../components/observations/IdeaObservationsTab";
 import { IdeaRequirementsTab } from "../components/requirements/IdeaRequirementsTab";
@@ -28,6 +32,26 @@ export function IdeaDetailPage() {
   );
   const [searchParams] = useSearchParams();
   const [tab, setTab] = useState<Tab>("overview");
+  const [overviewEditOpen, setOverviewEditOpen] = useState(false);
+
+  const overviewSnapshot = useMemo(
+    () => ({
+      problem: idea?.problem ?? "",
+      impact: idea?.impact ?? "",
+      solution: idea?.solution,
+      beneficiaries: idea?.beneficiaries,
+    }),
+    [idea?.beneficiaries, idea?.impact, idea?.problem, idea?.solution],
+  );
+
+  const invalidateIdeas = useInvalidateIdeas();
+  const eraldinhoReview = useEraldinhoOverviewReview({
+    ideaId: ideaId ?? "",
+    snapshot: overviewSnapshot,
+    enabled: Boolean(ideaId),
+  });
+
+  const modulesUnlocked = isEraldinhoOverviewApproved(eraldinhoReview.uiState);
 
   useEffect(() => {
     const requested = searchParams.get("tab");
@@ -121,7 +145,12 @@ export function IdeaDetailPage() {
       </Tabs>
 
       {tab === "modules" ? (
-        <IdeaModulesTab ideaId={ideaId} ideaStatus={idea.status} />
+        <IdeaModulesTab
+          ideaId={ideaId}
+          ideaStatus={idea.status}
+          modulesUnlocked={modulesUnlocked}
+          onGoToOverview={() => setTab("overview")}
+        />
       ) : tab === "requirements" ? (
         <IdeaRequirementsTab ideaId={ideaId} idea={idea} />
       ) : tab === "observations" ? (
@@ -133,14 +162,58 @@ export function IdeaDetailPage() {
       ) : tab === "history" ? (
         <IdeaChangeHistoryTab ideaId={ideaId} />
       ) : tab === "overview" ? (
-        <IdeaDetailPanel title={t("ideaDetail.tabs.overview")} subtitle={t("ideaDetail.overviewHint")}>
-          <dl className="flex flex-col gap-5 text-sm text-[var(--ih-muted)]">
-            <Field label={t("form.problem")} value={idea.problem} />
-            <Field label={t("form.impact")} value={idea.impact} />
-            {idea.solution ? <Field label={t("form.solution")} value={idea.solution} /> : null}
-            {idea.beneficiaries ? <Field label={t("form.beneficiaries")} value={idea.beneficiaries} /> : null}
-          </dl>
-        </IdeaDetailPanel>
+        <div className="flex flex-col gap-4">
+          <IdeaDetailPanel
+            title={t("ideaDetail.tabs.overview")}
+            subtitle={t("ideaDetail.overviewHint")}
+            action={
+              idea.status === "DRAFT" ? (
+                <button
+                  type="button"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--ih-border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ih-brand)]"
+                  onClick={() => setOverviewEditOpen(true)}
+                >
+                  <Pencil className="size-3.5" aria-hidden />
+                  {t("ideaDetail.editButton")}
+                </button>
+              ) : undefined
+            }
+          >
+            <div className="-mx-5 -mt-5 mb-5 border-b border-[var(--ih-border)]">
+              <EraldinhoOverviewReviewCard
+                embedded
+                uiState={eraldinhoReview.uiState}
+                evaluating={eraldinhoReview.evaluating}
+                applying={eraldinhoReview.applying}
+                onRequestReview={() => void eraldinhoReview.requestReview()}
+                onApplySuggested={async () => {
+                  await eraldinhoReview.applySuggested();
+                  invalidateIdeas();
+                }}
+              />
+            </div>
+            <dl className="flex flex-col gap-5 text-sm text-[var(--ih-muted)]">
+              <Field label={t("form.problem")} value={idea.problem} />
+              <Field label={t("form.impact")} value={idea.impact} />
+              {idea.solution ? <Field label={t("form.solution")} value={idea.solution} /> : null}
+              {idea.beneficiaries ? (
+                <Field label={t("form.beneficiaries")} value={idea.beneficiaries} />
+              ) : null}
+            </dl>
+          </IdeaDetailPanel>
+          <IdeaOverviewEditDrawer
+            ideaId={ideaId}
+            values={{
+              title: idea.title,
+              problem: idea.problem,
+              impact: idea.impact,
+              solution: idea.solution,
+              beneficiaries: idea.beneficiaries,
+            }}
+            open={overviewEditOpen}
+            onOpenChange={setOverviewEditOpen}
+          />
+        </div>
       ) : (
         <IdeaDetailPanel title={t("ideaDetail.tabs.files")} subtitle={t("ideaDetail.filesHint")}>
           <EmptyState

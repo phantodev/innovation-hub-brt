@@ -11,7 +11,14 @@ const useMockApi =
     ? true
     : import.meta.env.VITE_USE_MOCK_API !== "false";
 
+/** UI de avaliação da visão geral (mock local até Nest + OpenRouter). */
+const eraldinhoOverviewUi =
+  import.meta.env.VITE_ERALDINHO_OVERVIEW_UI === undefined
+    ? true
+    : import.meta.env.VITE_ERALDINHO_OVERVIEW_UI !== "false";
+
 export const env = {
   apiBaseUrl,
   useMockApi,
+  eraldinhoOverviewUi,
 } as const;

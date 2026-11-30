@@ -1,5 +1,5 @@
 import { Table } from "@heroui/react";
-import { Boxes, Eye, Pencil, Trash2 } from "lucide-react";
+import { Bot, Boxes, Eye, Pencil, Trash2 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -26,6 +26,8 @@ import { ModuleViewDrawer } from "./ModuleViewDrawer";
 type Props = {
   ideaId: string;
   ideaStatus?: string;
+  modulesUnlocked?: boolean;
+  onGoToOverview?: () => void;
 };
 
 function countLinkedRequirements(ideaId: string, mod: IdeaModule): number {
@@ -38,12 +40,17 @@ function countLinkedRequirements(ideaId: string, mod: IdeaModule): number {
     .requirements.filter((r) => r.ideaId === ideaId && r.module === ref).length;
 }
 
-export function IdeaModulesTab({ ideaId, ideaStatus }: Props) {
+export function IdeaModulesTab({
+  ideaId,
+  ideaStatus,
+  modulesUnlocked = true,
+  onGoToOverview,
+}: Props) {
   const { t } = useTranslation("innovationHub");
   const invalidateModules = useInvalidateIdeaModules();
   const invalidateRequirements = useInvalidateRequirements();
   const { modules } = ideaModuleService.useModulesState(ideaId);
-  const moduleMutationLocked = isIdeaModuleMutationLocked(ideaStatus);
+  const moduleMutationLocked = isIdeaModuleMutationLocked(ideaStatus) || !modulesUnlocked;
   const [viewModuleId, setViewModuleId] = useState<string | null>(null);
   const [editModuleId, setEditModuleId] = useState<string | null>(null);
   const [viewOpen, setViewOpen] = useState(false);
@@ -128,6 +135,29 @@ export function IdeaModulesTab({ ideaId, ideaStatus }: Props) {
     }
     return t("ideaModules.deleteConfirm", { name: deleteTarget.name });
   }, [deleteTarget, ideaId, t]);
+
+  if (!modulesUnlocked) {
+    return (
+      <section className="overflow-hidden rounded-xl border border-[var(--ih-border)] bg-[var(--ih-panel)] px-5 py-8">
+        <EmptyState
+          icon={Bot}
+          title={t("ideaModules.eraldinhoLockedTitle")}
+          description={t("ideaModules.eraldinhoLockedHint")}
+        />
+        {onGoToOverview ? (
+          <div className="mt-4 flex justify-center">
+            <button
+              type="button"
+              className="text-sm font-semibold text-[var(--ih-brand)]"
+              onClick={onGoToOverview}
+            >
+              {t("ideaModules.eraldinhoLockedCta")}
+            </button>
+          </div>
+        ) : null}
+      </section>
+    );
+  }
 
   return (
     <>

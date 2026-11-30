@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { env } from "@/config/env";
 import { runCrudMutation } from "@/lib/crud-toast";
 import { ideaService, useInvalidateIdeas } from "@/services/ideaService";
+import { useInvalidateOverviewReview } from "@/services/overviewReviewService";
 
 import { IhTextAreaField, IhTextField } from "../shared/ih-form-fields";
 
@@ -37,6 +38,7 @@ export function IdeaOverviewEditDrawer({ ideaId, values, open, onOpenChange }: P
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const invalidateIdeas = useInvalidateIdeas();
+  const invalidateOverviewReview = useInvalidateOverviewReview();
 
   useEffect(() => {
     if (!open) return;
@@ -70,6 +72,7 @@ export function IdeaOverviewEditDrawer({ ideaId, values, open, onOpenChange }: P
       onSuccess: async () => {
         if (!env.useMockApi) {
           invalidateIdeas();
+          invalidateOverviewReview(ideaId);
         }
         onOpenChange(false);
       },

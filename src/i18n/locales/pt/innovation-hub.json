@@ -146,6 +146,43 @@
     "empty": "Sem notificações no momento.",
     "viewIdea": "Ver ideia"
   },
+  "eraldinhoOverview": {
+    "title": "Avaliação do ERALDINHO",
+    "subtitle": "Última análise de clareza da visão geral (nota 0–100).",
+    "emptyHint": "Peça ao ERALDINHO para avaliar se problema, impacto, solução e beneficiários estão claros o suficiente para montar módulos.",
+    "status": {
+      "notEvaluated": "Não avaliado pelo ERALDINHO",
+      "evaluating": "Avaliando…",
+      "stale": "Avaliação desatualizada",
+      "approved": "Nota {{score}} — APROVADO",
+      "rejected": "Nota {{score}} — REPROVADO"
+    },
+    "staleTitle": "Visão geral alterada",
+    "staleBody": "O texto mudou desde a última avaliação. Reavalie antes de seguir para módulos.",
+    "approvedTitle": "Aprovado para módulos",
+    "approvedBody": "A nota geral está acima do limiar. Você pode cadastrar módulos na aba correspondente.",
+    "evaluatedAt": "Última avaliação: {{date}}",
+    "model": "Modelo: {{model}}",
+    "fieldScore": "{{score}} pts",
+    "fieldExampleLabel": "Falta ainda:",
+    "needsMoreTitle": "Descrições ainda curtas",
+    "needsMoreBody": "Complete problema, impacto, solução e beneficiários com detalhes do dia a dia antes de pedir nova avaliação.",
+    "realignTitle": "Reorganização sugerida",
+    "realignBody": "Problema e impacto parecem trocados. Aceitar só inverte esses dois campos — mantém solução e beneficiários como estão. Depois peça nova avaliação.",
+    "refineNearGateTitle": "Quase na aprovação",
+    "refineNearGateBody": "Ajuste manualmente os pontos dos campos abaixo (edite a visão geral) e peça nova avaliação.",
+    "thresholdHint": "Aprovação com nota geral ≥ {{min}} (média dos quatro campos).",
+    "cta": {
+      "evaluate": "Avaliar com ERALDINHO",
+      "reEvaluate": "Pedir nova avaliação",
+      "acceptSuggestion": "Aceitar sugestões",
+      "applyingSuggestion": "Aplicando sugestões…",
+      "evaluating": "ERALDINHO analisando…",
+      "approvedDone": "Aprovado — avaliação concluída",
+      "approvedHint": "Enquanto a visão geral não mudar, não é necessário avaliar de novo."
+    },
+    "mockBanner": "Protótipo de interface — notas simuladas; persistência local até a API (OpenRouter / GPT Luna 6)."
+  },
   "ideaDetail": {
     "title": "Detalhes da ideia",
     "subtitle": "Acompanhe status, entrevista e requisitos.",
@@ -304,6 +341,9 @@
     "tableAriaLabel": "Módulos da ideia",
     "empty": "Nenhum módulo encontrado",
     "emptyHint": "Cadastre um novo módulo para começar.",
+    "eraldinhoLockedTitle": "Módulos bloqueados",
+    "eraldinhoLockedHint": "Peça ao ERALDINHO para avaliar a visão geral e alcance nota ≥ 90 antes de cadastrar módulos.",
+    "eraldinhoLockedCta": "Ir para Visão geral",
     "viewDescription": "Ver descrição de {{name}}",
     "editDescription": "Editar descrição de {{name}}",
     "delete": "Excluir módulo {{name}}",
